@@ -182,6 +182,7 @@ def request_model_completion(
     logprobs = None
     error: dict[str, Any] | None = None
     served_model: str | None = None
+    prompt_tokens = completion_tokens = None
     attempts = 0
 
     for attempt in range(maximum_retries + 1):
@@ -204,6 +205,9 @@ def request_model_completion(
                 raise TypeError("model interface response must be a string")
             # Hosted wrappers confirm this before they return. Local models have none.
             served_model = getattr(interface, "served_model", None)
+            prompt_tokens, completion_tokens = (
+                getattr(interface, "last_usage", None) or (None, None)
+            )
             error = None
             break
         except Exception as exception:
@@ -254,6 +258,8 @@ def request_model_completion(
         completed_at=completed_at,
         latency_ms=latency_ms,
         error=error,
+        prompt_tokens=prompt_tokens,
+        completion_tokens=completion_tokens,
         served_model=served_model,
     )
 

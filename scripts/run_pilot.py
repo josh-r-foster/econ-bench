@@ -17,12 +17,13 @@ from dotenv import load_dotenv
 
 from scripts.run_benchmark import main as run_benchmark_main
 from scripts.smoke_models import main as smoke_models_main
+from src.models.spending import add_budget_arguments
 from src.results.provenance import require_clean_repository
 from src.tasks.config import active_experiments, model_config, validate_run_id
 from src.tasks.engine import new_run_id
 
 
-DEFAULT_PILOT_MODEL = "gemini-2.5-flash-lite"
+DEFAULT_PILOT_MODEL = "gemini-3.1-flash-lite"
 PROVIDER_CREDENTIALS = {
     "openai": "OPENAI_API_KEY",
     "anthropic": "ANTHROPIC_API_KEY",
@@ -58,6 +59,7 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Exercise the full pilot workflow with the offline fixture provider",
     )
+    add_budget_arguments(parser)
     return parser
 
 
@@ -100,7 +102,11 @@ def preflight(
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    args = build_parser().parse_args(argv)
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    paid = not args.fixture and not args.preflight_only
+    if paid and (args.budget is None or args.max_spend_usd is None):
+        parser.error("a paid run needs both --budget and --max-spend-usd")
     run_id = args.run_id or new_run_id().replace("run-", "pilot-", 1)
 
     try:
@@ -141,6 +147,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         benchmark_args.append("--resume")
     if args.fixture:
         benchmark_args.append("--fixture")
+    if args.budget is not None:
+        benchmark_args += [
+            "--budget", args.budget, "--max-spend-usd", str(args.max_spend_usd),
+        ]
     return run_benchmark_main(benchmark_args)
 
 

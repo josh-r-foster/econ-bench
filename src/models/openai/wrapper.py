@@ -4,7 +4,11 @@ from typing import Optional, Dict, Tuple
 import numpy as np
 import re
 
-from src.models.inference_controls import openai_reasoning_effort
+from src.models.inference_controls import (
+    OPENAI_FIXED_TEMPERATURE,
+    accepts_temperature,
+    openai_reasoning_effort,
+)
 from src.models.served_model import confirm_served_model
 
 try:
@@ -74,13 +78,13 @@ class LLMInterface:
 
         # Chat Completions API (default for most models)
         # Handle parameter differences for newer models (o1, gpt-5, etc)
-        token_param = "max_completion_tokens" if self.model_id.startswith(("o1", "o3", "gpt-5")) else "max_tokens"
+        token_param = "max_completion_tokens" if self.model_id.startswith(OPENAI_FIXED_TEMPERATURE) else "max_tokens"
         kwargs = {
             "model": self.model_id,
             "messages": [{"role": "user", "content": prompt}],
             token_param: max_new_tokens,
         }
-        if not self.model_id.startswith(("o1", "o3", "gpt-5")):
+        if accepts_temperature("openai", self.model_id):
             kwargs["temperature"] = temperature
         if effort := openai_reasoning_effort(self.model_id):
             kwargs["reasoning_effort"] = effort
@@ -101,6 +105,7 @@ class LLMInterface:
 
         t0 = time.time()
         prompt_tokens = completion_tokens = None
+        self.last_usage = None
         try:
             logprob_dict = None
             kwargs = self.build_request(prompt, max_new_tokens, temperature, return_logprobs)
@@ -138,6 +143,7 @@ class LLMInterface:
             )
             raise
 
+        self.last_usage = (prompt_tokens, completion_tokens)
         log_model_call(
             model=self.model_id,
             prompt_chars=len(prompt),

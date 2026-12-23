@@ -19,7 +19,7 @@ python src/tasks/beauty_contest.py --model gpt-4o
 python src/tasks/stag_hunt.py --model gpt-4o
 
 # Run through the provider's discounted batch endpoint (add --resume to continue)
-python scripts/run_benchmark.py --model gpt-4o --run-id RUN_ID --batch
+python scripts/run_benchmark.py --model gpt-5.2 --run-id RUN_ID --batch --budget NAME --max-spend-usd 10
 
 # Rebuild dashboard files and the website catalog from canonical results
 python scripts/update_leaderboard.py

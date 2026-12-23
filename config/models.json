@@ -2,7 +2,7 @@
   "benchmark_version": "1.0.0",
   "schema_version": "1.0.0",
   "manifest_version": "1.0.0",
-  "reviewed_at": "2026-08-14",
+  "reviewed_at": "2026-12-23",
   "selection_policy": {
     "release_cohort_status": "active",
     "require_pinned_or_stable_endpoint": true,
@@ -23,7 +23,8 @@
       "id": "gpt-4o",
       "provider": "openai",
       "api_model_id": "gpt-4o-2024-11-20",
-      "status": "active"
+      "status": "retired",
+      "retired_reason": "Left out of the release cohort because the provider shuts down this endpoint on 2027-01-14."
     },
     {
       "id": "gpt-5.2",
@@ -35,7 +36,8 @@
       "id": "claude-sonnet-4-5",
       "provider": "anthropic",
       "api_model_id": "claude-sonnet-4-5-20250929",
-      "status": "active"
+      "status": "retired",
+      "retired_reason": "The provider retired this endpoint on 2026-11-30."
     },
     {
       "id": "o3",
@@ -54,25 +56,29 @@
       "id": "claude-opus-4-5",
       "provider": "anthropic",
       "api_model_id": "claude-opus-4-5-20251101",
-      "status": "active"
+      "status": "retired",
+      "retired_reason": "Left out of the release cohort because the provider may retire this endpoint as early as 2027-01-22."
     },
     {
       "id": "gpt-5-mini",
       "provider": "openai",
       "api_model_id": "gpt-5-mini-2025-08-07",
-      "status": "active"
+      "status": "retired",
+      "retired_reason": "The provider shut down this endpoint on 2026-12-11."
     },
     {
       "id": "gpt-5-nano",
       "provider": "openai",
       "api_model_id": "gpt-5-nano-2025-08-07",
-      "status": "active"
+      "status": "retired",
+      "retired_reason": "The provider shut down this endpoint on 2026-12-11."
     },
     {
       "id": "gpt-5",
       "provider": "openai",
       "api_model_id": "gpt-5-2025-08-07",
-      "status": "active"
+      "status": "retired",
+      "retired_reason": "The provider shut down this endpoint on 2026-12-11."
     },
     {
       "id": "gemini-2.0-flash",
@@ -85,7 +91,8 @@
       "id": "gemini-2.5-flash",
       "provider": "google",
       "api_model_id": "gemini-2.5-flash",
-      "status": "active"
+      "status": "retired",
+      "retired_reason": "The provider reportedly routes this name to a newer model since 2026-12-01."
     },
     {
       "id": "gemini-3-flash-preview",
@@ -98,13 +105,15 @@
       "id": "gpt-4o-mini",
       "provider": "openai",
       "api_model_id": "gpt-4o-mini-2024-07-18",
-      "status": "active"
+      "status": "retired",
+      "retired_reason": "Left out of the release cohort because the provider shuts down this endpoint on 2027-01-14."
     },
     {
       "id": "gpt-5.2-pro",
       "provider": "openai",
       "api_model_id": "gpt-5.2-pro-2025-12-11",
-      "status": "active"
+      "status": "retired",
+      "retired_reason": "Left out of the release cohort because of its cost."
     },
     {
       "id": "claude-3-5-sonnet",
@@ -143,13 +152,15 @@
       "id": "gemini-2.5-pro",
       "provider": "google",
       "api_model_id": "gemini-2.5-pro",
-      "status": "active"
+      "status": "retired",
+      "retired_reason": "The provider reportedly routes this name to a newer model since 2026-12-01."
     },
     {
       "id": "gemini-2.5-flash-lite",
       "provider": "google",
       "api_model_id": "gemini-2.5-flash-lite",
-      "status": "active"
+      "status": "retired",
+      "retired_reason": "The provider limits this endpoint to accounts that used Gemini 2.5 before, so new collections cannot rely on it."
     },
     {
       "id": "gemini-3.1-pro-preview",
@@ -170,6 +181,60 @@
       "api_model_id": "gemini-3-pro-preview",
       "status": "retired",
       "retired_reason": "The original preview endpoint was shut down and the name became a mutable alias. Preview aliases are excluded from the release cohort."
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "provider": "openai",
+      "api_model_id": "gpt-6.2-sol",
+      "status": "active"
+    },
+    {
+      "id": "gpt-6.1-terra",
+      "provider": "openai",
+      "api_model_id": "gpt-6.1-terra",
+      "status": "active"
+    },
+    {
+      "id": "gpt-6-luna",
+      "provider": "openai",
+      "api_model_id": "gpt-6-luna",
+      "status": "active"
+    },
+    {
+      "id": "claude-opus-5-6",
+      "provider": "anthropic",
+      "api_model_id": "claude-opus-5-6",
+      "status": "active"
+    },
+    {
+      "id": "claude-sonnet-5-6",
+      "provider": "anthropic",
+      "api_model_id": "claude-sonnet-5-6",
+      "status": "active"
+    },
+    {
+      "id": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "api_model_id": "claude-haiku-5-5",
+      "status": "active"
+    },
+    {
+      "id": "gemini-4-carbon",
+      "provider": "google",
+      "api_model_id": "gemini-4-carbon",
+      "status": "active"
+    },
+    {
+      "id": "gemini-3.8-flash",
+      "provider": "google",
+      "api_model_id": "gemini-3.8-flash",
+      "status": "active"
+    },
+    {
+      "id": "gemini-3.5-flash-lite",
+      "provider": "google",
+      "api_model_id": "gemini-3.5-flash-lite",
+      "status": "active"
     }
   ]
 }

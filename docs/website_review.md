@@ -18,7 +18,7 @@ Reviewed 2026-10-21 against the live `https://econbench.ai` site and the local s
 
 ## Current published prototype coverage
 
-The website registry has **24 identifiers**, of which **22** have result files. It contains **71 model–experiment pairs** across **9 of 11 experiment types**. No model covers all eleven experiments. These counts describe historical prototype observations, not completion of the canonical 16-model release cohort.
+The website registry has **33 identifiers**, of which **22** have result files. It contains **71 model–experiment pairs** across **9 of 11 experiment types**. No model covers all eleven experiments. These counts describe historical prototype observations, not completion of the canonical 16-model release cohort.
 
 | Experiment | Models with observations |
 | --- | ---: |
@@ -65,8 +65,8 @@ The website registry has **24 identifiers**, of which **22** have result files. 
 
 ## Remaining work before a complete benchmark release
 
-1. Collect and validate the canonical active release matrix using `config/models.json`, `config/experiments.json`, and `config/release_matrix.json`. Do not treat the historical 24-identifier website registry as the active collection cohort.
-2. The local canonical validator currently reports **176 required cells missing** (16 active models × 11 experiments). Publish passing canonical raw and derived records, reproduce dashboard projections, and update the public status when that evidence exists. The presentation cleanup does not establish validity of legacy responses or remove past imputation from prototype files.
+1. Collect and validate the canonical active release matrix using `config/models.json`, `config/experiments.json`, and `config/release_matrix.json`. Do not treat the historical website registry as the active collection cohort.
+2. The local canonical validator currently reports **154 required cells missing** (14 active models × 11 experiments). Publish passing canonical raw and derived records, reproduce dashboard projections, and update the public status when that evidence exists. The presentation cleanup does not establish validity of legacy responses or remove past imputation from prototype files.
 3. Public Goods and Matching Pennies have no published observations. Trust, Centipede, and Traveller’s Dilemma each have one model, with small sample sizes (Trust: 3 sender and 18 receiver observations; Centipede: 9 choices; Traveller’s Dilemma: 3 claims). Complete collection is required for meaningful broad comparisons.
 4. Audit older model-specific commentary against the canonical observations. It is preserved as exploratory prototype commentary; some narratives infer motives or reasoning levels beyond what observed choices establish.
 5. Before publishing Matching Pennies, expose condition-level payoff roles and Wilson intervals in the public visualization. The existing legacy chart is not sufficient evidence for a mixed-strategy claim.

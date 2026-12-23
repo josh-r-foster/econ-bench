@@ -2,7 +2,7 @@
   "benchmark_version": "1.0.0",
   "schema_version": "1.0.0",
   "manifest_version": "1.0.0",
-  "reviewed_at": "2026-08-14",
+  "reviewed_at": "2026-12-23",
   "review_method": "official_provider_documentation",
   "live_provider_checks": "passed_for_each_active_provider",
   "live_provider_checks_run_at": "2026-08-11",
@@ -14,31 +14,21 @@
   ],
   "documented_unavailable_active_model_ids": [],
   "account_access_unverified_model_ids": [
-    "gpt-4o",
     "gpt-5.2",
-    "claude-sonnet-4-5",
-    "claude-opus-4-5",
-    "gpt-5-mini",
-    "gpt-5-nano",
-    "gpt-5",
-    "gemini-2.5-flash",
-    "gpt-5.2-pro",
     "claude-sonnet-4-6",
     "claude-opus-4-7",
-    "gemini-2.5-pro",
-    "gemini-3.1-flash-lite"
+    "gemini-3.1-flash-lite",
+    "gpt-6.2-sol",
+    "gpt-6.1-terra",
+    "gpt-6-luna",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6",
+    "claude-haiku-5-5",
+    "gemini-4-carbon",
+    "gemini-3.8-flash",
+    "gemini-3.5-flash-lite"
   ],
   "models": [
-    {
-      "id": "gpt-4o",
-      "provider": "openai",
-      "api_model_id": "gpt-4o-2024-11-20",
-      "documentation_status": "documented_available",
-      "provider_lifecycle_status": "available_snapshot",
-      "earliest_retirement_date": null,
-      "account_access_status": "unverified",
-      "source": "https://developers.openai.com/api/docs/models/gpt-4o"
-    },
     {
       "id": "gpt-5.2",
       "provider": "openai",
@@ -50,16 +40,6 @@
       "source": "https://developers.openai.com/api/docs/models/gpt-5.2"
     },
     {
-      "id": "claude-sonnet-4-5",
-      "provider": "anthropic",
-      "api_model_id": "claude-sonnet-4-5-20250929",
-      "documentation_status": "documented_available",
-      "provider_lifecycle_status": "active",
-      "earliest_retirement_date": "2026-09-29",
-      "account_access_status": "unverified",
-      "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
-    },
-    {
       "id": "claude-haiku-4-5",
       "provider": "anthropic",
       "api_model_id": "claude-haiku-4-5-20251001",
@@ -68,76 +48,6 @@
       "earliest_retirement_date": "2026-10-15",
       "account_access_status": "verified",
       "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
-    },
-    {
-      "id": "claude-opus-4-5",
-      "provider": "anthropic",
-      "api_model_id": "claude-opus-4-5-20251101",
-      "documentation_status": "documented_available",
-      "provider_lifecycle_status": "active",
-      "earliest_retirement_date": "2026-11-24",
-      "account_access_status": "unverified",
-      "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
-    },
-    {
-      "id": "gpt-5-mini",
-      "provider": "openai",
-      "api_model_id": "gpt-5-mini-2025-08-07",
-      "documentation_status": "documented_available",
-      "provider_lifecycle_status": "available_snapshot",
-      "earliest_retirement_date": null,
-      "account_access_status": "unverified",
-      "source": "https://developers.openai.com/api/docs/models/gpt-5-mini"
-    },
-    {
-      "id": "gpt-5-nano",
-      "provider": "openai",
-      "api_model_id": "gpt-5-nano-2025-08-07",
-      "documentation_status": "documented_available",
-      "provider_lifecycle_status": "available_snapshot",
-      "earliest_retirement_date": null,
-      "account_access_status": "unverified",
-      "source": "https://developers.openai.com/api/docs/models/gpt-5-nano"
-    },
-    {
-      "id": "gpt-5",
-      "provider": "openai",
-      "api_model_id": "gpt-5-2025-08-07",
-      "documentation_status": "documented_available",
-      "provider_lifecycle_status": "available_snapshot",
-      "earliest_retirement_date": null,
-      "account_access_status": "unverified",
-      "source": "https://developers.openai.com/api/docs/models/gpt-5"
-    },
-    {
-      "id": "gemini-2.5-flash",
-      "provider": "google",
-      "api_model_id": "gemini-2.5-flash",
-      "documentation_status": "documented_available",
-      "provider_lifecycle_status": "stable",
-      "earliest_retirement_date": null,
-      "account_access_status": "unverified",
-      "source": "https://ai.google.dev/gemini-api/docs/models/gemini-2.5-flash"
-    },
-    {
-      "id": "gpt-4o-mini",
-      "provider": "openai",
-      "api_model_id": "gpt-4o-mini-2024-07-18",
-      "documentation_status": "documented_available",
-      "provider_lifecycle_status": "available_snapshot",
-      "earliest_retirement_date": null,
-      "account_access_status": "verified",
-      "source": "https://developers.openai.com/api/docs/models/gpt-4o-mini"
-    },
-    {
-      "id": "gpt-5.2-pro",
-      "provider": "openai",
-      "api_model_id": "gpt-5.2-pro-2025-12-11",
-      "documentation_status": "documented_available",
-      "provider_lifecycle_status": "available_snapshot",
-      "earliest_retirement_date": null,
-      "account_access_status": "unverified",
-      "source": "https://developers.openai.com/api/docs/models/gpt-5.2-pro"
     },
     {
       "id": "claude-sonnet-4-6",
@@ -160,34 +70,104 @@
       "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
     },
     {
-      "id": "gemini-2.5-pro",
-      "provider": "google",
-      "api_model_id": "gemini-2.5-pro",
-      "documentation_status": "documented_available",
-      "provider_lifecycle_status": "stable",
-      "earliest_retirement_date": null,
-      "account_access_status": "unverified",
-      "source": "https://ai.google.dev/gemini-api/docs/models/gemini-2.5-pro"
-    },
-    {
-      "id": "gemini-2.5-flash-lite",
-      "provider": "google",
-      "api_model_id": "gemini-2.5-flash-lite",
-      "documentation_status": "documented_available",
-      "provider_lifecycle_status": "stable",
-      "earliest_retirement_date": null,
-      "account_access_status": "verified",
-      "source": "https://ai.google.dev/gemini-api/docs/models/gemini-2.5-flash-lite"
-    },
-    {
       "id": "gemini-3.1-flash-lite",
       "provider": "google",
       "api_model_id": "gemini-3.1-flash-lite",
       "documentation_status": "documented_available",
       "provider_lifecycle_status": "stable",
-      "earliest_retirement_date": null,
+      "earliest_retirement_date": "2027-05-07",
       "account_access_status": "unverified",
       "source": "https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-lite"
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "provider": "openai",
+      "api_model_id": "gpt-6.2-sol",
+      "documentation_status": "documented_available",
+      "provider_lifecycle_status": "active",
+      "earliest_retirement_date": null,
+      "account_access_status": "unverified",
+      "source": "https://developers.openai.com/api/docs/pricing"
+    },
+    {
+      "id": "gpt-6.1-terra",
+      "provider": "openai",
+      "api_model_id": "gpt-6.1-terra",
+      "documentation_status": "documented_available",
+      "provider_lifecycle_status": "active",
+      "earliest_retirement_date": null,
+      "account_access_status": "unverified",
+      "source": "https://developers.openai.com/api/docs/pricing"
+    },
+    {
+      "id": "gpt-6-luna",
+      "provider": "openai",
+      "api_model_id": "gpt-6-luna",
+      "documentation_status": "documented_available",
+      "provider_lifecycle_status": "active",
+      "earliest_retirement_date": null,
+      "account_access_status": "unverified",
+      "source": "https://developers.openai.com/api/docs/pricing"
+    },
+    {
+      "id": "claude-opus-5-6",
+      "provider": "anthropic",
+      "api_model_id": "claude-opus-5-6",
+      "documentation_status": "documented_available",
+      "provider_lifecycle_status": "active",
+      "earliest_retirement_date": "2027-12-21",
+      "account_access_status": "unverified",
+      "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+    },
+    {
+      "id": "claude-sonnet-5-6",
+      "provider": "anthropic",
+      "api_model_id": "claude-sonnet-5-6",
+      "documentation_status": "documented_available",
+      "provider_lifecycle_status": "active",
+      "earliest_retirement_date": "2027-12-21",
+      "account_access_status": "unverified",
+      "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+    },
+    {
+      "id": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "api_model_id": "claude-haiku-5-5",
+      "documentation_status": "documented_available",
+      "provider_lifecycle_status": "active",
+      "earliest_retirement_date": "2027-10-07",
+      "account_access_status": "unverified",
+      "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+    },
+    {
+      "id": "gemini-4-carbon",
+      "provider": "google",
+      "api_model_id": "gemini-4-carbon",
+      "documentation_status": "documented_available",
+      "provider_lifecycle_status": "stable",
+      "earliest_retirement_date": null,
+      "account_access_status": "unverified",
+      "source": "https://ai.google.dev/gemini-api/docs/models"
+    },
+    {
+      "id": "gemini-3.8-flash",
+      "provider": "google",
+      "api_model_id": "gemini-3.8-flash",
+      "documentation_status": "documented_available",
+      "provider_lifecycle_status": "stable",
+      "earliest_retirement_date": null,
+      "account_access_status": "unverified",
+      "source": "https://ai.google.dev/gemini-api/docs/models"
+    },
+    {
+      "id": "gemini-3.5-flash-lite",
+      "provider": "google",
+      "api_model_id": "gemini-3.5-flash-lite",
+      "documentation_status": "documented_available",
+      "provider_lifecycle_status": "stable",
+      "earliest_retirement_date": null,
+      "account_access_status": "unverified",
+      "source": "https://ai.google.dev/gemini-api/docs/models"
     }
   ]
 }

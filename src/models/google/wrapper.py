@@ -16,6 +16,14 @@ try:
 except ImportError:
     def log_model_call(**_): pass
 
+
+def output_tokens(answer: Optional[int], thoughts: Optional[int]) -> Optional[int]:
+    """Return billed output tokens, which Google reports in two parts."""
+    if answer is None and thoughts is None:
+        return None
+    return (answer or 0) + (thoughts or 0)
+
+
 class LLMInterface:
     def __init__(self, model_id: str):
         self.model_id = model_id
@@ -84,6 +92,7 @@ class LLMInterface:
 
         t0 = time.time()
         prompt_tokens = completion_tokens = None
+        self.last_usage = None
 
         # Initialize defaults
         content = ""
@@ -102,10 +111,14 @@ class LLMInterface:
             )
             if response.text:
                 content = response.text
-                if hasattr(response, "usage_metadata") and response.usage_metadata:
-                    um = response.usage_metadata
-                    prompt_tokens = getattr(um, "prompt_token_count", None)
-                    completion_tokens = getattr(um, "candidates_token_count", None)
+
+            if um := getattr(response, "usage_metadata", None):
+                prompt_tokens = getattr(um, "prompt_token_count", None)
+                completion_tokens = output_tokens(
+                    getattr(um, "candidates_token_count", None),
+                    getattr(um, "thoughts_token_count", None),
+                )
+
         except Exception as e:
             print(f"Error calling Gemini API: {e}")
             log_model_call(
@@ -116,6 +129,7 @@ class LLMInterface:
             raise
 
 
+        self.last_usage = (prompt_tokens, completion_tokens)
         log_model_call(
             model=self.model_id,
             prompt_chars=len(prompt),

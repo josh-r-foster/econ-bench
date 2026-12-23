@@ -35,7 +35,16 @@ from src.tasks.runtime import (
     load_model_interface,
     request_model_completion,
 )
-from src.models.inference_controls import recorded_inference_controls
+from src.models.inference_controls import (
+    accepts_temperature,
+    recorded_inference_controls,
+)
+from src.models.spending import (
+    Budget,
+    BudgetedInterface,
+    add_budget_arguments,
+    budget_from_arguments,
+)
 from src.tasks.specs import (
     BISECTION_EXPERIMENTS,
     TrialPlan,
@@ -141,16 +150,11 @@ def _metadata(
         raise ValueError(f"canonical runs require an active registered model {model_id!r}")
     revision, dirty = git_provenance(project_root)
     parsers = config.get("response_parsers", [config.get("response_parser")])
-    effective_temperature = config["temperature"]
-    if model["provider"] == "openai" and model["api_model_id"].startswith(
-        ("o1", "o3", "gpt-5")
-    ):
-        effective_temperature = None
-    if (
-        model["provider"] == "anthropic"
-        and model["api_model_id"] == "claude-opus-4-7"
-    ):
-        effective_temperature = None
+    effective_temperature = (
+        config["temperature"]
+        if accepts_temperature(model["provider"], model["api_model_id"])
+        else None
+    )
     controls = recorded_inference_controls(
         model["provider"], model["api_model_id"]
     )
@@ -389,6 +393,7 @@ def run_experiment(
     verbose: bool = False,
     sleeper: Callable[[float], None] | None = None,
     runner: str = "scripts/run_benchmark.py",
+    budget: Budget | None = None,
 ) -> dict[str, Any]:
     """Run one canonical experiment and checkpoint every observed trial."""
     validate_run_id(run_id)
@@ -444,6 +449,9 @@ def run_experiment(
             model_id=model_id, api_model_id=model["api_model_id"],
             provider=model["provider"], status=model["status"], registered=True,
         )
+
+    if budget is not None:
+        interface = BudgetedInterface(interface, budget, model_id)
 
     order_seed = metadata["protocol"]["order_seed"]
     fixed = (
@@ -505,7 +513,9 @@ def run_single_experiment_cli(experiment_id: str) -> int:
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--fixture", action="store_true")
     parser.add_argument("--verbose", action="store_true")
+    add_budget_arguments(parser)
     args = parser.parse_args()
+    budget = budget_from_arguments(parser, args, required=not args.fixture)
     run_id = args.run_id or new_run_id()
     if not args.fixture:
         require_clean_repository(PROJECT_ROOT)
@@ -514,7 +524,7 @@ def run_single_experiment_cli(experiment_id: str) -> int:
         result = run_experiment(
             args.model, experiment_id, run_id=run_id, interface=interface,
             resume=args.resume, verbose=args.verbose,
-            runner=f"src/tasks/{experiment_id}.py",
+            runner=f"src/tasks/{experiment_id}.py", budget=budget,
         )
     except ProviderOutageError as exc:
         report_provider_outage(exc, run_id)
@@ -532,6 +542,7 @@ def run_batch(
     resume: bool = False,
     release_root: str | Path | None = None,
     sleeper: Callable[[float], None] | None = None,
+    budget: Budget | None = None,
 ) -> list[dict[str, Any]]:
     if not fixture:
         require_clean_repository(PROJECT_ROOT)
@@ -543,5 +554,6 @@ def run_batch(
             model_id, experiment_id, run_id=run_id, interface=interface,
             resume=resume, release_root=release_root, sleeper=sleeper,
             runner="fixture" if fixture else "scripts/run_benchmark.py",
+            budget=budget,
         ))
     return results

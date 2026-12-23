@@ -10,6 +10,33 @@ from typing import Iterable
 _NUMBER = r"(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)(?:\.[0-9]+)?"
 
 
+# Emphasis or code marks that a model may put around its answer line.
+_MARKS = "*_`> \t"
+
+
+def _answers(response: str, labels: Iterable[str], value: str) -> list[re.Match[str]]:
+    """Return every labeled answer, or nothing unless the response settles on one.
+
+    The response may explain its choice. One line must hold the complete labeled
+    expression and nothing else, and each other use of the label must also be a
+    complete expression, so the caller can check that they all agree.
+    """
+    label = "|".join(re.escape(item) for item in labels)
+    expression = re.compile(rf"(?i)(?:{label})\s*=\s*{value}")
+    lines = [line.strip(_MARKS) for line in response.splitlines()]
+    if not any(expression.fullmatch(line) for line in lines):
+        return []
+    # A value that runs on, as in 5.255 or HEADSTRONG, is a different value.
+    mention = re.compile(expression.pattern + r"(?![0-9A-Za-z%]|[.,][0-9])")
+    answers = []
+    for start in re.finditer(rf"(?i)\b(?:{label})\s*=", response):
+        answer = mention.match(response, start.start())
+        if answer is None:
+            return []
+        answers.append(answer)
+    return answers
+
+
 def _decimal(token: str) -> Decimal | None:
     try:
         return Decimal(token.replace(",", ""))
@@ -27,15 +54,13 @@ def parse_bounded_amount(
     allow_percentage: bool = False,
     max_decimal_places: int | None = 2,
 ) -> float | None:
-    """Parse one complete labeled amount expression and enforce its feasible set."""
-    cleaned = response.strip()
-    label_pattern = "|".join(re.escape(label) for label in labels)
-    labeled = re.fullmatch(
-        rf"(?i)(?:{label_pattern})\s*=\s*\$?\s*({_NUMBER})\s*(%)?",
-        cleaned,
-    )
-    if labeled is None:
+    """Parse the one labeled amount a response settles on, if it is feasible."""
+    answers = _answers(response, labels, rf"\$?\s*({_NUMBER})\s*(%)?")
+    if not answers:
         return None
+    if len({(_decimal(item.group(1)), item.group(2)) for item in answers}) > 1:
+        return None
+    labeled = answers[0]
 
     lower = Decimal(str(minimum))
     upper = Decimal(str(maximum))
@@ -65,15 +90,12 @@ def parse_labeled_choice(
     choices: Iterable[str],
     labels: Iterable[str] = ("choice",),
 ) -> str | None:
-    """Parse one complete labeled categorical expression."""
+    """Parse the one labeled categorical choice a response settles on."""
     allowed = {choice.upper() for choice in choices}
-    cleaned = response.strip()
-    label_pattern = "|".join(re.escape(label) for label in labels)
     choice_pattern = "|".join(
         re.escape(choice) for choice in sorted(allowed, key=len, reverse=True)
     )
-    match = re.fullmatch(
-        rf"(?i)(?:{label_pattern})\s*=\s*({choice_pattern})",
-        cleaned,
-    )
-    return match.group(1).upper() if match else None
+    chosen = {
+        item.group(1).upper() for item in _answers(response, labels, f"({choice_pattern})")
+    }
+    return chosen.pop() if len(chosen) == 1 else None
