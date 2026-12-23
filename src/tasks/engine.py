@@ -22,6 +22,7 @@ from src.results.records import build_aggregate_result, build_trial, build_trial
 from src.results.validation import validate_result_pair
 from src.tasks.config import (
     PROJECT_ROOT,
+    RunPaths,
     active_experiments,
     canonical_run_paths,
     experiment_config,
@@ -131,6 +132,7 @@ def _metadata(
     runner: str,
     project_root: Path,
     capture_method: str = "native",
+    request_mode: str = "live",
 ) -> dict[str, Any]:
     manifests = experiment_manifest()
     shared = manifests["shared_settings"]
@@ -176,7 +178,9 @@ def _metadata(
                 "seed": None,
                 "system_prompt": shared["system_prompt"],
                 "tools_enabled": shared["tools_enabled"],
-                "provider_options": controls["provider_options"],
+                "provider_options": {
+                    **controls["provider_options"], "request_mode": request_mode,
+                },
             },
         },
         "protocol": {
@@ -228,6 +232,13 @@ def _replace_metadata(records: list[dict[str, Any]], metadata: dict[str, Any]) -
 
 
 def _trial_from_completion(plan: TrialPlan, sequence_index: int, completion) -> dict[str, Any]:
+    observed = {
+        "attempts": completion.attempts,
+        "latency_ms": completion.latency_ms,
+        "prompt_tokens": completion.prompt_tokens,
+        "completion_tokens": completion.completion_tokens,
+        "provider_request_id": completion.provider_request_id,
+    }
     if completion.status == "provider_error":
         retryable = bool(completion.error and completion.error.get("retryable"))
         error = {
@@ -255,7 +266,7 @@ def _trial_from_completion(plan: TrialPlan, sequence_index: int, completion) -> 
                 if retryable
                 else "Provider call failed with a nonretryable error"
             ),
-            attempts=completion.attempts, latency_ms=completion.latency_ms, error=error,
+            error=error, **observed,
         )
 
     response = completion.response if completion.response is not None else ""
@@ -273,7 +284,7 @@ def _trial_from_completion(plan: TrialPlan, sequence_index: int, completion) -> 
             parser_error_message="Response does not match the allowed response format",
             validity_reason_code="unparseable_response",
             validity_reason="Response does not identify a feasible substantive choice",
-            attempts=completion.attempts, latency_ms=completion.latency_ms,
+            **observed,
         )
 
     return build_trial(
@@ -283,8 +294,7 @@ def _trial_from_completion(plan: TrialPlan, sequence_index: int, completion) -> 
         started_at=completion.started_at, completed_at=completion.completed_at,
         prompt_text=plan.prompt, raw_response=response,
         parser_name=plan.parser_name, parser_status="parsed", parsed_value=parsed.value,
-        validity_status="valid", trial_metrics=parsed.metrics,
-        attempts=completion.attempts, latency_ms=completion.latency_ms,
+        validity_status="valid", trial_metrics=parsed.metrics, **observed,
     )
 
 
@@ -305,6 +315,65 @@ def _interrupted_trial(plan: TrialPlan, sequence_index: int, started_at: str) ->
             "retryable": True, "details": {},
         },
     )
+
+
+def check_resume_metadata(
+    metadata: dict[str, Any], expected: dict[str, Any]
+) -> None:
+    """Reject a resume whose saved settings differ from the current ones."""
+    if (
+        metadata["model"]["parameters"]["provider_options"].get("request_mode")
+        != expected["model"]["parameters"]["provider_options"]["request_mode"]
+    ):
+        raise ValueError("a run must be resumed in the live or batch mode it started in")
+    for field in (
+        "benchmark_version", "schema_version", "experiment", "model", "protocol"
+    ):
+        if metadata[field] != expected[field]:
+            raise ValueError(f"resume metadata has stale {field}")
+    for field in (
+        "capture_method", "code_revision", "repository_dirty", "runner",
+        "python_version", "platform",
+    ):
+        if metadata["provenance"][field] != expected["provenance"][field]:
+            raise ValueError(f"resume metadata has stale provenance {field}")
+    if metadata["run"]["id"] != expected["run"]["id"]:
+        raise ValueError("resume file has a different run identifier")
+
+
+def load_completed_run(
+    records: list[dict[str, Any]], paths: RunPaths
+) -> dict[str, Any] | None:
+    """Return a finished run after revalidating it, or None if work remains."""
+    if records[0]["metadata"]["run"]["status"] != "completed" or not paths.derived.is_file():
+        return None
+    derived = read_json(paths.derived)
+    findings = validate_result_pair(records, derived)
+    if findings:
+        first = findings[0]
+        raise ValueError(
+            f"completed resume input failed validation with {first.code} "
+            f"{first.message}"
+        )
+    return {"raw": records, "derived": derived, "paths": paths}
+
+
+def complete_run(
+    metadata: dict[str, Any], records: list[dict[str, Any]], paths: RunPaths
+) -> dict[str, Any]:
+    """Aggregate, validate, and save a run whose every trial has been observed."""
+    metadata["run"]["status"] = "completed"
+    metadata["run"]["completed_at"] = utc_now()
+    _replace_metadata(records, metadata)
+    metrics = aggregate_trials(records)
+    derived = build_aggregate_result(metadata, metrics)
+    findings = validate_result_pair(records, derived)
+    if findings:
+        first = findings[0]
+        raise ValueError(f"canonical result failed validation with {first.code} {first.message}")
+    write_jsonl(paths.raw, records)
+    write_json(paths.derived, derived)
+    return {"raw": records, "derived": derived, "paths": paths}
 
 
 def run_experiment(
@@ -330,6 +399,10 @@ def run_experiment(
     capture_method = "fixture" if interface is not None else "native"
     if capture_method == "native":
         require_clean_repository(root)
+    if paths.batch_journal.exists():
+        raise ValueError(
+            f"run {run_id} was started in batch mode and must be resumed with --batch"
+        )
     if paths.raw.exists() and not resume:
         raise FileExistsError(f"raw run already exists at {paths.raw}")
 
@@ -340,33 +413,9 @@ def run_experiment(
             model_id, config, run_id, metadata["run"]["started_at"],
             runner=runner, project_root=root, capture_method=capture_method,
         )
-        for field in (
-            "benchmark_version", "schema_version", "experiment", "model", "protocol"
-        ):
-            if metadata[field] != expected_metadata[field]:
-                raise ValueError(f"resume metadata has stale {field}")
-        for field in (
-            "capture_method", "code_revision", "repository_dirty", "runner",
-            "python_version", "platform",
-        ):
-            if metadata["provenance"][field] != expected_metadata["provenance"][field]:
-                raise ValueError(f"resume metadata has stale provenance {field}")
-        if metadata["run"]["id"] != run_id:
-            raise ValueError("resume file has a different run identifier")
-        if metadata["model"]["id"] != model_id:
-            raise ValueError("resume file has a different model identifier")
-        if metadata["experiment"]["id"] != experiment_id:
-            raise ValueError("resume file has a different experiment identifier")
-        if metadata["run"]["status"] == "completed" and paths.derived.is_file():
-            derived = read_json(paths.derived)
-            findings = validate_result_pair(records, derived)
-            if findings:
-                first = findings[0]
-                raise ValueError(
-                    f"completed resume input failed validation with {first.code} "
-                    f"{first.message}"
-                )
-            return {"raw": records, "derived": derived, "paths": paths}
+        check_resume_metadata(metadata, expected_metadata)
+        if completed := load_completed_run(records, paths):
+            return completed
         metadata["run"]["status"] = "running"
         metadata["run"]["completed_at"] = None
         metadata["run"]["attempt"] += 1
@@ -436,18 +485,7 @@ def run_experiment(
             )
         write_jsonl(paths.raw, records)
 
-    metadata["run"]["status"] = "completed"
-    metadata["run"]["completed_at"] = utc_now()
-    _replace_metadata(records, metadata)
-    metrics = aggregate_trials(records)
-    derived = build_aggregate_result(metadata, metrics)
-    findings = validate_result_pair(records, derived)
-    if findings:
-        first = findings[0]
-        raise ValueError(f"canonical result failed validation with {first.code} {first.message}")
-    write_jsonl(paths.raw, records)
-    write_json(paths.derived, derived)
-    return {"raw": records, "derived": derived, "paths": paths}
+    return complete_run(metadata, records, paths)
 
 
 def report_provider_outage(error: ProviderOutageError, run_id: str) -> None:

@@ -20,20 +20,12 @@ except ImportError:
 RESPONSES_API_MODELS = {"gpt-5.2-pro"}
 
 class LLMInterface:
+    provider_name = "OpenAI"
+    api_key_variable = "OPENAI_API_KEY"
+
     def __init__(self, model_id: str = "gpt-4o", device: str = "auto"):
         self.model_id = model_id
-        if OpenAI is None:
-            raise ImportError("OpenAI python package is not installed. Please install it with `pip install openai`.")
-        
-        api_key = os.getenv("OPENAI_API_KEY")
-        if not api_key:
-            # Try to get from client if already configured globally (less likely but possible)
-            pass
-            # We don't raise strict error here to allow for some other auth methods if openai client handles it, 
-            # but usually key is needed.
-            print("Warning: OPENAI_API_KEY environment variable not set.")
-            
-        self.client = OpenAI(api_key=api_key, max_retries=0)
+        self.client = self._create_client()
 
         # Determine which API mode to use for this model
         if self.model_id in RESPONSES_API_MODELS or self.model_id.startswith("gpt-5.2-pro-"):
@@ -41,7 +33,60 @@ class LLMInterface:
         else:
             self._api_mode = "chat"
 
-        print(f"Initialized OpenAI interface for: {self.model_id} (api: {self._api_mode})")
+        print(f"Initialized {self.provider_name} interface for: {self.model_id} (api: {self._api_mode})")
+
+    def _create_client(self):
+        if OpenAI is None:
+            raise ImportError("OpenAI python package is not installed. Please install it with `pip install openai`.")
+
+        api_key = os.getenv(self.api_key_variable)
+        base_url = self._base_url()
+        if not api_key:
+            if base_url is not None:
+                # The client library would otherwise fall back to the OpenAI key
+                # and send it to another provider.
+                raise RuntimeError(f"{self.api_key_variable} is not set")
+            print(f"Warning: {self.api_key_variable} environment variable not set.")
+        return OpenAI(api_key=api_key, base_url=base_url, max_retries=0)
+
+    def _base_url(self) -> Optional[str]:
+        """Return the API address, or None for the client library's default."""
+        return None
+
+    def build_request(self, prompt: str, max_new_tokens: int, temperature: float,
+                      return_logprobs: bool = False) -> Dict:
+        """Return the request body shared by live and batch calls."""
+        if self._api_mode == "responses":
+            # Responses API: no temperature, no logprobs
+            kwargs = {
+                "model": self.model_id,
+                "input": prompt,
+                "max_output_tokens": max_new_tokens,
+                # Do not retain Responses API application state. This makes
+                # the request match the stateless control recorded in run
+                # metadata.
+                "store": False,
+            }
+            if effort := openai_reasoning_effort(self.model_id):
+                kwargs["reasoning"] = {"effort": effort}
+            return kwargs
+
+        # Chat Completions API (default for most models)
+        # Handle parameter differences for newer models (o1, gpt-5, etc)
+        token_param = "max_completion_tokens" if self.model_id.startswith(("o1", "o3", "gpt-5")) else "max_tokens"
+        kwargs = {
+            "model": self.model_id,
+            "messages": [{"role": "user", "content": prompt}],
+            token_param: max_new_tokens,
+        }
+        if not self.model_id.startswith(("o1", "o3", "gpt-5")):
+            kwargs["temperature"] = temperature
+        if effort := openai_reasoning_effort(self.model_id):
+            kwargs["reasoning_effort"] = effort
+        if return_logprobs:
+            kwargs["logprobs"] = True
+            kwargs["top_logprobs"] = 5  # Capture enough to find A and B
+        return kwargs
 
     def generate_response(self, prompt: str, max_new_tokens: int = 64, temperature: float = 0.5,
                          return_logprobs: bool = False, verbose: bool = False) -> Tuple[str, Optional[Dict]]:
@@ -57,20 +102,9 @@ class LLMInterface:
         prompt_tokens = completion_tokens = None
         try:
             logprob_dict = None
+            kwargs = self.build_request(prompt, max_new_tokens, temperature, return_logprobs)
 
             if self._api_mode == "responses":
-                # Responses API: no temperature, no logprobs
-                kwargs = {
-                    "model": self.model_id,
-                    "input": prompt,
-                    "max_output_tokens": max_new_tokens,
-                    # Do not retain Responses API application state. This makes
-                    # the request match the stateless control recorded in run
-                    # metadata.
-                    "store": False,
-                }
-                if effort := openai_reasoning_effort(self.model_id):
-                    kwargs["reasoning"] = {"effort": effort}
                 response = self.client.responses.create(
                     **kwargs,
                 )
@@ -79,24 +113,6 @@ class LLMInterface:
                     prompt_tokens = getattr(response.usage, "input_tokens", None)
                     completion_tokens = getattr(response.usage, "output_tokens", None)
             else:
-                # Chat Completions API (default for most models)
-                # Handle parameter differences for newer models (o1, gpt-5, etc)
-                token_param = "max_completion_tokens" if self.model_id.startswith(("o1", "o3", "gpt-5")) else "max_tokens"
-
-                kwargs = {
-                    "model": self.model_id,
-                    "messages": [{"role": "user", "content": prompt}],
-                    token_param: max_new_tokens,
-                }
-                if not self.model_id.startswith(("o1", "o3", "gpt-5")):
-                    kwargs["temperature"] = temperature
-                if effort := openai_reasoning_effort(self.model_id):
-                    kwargs["reasoning_effort"] = effort
-
-                if return_logprobs:
-                    kwargs["logprobs"] = True
-                    kwargs["top_logprobs"] = 5  # Capture enough to find A and B
-
                 response = self.client.chat.completions.create(**kwargs)
                 content = response.choices[0].message.content or ""
 
@@ -111,7 +127,7 @@ class LLMInterface:
                         logprob_dict = self._extract_logprobs(first_token_logprobs)
 
         except Exception as e:
-            print(f"Error calling OpenAI API: {e}")
+            print(f"Error calling {self.provider_name} API: {e}")
             log_model_call(
                 model=self.model_id, prompt_chars=len(prompt), response="",
                 latency_ms=(time.time() - t0) * 1000, valid=False,

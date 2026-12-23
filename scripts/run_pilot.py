@@ -26,6 +26,8 @@ DEFAULT_PILOT_MODEL = "gemini-2.5-flash-lite"
 PROVIDER_CREDENTIALS = {
     "openai": "OPENAI_API_KEY",
     "anthropic": "ANTHROPIC_API_KEY",
+    "xai": "XAI_API_KEY",
+    "alibaba": "DASHSCOPE_API_KEY",
     "google": "GOOGLE_API_KEY",
 }
 

@@ -17,6 +17,9 @@ PROVIDER_SDK_PACKAGES = {
     "openai": "openai",
     "anthropic": "anthropic",
     "google": "google-genai",
+    # Both providers are called through the OpenAI client library.
+    "xai": "openai",
+    "alibaba": "openai",
 }
 
 
@@ -40,6 +43,22 @@ def google_thinking_control(model_id: str) -> dict[str, Any]:
     if model_id.startswith("gemini-3.1-flash-lite"):
         return {"thinking_level": "minimal"}
     raise ValueError(f"no pinned Google thinking control for {model_id!r}")
+
+
+def xai_reasoning_effort(model_id: str) -> str:
+    # The model always reasons, so the lowest level it accepts is used.
+    if model_id.startswith("grok-4.7"):
+        return "low"
+    raise ValueError(f"no pinned xAI reasoning control for {model_id!r}")
+
+
+def alibaba_thinking_control(model_id: str) -> bool | None:
+    """Return the ``enable_thinking`` value, or None where it does not apply."""
+    if model_id.startswith("qwen-max"):
+        return None
+    if model_id.startswith(("qwen3.8-", "qwen3.7-", "qwen-plus", "qwen-flash")):
+        return False
+    raise ValueError(f"no pinned Alibaba thinking control for {model_id!r}")
 
 
 def recorded_inference_controls(
@@ -85,6 +104,29 @@ def recorded_inference_controls(
                 **thinking,
                 "include_thoughts": False,
                 "safety_thresholds": dict(GOOGLE_SAFETY_THRESHOLDS),
+                "stateless_request": True,
+                **sdk_controls,
+            },
+        }
+    if provider == "xai":
+        effort = xai_reasoning_effort(api_model_id)
+        return {
+            "requested_reasoning_mode": effort,
+            "effective_reasoning_mode": effort,
+            "provider_options": {
+                "reasoning_effort": effort,
+                "stateless_request": True,
+                **sdk_controls,
+            },
+        }
+    if provider == "alibaba":
+        thinking = alibaba_thinking_control(api_model_id)
+        mode = "not_supported" if thinking is None else "disabled"
+        return {
+            "requested_reasoning_mode": mode,
+            "effective_reasoning_mode": mode,
+            "provider_options": {
+                "enable_thinking": thinking,
                 "stateless_request": True,
                 **sdk_controls,
             },

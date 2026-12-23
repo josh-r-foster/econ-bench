@@ -20,8 +20,17 @@ def get_model_interface(model_id: str):
         module = importlib.import_module("src.models.google.wrapper")
         return module.LLMInterface(model_id=model_id)
 
+    if model_id.startswith("grok-"):
+        module = importlib.import_module("src.models.xai.wrapper")
+        return module.LLMInterface(model_id=model_id)
+
+    # Hosted Qwen models. The local checkpoints use the "Qwen/" prefix.
+    if model_id.startswith("qwen"):
+        module = importlib.import_module("src.models.alibaba.wrapper")
+        return module.LLMInterface(model_id=model_id)
+
     if model_id not in MODEL_MAP:
-        raise ValueError(f"Model {model_id} not supported. Available: {list(MODEL_MAP.keys())}, OpenAI models (gpt-*), or Anthropic models (claude-*)")
+        raise ValueError(f"Model {model_id} not supported. Available: {list(MODEL_MAP.keys())}, OpenAI models (gpt-*), Anthropic models (claude-*), Google models (gemini-*), xAI models (grok-*), or hosted Qwen models (qwen*)")
         
     module_path = MODEL_MAP[model_id]
     module = importlib.import_module(module_path)

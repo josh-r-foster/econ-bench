@@ -10,6 +10,7 @@ from typing import Any, Callable
 
 from dotenv import load_dotenv
 
+from src.models.batching import RETRYABLE_STATUS_CODES
 from src.models.logger import log_event
 from src.models.registry import get_model_interface
 from src.results.provenance import text_sha256, utc_now
@@ -40,11 +41,11 @@ class CompletionResult:
     attempts: int
     started_at: str
     completed_at: str
-    latency_ms: float
+    latency_ms: float | None
     error: dict[str, Any] | None
-
-
-_RETRYABLE_STATUS_CODES = {408, 409, 425, 429, 500, 502, 503, 504}
+    prompt_tokens: int | None = None
+    completion_tokens: int | None = None
+    provider_request_id: str | None = None
 
 
 def is_retryable_transport_error(exception: Exception) -> bool:
@@ -79,7 +80,7 @@ def is_retryable_transport_error(exception: Exception) -> bool:
         status_code = int(status_code) if status_code is not None else None
     except (TypeError, ValueError):
         status_code = None
-    return status_code in _RETRYABLE_STATUS_CODES
+    return status_code in RETRYABLE_STATUS_CODES
 
 
 def resolve_model_binding(

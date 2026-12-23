@@ -18,6 +18,9 @@ python src/tasks/run_batch.py --model gpt-4o
 python src/tasks/beauty_contest.py --model gpt-4o
 python src/tasks/stag_hunt.py --model gpt-4o
 
+# Run through the provider's discounted batch endpoint (add --resume to continue)
+python scripts/run_benchmark.py --model gpt-4o --run-id RUN_ID --batch
+
 # Rebuild dashboard files and the website catalog from canonical results
 python scripts/update_leaderboard.py
 
@@ -41,6 +44,9 @@ src/
     openai/         # GPT-4o, o1, o3, gpt-5 family
     anthropic/      # Claude family
     google/         # Gemini family
+    xai/            # Grok family (OpenAI-compatible API)
+    alibaba/        # Hosted Qwen models (OpenAI-compatible API)
+    batching.py     # Batch endpoint senders for all five hosted providers
     llama_*/        # Local Llama (requires GPU + HuggingFace token)
     qwen_*/         # Local Qwen (requires GPU)
   tasks/            # One script per experiment
@@ -137,6 +143,8 @@ class LLMInterface:
 OPENAI_API_KEY=sk-...
 ANTHROPIC_API_KEY=sk-ant-...
 GOOGLE_API_KEY=...
+XAI_API_KEY=...
+DASHSCOPE_API_KEY=...                 # Alibaba, Singapore region by default
 ECONBENCH_LOG_DIR=data/results/runs   # override trace log location; set to "none" to disable
 ECONBENCH_EXPERIMENT=independence     # optionally tag traces with experiment name
 ```
