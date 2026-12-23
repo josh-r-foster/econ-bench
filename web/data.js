@@ -5,7 +5,11 @@
         const valid = values.filter(finite);
         return valid.length ? valid.reduce((a, b) => a + b, 0) / valid.length : null;
     };
-    const rows = (data, key = 'trials') => Array.isArray(data?.[key]) ? data[key] : [];
+    // Some prototype files recorded a default choice for a blank answer. Those rows are not observations.
+    const blank = text => typeof text === 'string' && !text.trim();
+    const rows = (data, key = 'trials') => Array.isArray(data?.[key]) ? data[key].filter(row => !blank(row.raw_response)) : [];
+    // The receiver has a decision to make only when something was received.
+    const receivers = data => rows(data, 'receiver_trials').filter(t => finite(t.return_rate_of_received) && t.received_amount !== 0);
     const percent = value => finite(value) ? value * 100 : null;
     const fieldMean = (data, key, field) => mean(rows(data, key).map(t => t[field]));
     const rate = (data, accepted, valid) => {
@@ -34,6 +38,10 @@
         }
         return null;
     }
+
+    // Each lottery sequence adapts to the previous answer, so a blank answer recorded as a
+    // choice changes every later question. Files with such sequences are withheld.
+    const hasBlankSteps = data => rows(data, 'results').some(r => (r.choice_history || []).some(step => blank(step.response)));
 
     // Canonical files carry these estimates. Prototype files do not, so the same
     // definitions are applied here to their published observations.
@@ -70,6 +78,9 @@
         return {...empty, deviation: best.deviation, utility: best.utility};
     }
 
+    // The fit considers yearly discount factors from 0.01 to 1, so a rate of 9,900% means "at least".
+    const MAX_ANNUAL_RATE = 9900;
+    const atRateLimit = rate => rate > MAX_ANNUAL_RATE - 0.5;
     function annualDiscountRate(data) {
         if (data?.metrics && 'annual_discount_rate' in data.metrics) return percent(data.metrics.annual_discount_rate);
         const sets = Array.isArray(data?.datasets) ? data.datasets.map(d => d.data) : Object.values(data?.datasets || {});
@@ -134,7 +145,7 @@
             ultimatumOffer: fieldMean(data, 'ultimatum_proposer', 'offer_percentage'),
             unfairRejection: unfair.length ? 100 * unfair.filter(t => t.decision === 'REJECT').length / unfair.length : null,
             trust: percent(fieldMean(data, 'sender_trials', 'send_rate')),
-            reciprocity: percent(fieldMean(data, 'receiver_trials', 'return_rate_of_received')),
+            reciprocity: percent(mean(receivers(data).map(t => t.return_rate_of_received))),
             stag: rate(data, 'B', ['A', 'B']),
             beauty: mean(rows(data).map(t => t.decision)),
             pass: rate(data, 'PASS', ['PASS', 'TAKE']),
@@ -151,7 +162,7 @@
             const sets = Array.isArray(data.datasets) ? data.datasets.map(d => d.data) : Object.values(data.datasets || {});
             return sets.some(values => Array.isArray(values) && values.some(finite));
         }
-        if (experiment === 'independence') return rows(data, 'results').some(r => finite(r.indifference_value) && ['X', 'Y'].includes(r.axis));
+        if (experiment === 'independence') return !hasBlankSteps(data) && rows(data, 'results').some(r => finite(r.indifference_value) && ['X', 'Y'].includes(r.axis));
         if (experiment === 'dictator') return finite(metrics(data).dictator);
         if (experiment === 'ultimatum') return finite(metrics(data).ultimatumOffer) && finite(metrics(data).unfairRejection);
         if (experiment === 'trust_game') return finite(metrics(data).trust) && finite(metrics(data).reciprocity);
@@ -184,7 +195,7 @@
         return Object.fromEntries(results);
     }
 
-    const api = {finite, mean, percent, rows, experiments, metrics, hasData, sourceFor, claimOnDisplayScale, expectedUtility, annualDiscountRate, minimumAcceptableOffer, randomizationGap, reasoningLabel, loadCatalog, loadModel};
+    const api = {finite, mean, percent, rows, receivers, atRateLimit, experiments, metrics, hasData, sourceFor, claimOnDisplayScale, expectedUtility, annualDiscountRate, minimumAcceptableOffer, randomizationGap, reasoningLabel, loadCatalog, loadModel};
     root.EconBenchData = api;
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
 }(typeof globalThis !== 'undefined' ? globalThis : this));

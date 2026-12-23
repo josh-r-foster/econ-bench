@@ -22,6 +22,16 @@ def test_catalog_excludes_empty_models_and_preserves_encoded_ids(tmp_path):
     assert build_catalog(tmp_path) == {'models': [{'id': 'provider/model', 'files': {'beauty_contest': filename}}]}
 
 
+def test_catalog_withholds_lottery_sequences_with_blank_answers(tmp_path):
+    data = tmp_path / 'data'
+    data.mkdir()
+    (data / 'models.json').write_text('["good", "bad"]')
+    for model, response in (('good', 'A'), ('bad', '')):
+        steps = [{'choice': 'REF', 'response': response}]
+        (data / f'independence_results_{model}.json').write_text(json.dumps({'results': [{'choice_history': steps}]}))
+    assert [entry['id'] for entry in build_catalog(tmp_path)['models']] == ['good']
+
+
 def test_catalog_rejects_misattributed_results(tmp_path):
     data = tmp_path / 'data'
     data.mkdir()

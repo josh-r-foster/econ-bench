@@ -91,7 +91,6 @@
       "id": "gemini-2.5-flash",
       "files": {
         "time": "time_experiment_gemini-2.5-flash.json",
-        "independence": "independence_results_gemini-2.5-flash.json",
         "beauty_contest": "beauty_contest_experiment_gemini-2.5-flash.json",
         "social": "social_experiment_gemini-2.5-flash.json"
       }
@@ -132,12 +131,6 @@
       "id": "claude-haiku-4-5-20251001",
       "files": {
         "beauty_contest": "beauty_contest_experiment_claude-haiku-4-5-20251001.json"
-      }
-    },
-    {
-      "id": "claude-sonnet-4-5-20250929",
-      "files": {
-        "beauty_contest": "beauty_contest_experiment_claude-sonnet-4-5-20250929.json"
       }
     },
     {
