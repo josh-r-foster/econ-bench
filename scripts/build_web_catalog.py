@@ -18,6 +18,18 @@ def model_key(model):
     return model_id_to_path_component(model)
 
 
+def has_blank_steps(data):
+    """Whether a lottery sequence recorded a blank answer as a choice.
+
+    Each question depends on the previous answer, so the whole sequence is affected.
+    """
+    return any(
+        isinstance(step.get('response'), str) and not step['response'].strip()
+        for result in data.get('results', [])
+        for step in result.get('choice_history', [])
+    )
+
+
 def build_catalog(web_root):
     models = json.loads((web_root / 'data/models.json').read_text())
     catalog = {'models': []}
@@ -30,6 +42,8 @@ def build_catalog(web_root):
             path = web_root / 'data' / filename
             if path.is_file():
                 data = json.loads(path.read_text())
+                if experiment == 'independence' and has_blank_steps(data):
+                    continue
                 owner = data.get('model_id', data.get('model'))
                 if owner is not None and owner != model:
                     raise ValueError(f'{path}: result model does not match filename')

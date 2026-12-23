@@ -13,7 +13,7 @@
         time: {
             description: 'How much the model discounts money it must wait for, as an annual rate. A lower rate means more patience. Present bias is the share of comparisons in which adding the same delay to both rewards made the model more patient.',
             headers: ['Annual discount rate', 'Present bias'], first: 'ascending',
-            values: data => [cell(D.annualDiscountRate(data), pct), cell(D.percent(data.metrics?.diagnostics?.present_bias?.bias_rate), pct)],
+            values: data => [cell(D.annualDiscountRate(data), v => D.atRateLimit(v) ? '9,900% or more' : pct(v)), cell(D.percent(data.metrics?.diagnostics?.present_bias?.bias_rate), pct)],
         },
         independence: {
             description: 'How far the model’s choices between gambles sit from the closest preferences that satisfy expected utility, in percentage points. A smaller gap means a closer fit, and random variation in answers also widens it. Risk attitude is the utility of $500 when $0 is 0 and $1,000 is 1: above 0.5 is risk averse, and below 0.5 is risk seeking.',
@@ -41,7 +41,7 @@
             headers: ['Share sent', 'Share returned', 'Sender / receiver choices'], first: 'descending',
             values: data => {
                 const senders = countField(data, 'sender_trials', 'send_rate');
-                return [cell(D.metrics(data).trust, pct), cell(D.metrics(data).reciprocity, pct), {value: senders, text: `${senders} / ${countField(data, 'receiver_trials', 'return_rate_of_received')}`}];
+                return [cell(D.metrics(data).trust, pct), cell(D.metrics(data).reciprocity, pct), {value: senders, text: `${senders} / ${D.receivers(data).length}`}];
             },
         },
         stag_hunt: {

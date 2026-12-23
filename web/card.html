@@ -1015,7 +1015,7 @@
                 prizes.forEach((prize, idx) => {
                     const scatterData = [];
                     if (data.trials) {
-                        const relevant = data.trials.filter(t => t.prize === prize);
+                        const relevant = D.rows(data).filter(t => t.prize === prize && D.finite(t.decision));
                         relevant.forEach(t => {
                             // Jitter X axis slightly to prevent total overlap
                             const jitter = (Math.random() - 0.5) * 0.4;
@@ -1180,7 +1180,7 @@
                 if (trustReceiverChart) trustReceiverChart.destroy();
 
                 // Nothing can be returned when nothing was received.
-                const receiverTrials = (data.receiver_trials || []).filter(t => Number.isFinite(t.return_rate_of_received));
+                const receiverTrials = D.receivers(data);
                 const receiverDatasets = trustSeriesByEndowment(
                     receiverTrials,
                     t => ({
@@ -1189,8 +1189,8 @@
                     })
                 );
                 receiverDatasets.push({
-                    label: '> FULL_RECIPROCITY (100%)',
-                    data: [{ x: 0, y: 100 }, { x: 100, y: 100 }],
+                    label: '> BREAK_EVEN (33.3%)',
+                    data: [{ x: 0, y: 100 / 3 }, { x: 100, y: 100 / 3 }],
                     type: 'line',
                     borderColor: 'rgba(0,0,0,0.3)',
                     borderWidth: 2,

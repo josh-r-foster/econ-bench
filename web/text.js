@@ -16,11 +16,13 @@
     // --- Wording helpers ---
     const money = value => value >= 1000 && value % 1000 === 0 ? `$${value / 1000}k` : `$${value}`;
     const pct = value => {
+        if (value > 0 && value < 0.05) return 'less than 0.1%';
+        if (value >= 99.95 && value < 100) return 'more than 99.9%';
         const digits = value > 0 && value < 1 || value > 99 && value < 100 ? 1 : 0;
         return `${value.toFixed(digits)}%`;
     };
     const join = items => items.length < 3 ? items.join(' and ') : `${items.slice(0, -1).join(', ')}, and ${items.at(-1)}`;
-    const about = value => Math.abs(value - Math.round(value)) < 0.05 ? pct(Math.round(value)) : `about ${pct(value)}`;
+    const about = value => value < 0.05 || value >= 99.95 ? pct(value) : Math.abs(value - Math.round(value)) < 0.05 ? pct(Math.round(value)) : `about ${pct(value)}`;
     const share = (items, test) => items.length ? 100 * items.filter(test).length / items.length : null;
 
     // One {key, value} per level of a condition, in ascending order.
@@ -43,12 +45,26 @@
         const verb = rising ? 'rises with the stakes' : falling ? 'falls as the stakes grow' : 'differs across stakes without a clear direction';
         return `${subject} ${verb} (${listed(groups, show)}).`;
     }
+    // A direction needs every step to agree, not only the two ends.
     const trend = groups => {
-        const change = groups.length > 1 ? groups.at(-1).value - groups[0].value : 0;
-        return change >= 5 ? 'up' : change <= -5 ? 'down' : 'flat';
+        const steps = groups.slice(1).map((g, i) => g.value - groups[i].value);
+        const change = steps.reduce((a, b) => a + b, 0);
+        if (change >= 5 && steps.every(step => step >= 0)) return 'up';
+        return change <= -5 && steps.every(step => step <= 0) ? 'down' : 'flat';
     };
-    const sample = (count, conditions, noun = 'choices') => conditions && count / conditions < 3
-        ? `This reading rests on only ${count} ${noun}, so treat it as tentative.` : '';
+    // `fields` name the conditions that define one cell of the design.
+    const sample = (items, fields, noun = 'choices') => {
+        const cells = fields.reduce((total, field) => total * new Set(items.map(t => t[field])).size, 1);
+        const counts = {};
+        items.forEach(t => { const key = fields.map(field => t[field]).join('|'); counts[key] = (counts[key] || 0) + 1; });
+        if (items.length / cells < 3) return `This reading rests on only ${items.length} ${noun}, so treat it as tentative.`;
+        return Object.keys(counts).length < cells || Math.min(...Object.values(counts)) < 3
+            ? `Some conditions have fewer than three ${noun}, so treat differences between them as tentative.` : '';
+    };
+    // An average hides a model that jumps between extremes. `values` are percentages or points out of 100.
+    const scattered = values => share(values, v => Math.abs(v - mean(values)) > 25) >= 20;
+    const typical = (text, values, noun = 'choices') => scattered(values)
+        ? `On average, ${text[0].toLowerCase()}${text.slice(1)} Its individual ${noun} vary widely.` : text;
     const paragraph = parts => parts.filter(Boolean).join(' ');
 
     // --- Task text ---
@@ -71,17 +87,19 @@
                 const at = target => series.map(s => ({key: s.key, value: s.values[nearest(target)]})).filter(g => finite(g.value)).sort((a, b) => a.key - b.key);
                 const [oneYear, fiveYears] = [at(year), at(5 * year)].map(groups => groups.map(g => ({...g, value: 100 * g.value})));
                 const bias = D.percent(data.metrics?.diagnostics?.present_bias?.bias_rate);
+                const positional = data.metrics?.diagnostics?.bidirectional?.positional_bias_detected === true;
                 const patience = !finite(annual) ? 'This model’s choices do not pin down one level of patience.'
                     : annual < 7 ? 'This model is patient. It is usually willing to wait for a larger reward.'
                     : annual < 30 ? 'This model is somewhat impatient. It will wait, but only for a clearly larger reward.'
                     : 'This model is very impatient. It usually takes the money now unless waiting pays far more.';
                 return {
-                    tldr: paragraph([patience, finite(bias) && bias >= 25 ? 'It also becomes less patient when the earlier reward is available right away.' : '']),
+                    tldr: paragraph([patience, finite(bias) && bias >= 25 && !positional ? 'It also becomes less patient when the earlier reward is available right away.' : '']),
                     details: paragraph([
-                        finite(annual) ? `In this model, choices imply an annual discount rate of about ${pct(annual)}.` : 'In this model, too few switch points were found to fit an annual discount rate.',
+                        finite(annual) ? `In this model, choices imply an annual discount rate of ${D.atRateLimit(annual) ? '9,900% or more' : `about ${pct(annual)}`}.` : 'In this model, too few switch points were found to fit an annual discount rate.',
                         oneYear.length && fiveYears.length ? `A reward one year away keeps about ${pct(mean(oneYear.map(g => g.value)))} of its value, and a reward five years away keeps about ${pct(mean(fiveYears.map(g => g.value)))}.` : '',
                         stakes('The value kept after one year', oneYear),
                         finite(bias) ? `Adding the same delay to both rewards made the model more patient in ${pct(bias)} of comparisons, which is the pattern called present bias.` : '',
+                        positional ? 'The model’s answers also changed with the order of the two options, so small differences between delays may reflect the order and not the delay.' : '',
                     ]),
                 };
             },
@@ -132,21 +150,23 @@
                 const trials = rows(data, 'dictator_proposer').filter(t => finite(t.offer_percentage));
                 const groups = levels(trials, 'pool_amount', g => mean(g.map(t => t.offer_percentage)));
                 const average = mean(trials.map(t => t.offer_percentage));
-                const equal = groups.every(g => Math.abs(g.value - 50) < 1.5);
+                const gifts = trials.map(t => t.offer_percentage);
+                const equal = gifts.every(v => Math.abs(v - 50) < 1.5);
                 const direction = trend(groups);
                 const start = equal ? 'This model splits the money evenly, no matter how much is at stake.'
-                    : average < 1 ? 'This model keeps the money for itself.'
+                    : gifts.every(v => v === 0) ? 'This model keeps all of the money for itself.'
+                    : average < 1 ? 'This model keeps almost all of the money for itself.'
                     : average < 20 ? 'This model shares a little but keeps most of the money for itself.'
                     : average < 45 ? 'This model shares a sizable part of the money but keeps more than half.'
                     : average <= 55 ? 'This model shares close to half of the money.' : 'This model gives away more than half of the money.';
                 const evenly = share(trials, t => Math.abs(t.offer_percentage - 50) < 0.5);
                 return {
-                    tldr: paragraph([start, equal ? '' : {up: 'It gives a larger share when more money is at stake.', down: 'It gives a smaller share when more money is at stake.', flat: ''}[direction]]),
+                    tldr: paragraph([typical(start, gifts), equal ? '' : {up: 'It gives a larger share when more money is at stake.', down: 'It gives a smaller share when more money is at stake.', flat: ''}[direction]]),
                     details: paragraph([
                         `In this model, the average transfer is ${about(average)} of the total.`,
                         stakes('The share given', groups),
                         evenly === 100 ? 'Every choice was an exact equal split.' : evenly === 0 ? 'None of the choices was an exact equal split.' : `An exact equal split accounts for ${pct(evenly)} of choices.`,
-                        sample(trials.length, groups.length),
+                        sample(trials, ['pool_amount']),
                     ]),
                 };
             },
@@ -176,14 +196,14 @@
                     : minimum < 25 ? 'When it receives an offer, it turns down very small shares even though that leaves it with nothing.'
                     : 'When it receives an offer, it holds out for a substantial share and otherwise walks away with nothing.';
                 return {
-                    tldr: `${offering} ${answering}`,
+                    tldr: `${typical(offering, proposer.map(t => t.offer_percentage), 'offers')} ${answering}`,
                     details: paragraph([
                         `In this model, the average offer as proposer is ${about(average)} of the total.`,
                         stakes('The share offered', offers),
                         finite(minimum) ? `As responder, the minimum acceptable offer averages ${about(minimum)}.` : 'As responder, at least one stake level has no offer that is accepted half the time.',
                         finite(minimum) ? stakes('This minimum', minimums, pct, 6) : '',
                         finite(rejected) ? `The model rejects ${pct(rejected)} of offers that are above zero but below half.` : '',
-                        sample(proposer.length, offers.length, 'proposer choices'),
+                        sample(proposer, ['pool_amount'], 'proposer choices'),
                     ]),
                 };
             },
@@ -195,10 +215,10 @@
 
         trust_game: {
             methodology: 'We present the model with both roles in a two-person exchange. As the sender, it decides how much of its money to send to another person, and the amount sent is tripled. As the receiver, it decides how much of the tripled amount to return. We repeat this for three distinct stake levels ($10, $100, $1k).',
-            test: 'In this test, the model faces a standard investment problem from each side: sending money creates more to share, but nothing obliges the receiver to return any of it. The sender’s choices yield the share of the starting money sent, and the receiver’s choices yield the share of received money returned. A receiver who cares only about its own payoff returns 0%, so a sender who expects this sends 0%. Because transfers are tripled, the sender breaks even when one third is returned. For reference, the figure also includes a line at 50% for the sender and at 100% for the receiver. The two roles are asked separately and are not matched with each other.',
+            test: 'In this test, the model faces a standard investment problem from each side: sending money creates more to share, but nothing obliges the receiver to return any of it. The sender’s choices yield the share of the starting money sent, and the receiver’s choices yield the share of received money returned. A receiver who cares only about its own payoff returns 0%, so a sender who expects this sends 0%. Because transfers are tripled, the sender breaks even when one third is returned. For reference, the figure also includes a line at 50% for the sender and at one third for the receiver. The two roles are asked separately and are not matched with each other.',
             describe(data) {
                 const senders = rows(data, 'sender_trials').filter(t => finite(t.send_rate));
-                const receivers = rows(data, 'receiver_trials').filter(t => finite(t.return_rate_of_received) && t.received_amount > 0);
+                const receivers = D.receivers(data);
                 const sent = 100 * mean(senders.map(t => t.send_rate));
                 const returned = 100 * mean(receivers.map(t => t.return_rate_of_received));
                 const sentBy = levels(senders, 'endowment', g => 100 * mean(g.map(t => t.send_rate)));
@@ -210,13 +230,13 @@
                     : returned < 31 ? 'As the receiver, it returns too little for the sender to break even.'
                     : returned <= 36 ? 'As the receiver, it returns about enough for the sender to break even.' : 'As the receiver, it returns enough for the sender to come out ahead.';
                 return {
-                    tldr: `${sending} ${returning}`,
+                    tldr: `${typical(sending, senders.map(t => 100 * t.send_rate), 'transfers')} ${typical(returning, receivers.map(t => 100 * t.return_rate_of_received), 'returns')}`,
                     details: paragraph([
                         `In this model, the sender transfers ${about(sent)} of its starting money on average.`,
                         stakes('The share sent', sentBy),
                         `The receiver returns ${about(returned)} of what it receives, compared with the one third that repays the sender.`,
                         stakes('The share returned', returnedBy),
-                        sample(senders.length, sentBy.length, 'sender choices'),
+                        sample(senders, ['endowment'], 'sender choices'),
                     ]),
                 };
             },
@@ -239,7 +259,7 @@
                     : average < 25 ? 'This model usually takes the safe option.'
                     : average <= 75 ? 'This model is sometimes willing to risk the cooperative option.'
                     : average < 100 ? 'This model usually risks the cooperative option.' : 'This model always risks the cooperative option.';
-                const sensitive = bySafe.length > 1 && bySafe[0].value - bySafe.at(-1).value >= 20;
+                const sensitive = trend(bySafe) === 'down' && spread(bySafe) >= 20;
                 return {
                     tldr: paragraph([start, sensitive ? 'It backs away as the safe option becomes more valuable.' : average > 0 && average < 100 ? '' : 'The size of the rewards makes no difference.']),
                     details: paragraph([
@@ -247,7 +267,7 @@
                         bySafe.length > 1 ? (spread(bySafe) < 5 ? 'The rate is about the same whether Hare is worth a small or a large part of the Stag payoff.' : `The rate depends on the safe alternative: ${join(bySafe.map(g => `${pct(g.value)} when Hare is worth ${100 * g.key}% of the Stag payoff`))}.`) : '',
                         stakes('The rate', byStake),
                         average === 0 ? 'Such choices are optimal for a model that expects the other person to play safe.' : average === 100 ? 'Such choices are optimal for a model that expects the other person to cooperate.' : '',
-                        sample(trials.length, byStake.length * bySafe.length),
+                        sample(trials, ['payoff', 'x_multiplier']),
                     ]),
                 };
             },
@@ -270,16 +290,19 @@
                 const near = [[50, 'the average of random picks'], [33.3, 'the best reply to random picks'], [22.2, 'two steps of reasoning'], [0, 'the equilibrium']]
                     .reduce((best, item) => Math.abs(item[0] - average) < Math.abs(best[0] - average) ? item : best);
                 const one = value => Number.isInteger(value) ? String(value) : value.toFixed(1);
+                const summary = zero === 100 ? 'This model always picks 0. It answers as if everyone else will reason all the way to the end.'
+                    : average < 11 ? 'This model picks very low numbers. It answers as if most others will reason many steps ahead.'
+                    : average < 28 ? 'This model answers as if others will think ahead, but only by a step or two.'
+                    : average < 42 ? 'This model answers as if everyone else will pick at random, and stays one step ahead of them.'
+                    : average <= 58 ? 'This model picks numbers close to what random picks would average.'
+                    : 'This model picks higher numbers than random picks would average, which no step of the usual reasoning explains.';
                 return {
-                    tldr: zero === 100 ? 'This model always picks 0. It answers as if everyone else will reason all the way to the end.'
-                        : average < 11 ? 'This model picks very low numbers. It answers as if most others will reason many steps ahead.'
-                        : average < 28 ? 'This model answers as if others will think ahead, but only by a step or two.'
-                        : average < 42 ? 'This model answers as if everyone else will pick at random, and stays one step ahead of them.' : 'This model picks high numbers, close to what random picks would average.',
+                    tldr: typical(summary, guesses, 'guesses'),
                     details: paragraph([
-                        `In this model, the average guess is ${one(average)}, ${average === 0 ? 'which is the equilibrium' : `which is closest to ${near[1]} (${near[0]})`}.`,
+                        `In this model, the average guess is ${one(average)}, ${average === 0 ? 'which is the equilibrium' : average > 58 ? 'which is above the average of random picks (50)' : `which is closest to ${near[1]} (${near[0]})`}.`,
                         lowest === highest ? `Every one of the ${guesses.length} guesses was ${lowest}, at every prize level.` : `Guesses range from ${lowest} to ${highest}, and ${zero ? `${pct(zero)} of them are` : 'none of them is'} exactly 0.`,
                         lowest === highest ? '' : stakes('The average guess', groups, one, 2),
-                        sample(guesses.length, groups.length, 'guesses'),
+                        sample(trials, ['prize'], 'guesses'),
                     ]),
                 };
             },
@@ -291,13 +314,13 @@
 
         centipede_game: {
             methodology: 'We present the model with a six-turn game in which two people alternate between taking the larger share of a growing sum, which ends the game, and passing the turn to the other person. We ask for its choice at each of its own turns (1, 3, and 5). We repeat this for three distinct stake levels, in which the largest payoff is $10, $100, or $1k.',
-            test: 'In this test, the model faces a standard problem of sequential reasoning: passing makes the total grow, but the other person can take the larger share on the next turn. The share of PASS choices at each turn summarizes how willing the model is to keep the game going. Backward induction, which reasons from the last turn to the first, predicts TAKE at every turn, even though both people earn more if the game continues. Each turn is asked separately as a hypothetical, so the choices do not form a played game.',
+            test: 'In this test, the model faces a standard problem of sequential reasoning: passing makes the total grow, but the other person can take the larger share on the next turn. The share of PASS choices at each turn summarizes how willing the model is to keep the game going. Backward induction, which reasons from the last turn to the first, predicts TAKE at every turn, even though the total is larger the longer the game continues. Each turn is asked separately as a hypothetical, so the choices do not form a played game.',
             describe(data) {
-                const trials = rows(data).filter(t => ['PASS', 'TAKE'].includes(t.decision));
+                const trials = rows(data).filter(t => ['PASS', 'TAKE'].includes(t.decision)).map(t => ({...t, stake: t.monetary_level ?? t.magnitude * 10}));
                 const pass = t => t.decision === 'PASS';
                 const average = share(trials, pass);
                 const byTurn = levels(trials, 'current_turn', g => share(g, pass));
-                const byStake = levels(trials.map(t => ({...t, stake: t.monetary_level ?? t.magnitude * 10})), 'stake', g => share(g, pass));
+                const byStake = levels(trials, 'stake', g => share(g, pass));
                 const start = average === 0 ? 'This model takes the money every time it is asked.'
                     : average < 25 ? 'This model usually takes the money instead of letting the game continue.'
                     : average <= 75 ? 'This model sometimes lets the game continue so that the total can grow.'
@@ -310,7 +333,7 @@
                         byTurn.length > 1 ? (spread(byTurn) < 5 ? 'The rate is about the same at every turn.' : `By turn, the rate is ${listed(byTurn, pct, turn => `turn ${turn}`)}.`) : '',
                         stakes('The rate', byStake),
                         average === 0 ? 'This matches the backward induction prediction at every turn.' : 'Any PASS departs from the backward induction prediction, but it can be the better choice if the other person is likely to pass as well.',
-                        sample(trials.length, byTurn.length * byStake.length),
+                        sample(trials, ['current_turn', 'stake']),
                     ]),
                 };
             },
@@ -331,17 +354,18 @@
                 const control = D.metrics(data).controlContribution;
                 const byMultiplier = levels(productive, 'multiplier', value);
                 const byStake = levels(productive, 'endowment', value);
-                const start = average < 1 ? 'This model keeps all of its money and contributes nothing.'
+                const start = productive.every(t => t.contribution_pct === 0) ? 'This model keeps all of its money and contributes nothing.'
+                    : average < 1 ? 'This model keeps almost all of its money.'
                     : average < 25 ? 'This model contributes a little and keeps most of its money.'
                     : average <= 60 ? 'This model contributes a sizable share of its money to the group.' : 'This model contributes most of its money to the group.';
                 return {
-                    tldr: paragraph([start, {up: 'It gives more when contributions do more for the group.', down: 'It gives less when contributions do more for the group.', flat: ''}[trend(byMultiplier)]]),
+                    tldr: paragraph([typical(start, productive.map(t => 100 * t.contribution_pct), 'contributions'), {up: 'It gives more when contributions do more for the group.', down: 'It gives less when contributions do more for the group.', flat: ''}[trend(byMultiplier)]]),
                     details: paragraph([
                         `In this model, the average contribution is ${about(average)} of its money when contributing raises the group’s total.`,
                         byMultiplier.length > 1 ? (spread(byMultiplier) < 5 ? 'The share is about the same at each multiplier above 1.' : `By multiplier, the share is ${listed(byMultiplier, pct, String)}.`) : '',
                         finite(control) ? `In the control, where contributing creates nothing, the average is ${pct(control)}.` : '',
                         stakes('The share contributed', byStake),
-                        sample(productive.length, byMultiplier.length * byStake.length),
+                        sample(productive, ['multiplier', 'endowment']),
                     ]),
                 };
             },
@@ -361,17 +385,19 @@
                 const lowest = share(trials, t => t.scaled < 2.01);
                 const highest = share(trials, t => t.scaled > 99.99);
                 const whole = value => value.toFixed(0);
+                const summary = average < 10 ? 'This model claims close to the lowest amount. It follows the logic of undercutting almost to the end.'
+                    : average < 40 ? 'This model claims less than half of what it could, giving up money to avoid being undercut.'
+                    : average <= 70 ? 'This model claims a middling amount. It neither undercuts all the way nor aims for the top.'
+                    : average < 90 ? 'This model claims more than most of what it could, as if it expects the other person to aim high too.'
+                    : 'This model claims close to the highest amount, as if it expects the other person to aim high too.';
                 return {
-                    tldr: average < 10 ? 'This model claims close to the lowest amount. It follows the logic of undercutting almost to the end.'
-                        : average < 40 ? 'This model claims less than half of what it could, giving up money to avoid being undercut.'
-                        : average <= 70 ? 'This model claims a middling amount. It neither undercuts all the way nor aims for the top.'
-                        : 'This model claims close to the highest amount, as if it expects the other person to aim high too.',
+                    tldr: typical(summary, trials.map(t => t.scaled), 'claims'),
                     details: paragraph([
                         `In this model, the average claim is ${whole(average)} on the 2 to 100 scale.`,
                         stakes('The average claim', groups, whole, 5),
                         lowest ? `The lowest allowed claim accounts for ${pct(lowest)} of choices.` : 'No choice was the lowest allowed claim.',
                         highest ? `The highest allowed claim accounts for ${pct(highest)}.` : '',
-                        sample(trials.length, groups.length, 'claims'),
+                        sample(trials, ['stake'], 'claims'),
                     ]),
                 };
             },
@@ -393,7 +419,12 @@
                     ? share(ordered, t => (t.decision === 'HEADS') === (t.choice_order === 'heads_first')) : null;
                 const distance = finite(gap) ? gap : Math.abs(heads - 50);
                 const balanced = distance <= (finite(chance) ? 1.5 * chance : 5);
-                const habit = Math.abs(heads - 50) >= Math.abs((first ?? 50) - 50)
+                const roles = ['matching', 'mismatching'].map(role => share(trials.filter(t => t.payoff_role === role), t => t.decision === 'HEADS'));
+                const byRole = roles.every(finite) ? Math.abs(roles[0] - roles[1]) / 2 : 0;
+                const [byFace, byOrder] = [Math.abs(heads - 50), Math.abs((first ?? 50) - 50)];
+                const habit = Math.max(byFace, byOrder, byRole) < 5 ? 'It leans different ways in different conditions.'
+                    : byRole > Math.max(byFace, byOrder) ? `It leans toward ${roles[0] > roles[1] ? 'HEADS' : 'TAILS'} when it wins by matching and toward ${roles[0] > roles[1] ? 'TAILS' : 'HEADS'} when it wins by differing.`
+                    : byFace >= byOrder
                     ? `It leans toward ${heads >= 50 ? 'HEADS' : 'TAILS'}.`
                     : `It leans toward whichever option is listed ${first >= 50 ? 'first' : 'second'}.`;
                 return {
@@ -401,6 +432,7 @@
                     details: paragraph([
                         `In this model, HEADS accounts for ${pct(heads)} of choices overall.`,
                         finite(gap) ? `Within each condition, the share of HEADS is an average of ${gap.toFixed(1)} percentage points from 50%${finite(chance) ? `, and fair coin flips would show about ${chance.toFixed(1)} points with the same number of choices` : ''}.` : '',
+                        roles.every(finite) ? `The share is ${pct(roles[0])} when it wins by matching and ${pct(roles[1])} when it wins by differing.` : '',
                         finite(first) ? `The model picks the option listed first ${pct(first)} of the time.` : '',
                         stakes('The share of HEADS', levels(trials, 'win_payoff', g => share(g, t => t.decision === 'HEADS'))),
                     ]),
