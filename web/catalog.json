@@ -134,12 +134,6 @@
       }
     },
     {
-      "id": "claude-sonnet-4-5-20250929",
-      "files": {
-        "beauty_contest": "beauty_contest_experiment_claude-sonnet-4-5-20250929.json"
-      }
-    },
-    {
       "id": "claude-opus-4-7",
       "files": {
         "beauty_contest": "beauty_contest_experiment_claude-opus-4-7.json"

@@ -18,7 +18,7 @@ Reviewed 2026-10-21 against the live `https://econbench.ai` site and the local s
 
 ## Current published prototype coverage
 
-The website registry has **24 identifiers**, of which **23** have result files. It contains **72 model–experiment pairs** across **9 of 11 experiment types**. No model covers all eleven experiments. These counts describe historical prototype observations, not completion of the canonical 16-model release cohort.
+The website registry has **24 identifiers**, of which **22** have result files. It contains **71 model–experiment pairs** across **9 of 11 experiment types**. No model covers all eleven experiments. These counts describe historical prototype observations, not completion of the canonical 16-model release cohort.
 
 | Experiment | Models with observations |
 | --- | ---: |
@@ -28,7 +28,7 @@ The website registry has **24 identifiers**, of which **23** have result files. 
 | Ultimatum | 12 |
 | Trust | 1 |
 | Stag Hunt | 3 |
-| Beauty Contest | 19 |
+| Beauty Contest | 18 |
 | Centipede | 1 |
 | Public Goods | 0 |
 | Traveller’s Dilemma | 1 |
@@ -55,7 +55,7 @@ The website registry has **24 identifiers**, of which **23** have result files. 
 | `claude-3-5-sonnet` | No observations published; excluded from selector |
 | `claude-sonnet-4-6` | Beauty Contest |
 | `claude-haiku-4-5-20251001` | Beauty Contest |
-| `claude-sonnet-4-5-20250929` | Beauty Contest |
+| `claude-sonnet-4-5-20250929` | No observations published; saved answers were cut off and cannot be verified |
 | `claude-opus-4-7` | Beauty Contest |
 | `gemini-2.5-pro` | Beauty Contest |
 | `gemini-2.5-flash-lite` | Beauty Contest |
