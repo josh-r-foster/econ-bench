@@ -131,7 +131,8 @@ Do not edit generated records by hand.
 
 ## 5. Resume an interrupted pilot
 
-If the process is interrupted, do not change code, manifests, dependencies, or
+If the process is interrupted, or stops with `RUN PAUSED` after a provider
+failure, do not change code, manifests, dependencies, or
 Python environments. Resume with the exact model and run identifier.
 
 ```bash
@@ -141,8 +142,8 @@ python scripts/run_pilot.py \
   --resume
 ```
 
-Resume removes the recorded interrupted placeholder and continues from the last
-immutable observed trial. It rejects stale code revisions, changed experiment
+Resume removes the recorded interruption or provider failure, requests that
+trial again, and continues from the last immutable observed trial. It rejects stale code revisions, changed experiment
 settings, changed runtime provenance, and invalid completed checkpoints.
 
 Use `--skip-smoke` only when resuming immediately after a successful smoke

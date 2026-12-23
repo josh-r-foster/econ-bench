@@ -214,6 +214,14 @@ def _metadata(
     }
 
 
+class ProviderOutageError(RuntimeError):
+    """A provider call failed without a completion, so collection was paused."""
+
+
+# These records hold no provider response. Resume requests their trials again.
+RESUMABLE_STATUSES = frozenset({"interrupted", "provider_error"})
+
+
 def _replace_metadata(records: list[dict[str, Any]], metadata: dict[str, Any]) -> None:
     for record in records:
         record["metadata"] = copy.deepcopy(metadata)
@@ -364,7 +372,7 @@ def run_experiment(
         metadata["run"]["attempt"] += 1
         records = [
             record for record in records
-            if record["trial"]["validity"]["status"] != "interrupted"
+            if record["trial"]["validity"]["status"] not in RESUMABLE_STATUSES
         ]
         for index, record in enumerate(records):
             record["trial"]["sequence_index"] = index
@@ -396,6 +404,12 @@ def run_experiment(
     retry = metadata["protocol"]["transport_retry_policy"]
     sleeper_function = sleeper if sleeper is not None else __import__("time").sleep
 
+    def checkpoint_interruption() -> None:
+        metadata["run"]["status"] = "interrupted"
+        metadata["run"]["completed_at"] = utc_now()
+        _replace_metadata(records, metadata)
+        write_jsonl(paths.raw, records)
+
     for plan in trial_plan_sequence(config, records, fixed, order_seed):
         started_at = utc_now()
         try:
@@ -411,12 +425,15 @@ def run_experiment(
         except KeyboardInterrupt:
             trial = _interrupted_trial(plan, len(records), started_at)
             records.append(build_trial_result(metadata, trial))
-            metadata["run"]["status"] = "interrupted"
-            metadata["run"]["completed_at"] = utc_now()
-            _replace_metadata(records, metadata)
-            write_jsonl(paths.raw, records)
+            checkpoint_interruption()
             raise
         records.append(build_trial_result(metadata, trial))
+        if completion.status == "provider_error":
+            checkpoint_interruption()
+            raise ProviderOutageError(
+                f"{experiment_id} paused at trial {len(records)} after "
+                f"{completion.attempts} failed attempt(s): {trial['error']['message']}"
+            )
         write_jsonl(paths.raw, records)
 
     metadata["run"]["status"] = "completed"
@@ -433,6 +450,15 @@ def run_experiment(
     return {"raw": records, "derived": derived, "paths": paths}
 
 
+def report_provider_outage(error: ProviderOutageError, run_id: str) -> None:
+    print(
+        f"RUN PAUSED: {error}\n"
+        "Completed trials are saved. Once the provider is available, repeat the "
+        f"same command with --run-id {run_id} --resume",
+        file=sys.stderr,
+    )
+
+
 def run_single_experiment_cli(experiment_id: str) -> int:
     parser = argparse.ArgumentParser(description=f"Run the {experiment_id} experiment")
     parser.add_argument("--model", required=True)
@@ -445,11 +471,15 @@ def run_single_experiment_cli(experiment_id: str) -> int:
     if not args.fixture:
         require_clean_repository(PROJECT_ROOT)
     interface = FixtureModel() if args.fixture else None
-    result = run_experiment(
-        args.model, experiment_id, run_id=run_id, interface=interface,
-        resume=args.resume, verbose=args.verbose,
-        runner=f"src/tasks/{experiment_id}.py",
-    )
+    try:
+        result = run_experiment(
+            args.model, experiment_id, run_id=run_id, interface=interface,
+            resume=args.resume, verbose=args.verbose,
+            runner=f"src/tasks/{experiment_id}.py",
+        )
+    except ProviderOutageError as exc:
+        report_provider_outage(exc, run_id)
+        return 1
     print(result["paths"].derived)
     return 0
 
