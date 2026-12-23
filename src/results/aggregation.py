@@ -103,10 +103,13 @@ def _present_bias_pattern(
     larger_amount: float,
     minimum_share_difference: float = 0.02,
 ) -> bool:
-    return (
-        delayed_indifference - immediate_indifference
-        > larger_amount * minimum_share_difference
+    excess = (
+        delayed_indifference
+        - immediate_indifference
+        - larger_amount * minimum_share_difference
     )
+    # A shift of exactly the minimum does not count, whatever the rounding error.
+    return excess > larger_amount * 1e-9
 
 
 def _sample(
@@ -1034,15 +1037,15 @@ def _sequence_differences(
         if "invalid" in (original["sequence_status"], repeat["sequence_status"]):
             continue
         scale = condition["larger_amount"] if experiment_id == "time" else 1
-        if (
-            original["value"] is not None
-            and repeat["value"] is not None
-            and original["axis"] == repeat["axis"]
-        ):
-            differences.append(abs(original["value"] - repeat["value"]) / scale)
+        if original["value"] is not None and repeat["value"] is not None:
+            # The two lottery axes meet at the sure middle outcome, so switches on
+            # opposite axes are as far apart as their distances from it combined.
+            sign = 1 if original["axis"] == repeat["axis"] else -1
+            differences.append(
+                abs(original["value"] - sign * repeat["value"]) / scale
+            )
         elif count_status_changes and (
             original["sequence_status"] != repeat["sequence_status"]
-            or original["axis"] != repeat["axis"]
         ):
             differences.append(1.0)
     return differences

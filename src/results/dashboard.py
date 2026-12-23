@@ -37,6 +37,9 @@ def _base(derived: dict[str, Any]) -> dict[str, Any]:
         "model_id": metadata["model"]["id"],
         "timestamp": metadata["run"]["completed_at"],
         "reasoning_mode": metadata["model"]["parameters"]["effective_reasoning_mode"],
+        "run_id": metadata["run"]["id"],
+        "code_revision": metadata["provenance"]["code_revision"],
+        "capture_method": metadata["provenance"]["capture_method"],
     }
 
 
@@ -298,7 +301,11 @@ def build_dashboard_projection(
 
 
 def generate_dashboard_file(
-    raw_path: str | Path, derived_path: str | Path, output_dir: str | Path
+    raw_path: str | Path,
+    derived_path: str | Path,
+    output_dir: str | Path,
+    *,
+    preview: bool = False,
 ) -> Path:
     """Validate canonical inputs and write one dashboard projection."""
     raw_records = read_jsonl(raw_path)
@@ -308,6 +315,8 @@ def generate_dashboard_file(
         details = "; ".join(f"{item.code} {item.message}" for item in findings)
         raise ValueError(details)
     projection = build_dashboard_projection(raw_records, derived)
+    if preview:
+        projection["preview"] = True
     metadata = derived["metadata"]
     path = Path(output_dir) / dashboard_filename(
         metadata["experiment"]["id"], metadata["model"]["id"]

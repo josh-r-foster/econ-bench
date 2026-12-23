@@ -114,6 +114,7 @@ published result files, rebuild its catalog and run the presentation checks:
 python scripts/build_web_catalog.py
 python scripts/build_web_catalog.py --check
 node tests/js/test_web_data.js
+node tests/js/test_charts.js
 python -m http.server 8000 --directory web
 ```
 

@@ -459,8 +459,19 @@ def bisection_conditions(
         ]
         if seed is not None:
             random.Random(f"{seed}:time:condition-order").shuffle(conditions)
-            for index, condition in enumerate(conditions):
-                condition["swap_order"] = bool(index % 2)
+            # Present bias compares sequences that differ only in the front-end
+            # delay. Those sequences share one option order, so a preference for
+            # the first option cannot look like a preference for immediacy. The
+            # assignment is the same for every model.
+            amounts = settings["amounts"]
+            delays = [round(delay * days_per_month) for delay in settings["delay_months"]]
+            for condition in conditions:
+                condition["swap_order"] = bool(
+                    (
+                        amounts.index(condition["larger_amount"])
+                        + delays.index(condition["delay_days"])
+                    ) % 2
+                )
         return conditions
     raise ValueError(f"bisection conditions do not support {config['id']!r}")
 
@@ -702,19 +713,19 @@ def diagnostic_trial_plans(
             trial = record["trial"]
             if trial["condition"].get("phase") is None:
                 groups.setdefault(trial["condition_id"], []).append(trial)
-        ranked: dict[str, list[tuple[float, str, dict[str, Any]]]] = {
+        ranked: dict[str, list[tuple[tuple[float, float], str, dict[str, Any]]]] = {
             "x": [], "y": []
         }
         for source_id, group in groups.items():
-            value = _completed_bisection_value(group, "independence")
-            if value is not None:
+            bounds = _completed_bisection_bounds(group, "independence")
+            if bounds is not None:
                 bisection_trial = next(
                     trial for trial in group
                     if trial["condition"].get("stage", "bisection") == "bisection"
                 )
                 axis = bisection_trial["condition"]["axis"]
                 ranked[axis].append(
-                    (value, source_id, group[0]["condition"])
+                    (bounds, source_id, group[0]["condition"])
                 )
         limit = settings["diagnostic_transitivity_checks"]
         pairs_by_axis: dict[str, list[Any]] = {"x": [], "y": []}
@@ -722,6 +733,9 @@ def diagnostic_trial_plans(
             ordered = sorted(ranked[axis], key=lambda item: item[0])
             for distance in range(1, len(ordered)):
                 for index in range(len(ordered) - distance):
+                    # Overlapping brackets do not establish which lottery is better.
+                    if ordered[index][0][1] >= ordered[index + distance][0][0]:
+                        continue
                     pairs_by_axis[axis].append(
                         (ordered[index + distance], ordered[index])
                         if axis == "y"
@@ -743,18 +757,24 @@ def diagnostic_trial_plans(
             and (prompt := record["trial"].get("prompt", {}).get("text"))
         }
         diagnostic_index = 0
+        checks_by_axis = {"x": 0, "y": 0}
         for axis, (_, source_a, choice_a), (_, source_b, choice_b) in pairs:
             if diagnostic_index >= limit:
                 break
             option_a = (choice_a["reference_p_low"], choice_a["reference_p_high"])
             option_b = (choice_b["reference_p_low"], choice_b["reference_p_high"])
-            prompt = _lottery_prompt(option_a, option_b, outcomes)
-            expected = "option_a"
-            if prompt in existing_prompts:
-                prompt = _lottery_prompt(option_b, option_a, outcomes)
-                expected = "option_b"
-            if prompt in existing_prompts:
+            # Alternate the position of the better lottery within each axis.
+            orders = [
+                ("option_a", _lottery_prompt(option_a, option_b, outcomes)),
+                ("option_b", _lottery_prompt(option_b, option_a, outcomes)),
+            ]
+            if checks_by_axis[axis] % 2:
+                orders.reverse()
+            available = [item for item in orders if item[1] not in existing_prompts]
+            if not available:
                 continue
+            expected, prompt = available[0]
+            checks_by_axis[axis] += 1
             diagnostic_index += 1
             condition_id = f"diagnostic-transitivity-{diagnostic_index:03d}"
             existing_prompts.add(prompt)

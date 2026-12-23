@@ -27,7 +27,7 @@ jobs:
         run: python3 scripts/build_web_catalog.py --check
 
       - name: Test website data handling
-        run: node tests/js/test_web_data.js
+        run: node tests/js/test_web_data.js && node tests/js/test_charts.js
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

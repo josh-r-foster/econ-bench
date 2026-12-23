@@ -32,9 +32,9 @@ The derived result shares metadata with its raw records. Validation rejects mixe
 
 ## Dashboard projection
 
-`scripts/generate_dashboard_data.py` reads canonical raw and derived pairs. It recomputes aggregate metrics before writing any projection. A mismatch stops the build.
+`scripts/generate_dashboard_data.py` reads canonical raw and derived pairs. It recomputes aggregate metrics before writing any projection. A mismatch stops the build. Every selected result must also have a passing release status from `scripts/validate_results.py` before any file is written, so test runs, partial runs, and runs below a quality threshold cannot replace a public file. Use `--preview` with an output directory outside `web/` to inspect such a run. Preview files are marked, and the website catalog rejects them.
 
-Generated dashboard files retain benchmark version, schema version, semantic model identifier, and run completion time. Their established filenames use the canonical model path key. Current pages can consume the projected trial and metric fields while phase five completes the website migration.
+Generated dashboard files retain benchmark version, schema version, semantic model identifier, run identifier, code revision, capture method, and run completion time. Their established filenames use the canonical model path key. Current pages can consume the projected trial and metric fields while phase five completes the website migration.
 
 No combined score is produced. Each experiment is ranked on its own measure.
 

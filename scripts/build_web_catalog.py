@@ -33,6 +33,8 @@ def build_catalog(web_root):
                 owner = data.get('model_id', data.get('model'))
                 if owner is not None and owner != model:
                     raise ValueError(f'{path}: result model does not match filename')
+                if data.get('preview') or data.get('capture_method', 'native') != 'native':
+                    raise ValueError(f'{path}: preview or test results cannot be published')
                 files[experiment] = filename
         if files:
             catalog['models'].append({'id': model, 'files': files})
