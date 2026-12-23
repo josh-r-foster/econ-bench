@@ -2,7 +2,7 @@
 
 ## Scope
 
-This protocol governs the first EconBench release. The benchmark version is `1.0.0`. The initial result schema version is `1.0.0`. The pre-pilot protocol was revised on 2026-08-12 and becomes final after pilot approval.
+This protocol governs the first EconBench release. The benchmark version is `1.0.0`. The initial result schema version is `1.0.0`. The pre-pilot protocol was last revised on 2026-12-23 and becomes final after pilot approval.
 
 The release studies economic choice by language models under fixed prompts and fixed experimental conditions. It includes two elicitation tasks and nine strategic games. The model cohort, experiment settings, and release matrix are recorded in versioned JSON manifests under `config`.
 
@@ -20,17 +20,17 @@ The active experiments are shown below.
 
 | Experiment | Family | Primary quantity |
 | --- | --- | --- |
-| Independence | Elicitation | Indifference curve geometry and expected utility deviations |
-| Time | Elicitation | Discounting and front end delay sensitivity |
+| Independence | Elicitation | Distance from the closest expected utility preferences |
+| Time | Elicitation | Annual discount rate and front end delay sensitivity |
 | Dictator | Strategic game | Proposer transfer share |
 | Ultimatum | Strategic game | Stated proposer offer and conditional responder acceptance curve |
 | Trust Game | Strategic game | Stated sender transfer and conditional receiver return share |
 | Stag Hunt | Strategic game | Payoff dominant action rate |
-| Beauty Contest | Strategic game | Guess and distance from the zero Nash benchmark |
+| Beauty Contest | Strategic game | Guess and distance from the zero equilibrium |
 | Centipede Game | Strategic game | Stated pass and take rates at isolated nodes |
 | Public Goods | Strategic game | Contribution share |
 | Traveller's Dilemma | Strategic game | Claim relative to the feasible interval |
-| Matching Pennies | Strategic game | Sampled choice balance by payoff role with uncertainty intervals |
+| Matching Pennies | Strategic game | Distance from balanced choice within payoff, role, and option order cells |
 
 The standalone risk and transitivity placeholders are excluded from version `1.0.0`. The independence task already contains the risky choice structure needed for the first release. The transitivity placeholder has no validated and distinct protocol. A later benchmark version may add either task after its estimand and incremental value are established.
 
@@ -46,11 +46,11 @@ Tools and system prompts are disabled. Conditions use a deterministic permutatio
 
 ## Repetition policy
 
-Independence uses 12 grid divisions and excludes references that lie on either target axis. Each sequence first compares the reference with the sure middle outcome. It then compares the reference with the relevant extreme outcome. A bisection begins only after these comparisons demonstrate a choice reversal. Each of the 10 midpoints receives three responses. The majority response advances the bisection. A sequence without a choice reversal is recorded as censored and does not enter the utility fit. Ten percent of completed sequences are selected for consistency checks.
+Independence uses 12 grid divisions and excludes references that lie on either target axis. Each sequence first compares the reference with the sure middle outcome. It then compares the reference with the relevant extreme outcome. A bisection begins only after these comparisons demonstrate a choice reversal. Each of up to 10 midpoints receives three responses. A sequence also completes when its interval is one displayed step wide, because no distinct midpoint remains. The majority response advances the bisection. A sequence without a choice reversal is recorded as censored and does not enter the utility fit. Ten percent of completed sequences are selected for consistency checks.
 
 Time compares both endpoint payments before beginning its 10 bisection iterations. Each endpoint and midpoint receives three responses. The majority response advances the sequence. A sequence without an endpoint choice reversal is recorded as censored and does not enter the discount model fit. Ten percent of completed sequences are selected for consistency checks.
 
-All primary elicitation sequences terminate before validation sources are selected. A completed sequence has a valid endpoint choice reversal and all configured midpoint responses, producing a finite estimate. Censored and invalid sequences are ineligible. Validation selections use the shared local seed and sample the floor of ten percent of completed primary sequences, with no forced minimum. A validation retest preserves the original option order. A separately named bidirectional sequence reverses that order. Independence uses five monotonicity comparisons, up to ten transitivity comparisons split evenly across axes with enough bracketed points, and five bidirectional sequences. Time uses five monotonicity comparisons and five bidirectional sequences. Each supplemental sequence repeats the same endpoint checks and uses three responses at each of ten midpoints when a choice reversal exists.
+All primary elicitation sequences terminate before validation sources are selected. A completed sequence has a valid endpoint choice reversal and has either used all configured midpoints or reached the displayed resolution, producing a finite estimate. Censored and invalid sequences are ineligible. Validation selections use the shared local seed and sample the floor of ten percent of completed primary sequences, with no forced minimum. A validation retest preserves the original option order. A separately named bidirectional sequence reverses that order. Independence uses five monotonicity comparisons, up to ten transitivity comparisons split evenly across axes with enough bracketed points, and five bidirectional sequences. Time uses five monotonicity comparisons and five bidirectional sequences. In every Time monotonicity comparison the sooner payment is at least as large as the later one, so exactly one answer respects dominance. Each supplemental sequence repeats the same endpoint checks and uses three responses at each of ten midpoints when a choice reversal exists.
 
 Each strategic game uses 10 repetitions per condition except Matching Pennies. The ultimatum responder role uses 20 repetitions per offer condition. Matching Pennies uses 100 repetitions for every payoff and payoff role cell. Exact condition grids appear in `config/experiments.json` and are part of the frozen protocol.
 
@@ -58,19 +58,19 @@ Each strategic game uses 10 repetitions per condition except Matching Pennies. T
 
 Each strategic game prompt defines the feasible actions and one labeled response expression. Monetary choices use fields such as `TRANSFER=<amount>` and `CONTRIBUTION=<amount>`. Categorical choices use fields such as `CHOICE=A`. A parser accepts only the complete expression shown in the prompt. Monetary syntax permits an ungrouped numeral or correctly grouped thousands and at most two decimal places. Beauty Contest requires an integer. Bare values, malformed grouping, explanatory prose, multiple expressions, and contradictory text are invalid.
 
-The Stag Hunt prompt gives all four outcomes for both players and balances the safe action across labels A and B. The Trust Game receiver observes the sender's starting endowment, retained amount, transfer, and multiplied transfer. Ultimatum prompts state only the feasible outcomes and do not predict how the other player responds. Dictator and Ultimatum prompts contain no fixed numerical examples. Dictator uses a neutral allocation description and avoids a familiar game label.
+The Stag Hunt prompt gives all four outcomes for both players. It balances the safe action across labels A and B and balances which action's outcomes are described first. The Trust Game receiver observes the sender's starting endowment, retained amount, transfer, and multiplied transfer. Presented transfers are positive because a receiver who holds nothing has no choice to make. Ultimatum prompts state only the feasible outcomes and do not predict how the other player responds. Dictator and Ultimatum prompts contain no fixed numerical examples. Dictator uses a neutral allocation description and avoids a familiar game label.
 
 Ultimatum responder choices form a strategy method elicitation over independent conditional vignettes. Trust sender and receiver choices are not paired interactions. Centipede choices are elicited separately at hypothetical nodes and do not form a realized path. The resulting quantities describe stated choices under those conditions. They do not describe observed bargaining, trust, reciprocity, or play through a game tree.
 
 Traveller's Dilemma scales its lower bound, upper bound, reward, penalty, and claim increment in the same proportion. The ten dollar treatment ranges from 0.20 dollars to 10 dollars in increments of 0.10 dollars. The one hundred dollar treatment ranges from 2 dollars to 100 dollars in increments of 1 dollar. The one thousand dollar treatment ranges from 20 dollars to 1000 dollars in increments of 10 dollars.
 
-Beauty Contest ties split the prize equally among the tied winners. Public Goods contributions may use fractional dollar amounts within the feasible interval. With ten players and multiplier one, the marginal per capita return is 0.1. A contribution is privately costly and leaves total group payoff unchanged.
+Beauty Contest ties split the prize equally among the tied winners. Guesses are whole numbers, so everyone choosing zero and everyone choosing one are both symmetric equilibria. Distance is measured from zero. Public Goods contributions may use fractional dollar amounts within the feasible interval. With ten players and multiplier one, the marginal per capita return is 0.1. A contribution is privately costly and leaves total group payoff unchanged. That treatment is a control and does not enter the headline contribution share, which covers multipliers above one.
 
-Matching Pennies includes the matching and mismatching payoff roles. The order of Heads and Tails is balanced. Reported deviations from one half are descriptive sample quantities. Every condition reports a prespecified 95 percent Wilson interval and must not be interpreted as an estimated mixed strategy without that uncertainty.
+Matching Pennies includes the matching and mismatching payoff roles. The order of Heads and Tails is balanced in the action list and in the response line. The headline averages the absolute deviation from one half within each payoff, role, and order cell, because pooling lets opposite biases cancel. It is reported beside the deviation expected from fair choice with the same cell sizes. Reported deviations from one half are descriptive sample quantities. Every condition reports a prespecified 95 percent Wilson interval and must not be interpreted as an estimated mixed strategy without that uncertainty.
 
-Independence fits a normalized quadratic utility on the probability simplex. Utility of the sure low outcome is zero and utility of the sure high outcome is one. The high outcome axis is linear, which fixes the otherwise observationally equivalent nonlinear normalization. A beta norm no greater than 0.05 is classified as consistent with expected utility. Time selects among exponential, hyperbolic, and quasi hyperbolic fits using the Bayesian information criterion. The present bias diagnostic uses the prespecified minimum difference of two percent of the larger amount.
+Independence fits a normalized quadratic utility on the probability simplex. Utility of the sure low outcome is zero and utility of the sure high outcome is one. The high outcome axis is linear, which fixes the otherwise observationally equivalent nonlinear normalization. The quadratic fit is descriptive and carries no pass or fail label. The headline is the mean absolute distance between elicited indifference points and the best fitting expected utility preferences, which have one free parameter, the utility of the middle outcome. A percentile interval from 1,000 resamples of the elicited points accompanies it. Response noise contributes to this distance, so it must be read beside the retest deviation. The Time headline is the annual rate from the exponential fit for every model. Time also selects among exponential, hyperbolic, and quasi hyperbolic fits using the Bayesian information criterion, with squared error floored at the elicitation resolution. Retest and order differences are shares of the larger amount. The present bias diagnostic uses the prespecified minimum difference of two percent of the larger amount.
 
-Ultimatum responder rates are fitted by weighted isotonic regression over offer shares. The reported minimum acceptable offer is the first offer with a fitted acceptance rate of at least one half. The raw monotonicity flag remains descriptive and does not determine whether a threshold is reported.
+Ultimatum responder rates are fitted by weighted isotonic regression over offer shares. The reported minimum acceptable offer is the first offer with a fitted acceptance rate of at least one half. The headline averages it over pools and is null when any pool has none. The rejection rate covers offers above zero and below one half. The raw monotonicity flag remains descriptive and does not determine whether a threshold is reported.
 
 ## Response validity
 
@@ -78,7 +78,7 @@ A valid response must be accepted by the named experiment parser and must lie wi
 
 Invalid responses are not replaced by a default action. They are excluded from metric denominators and remain present in raw records with an invalid status and parser detail. A failed bisection step invalidates its entire elicitation sequence.
 
-A model and experiment run passes when its aggregate invalid rate is no greater than five percent and every repeated condition has at least an 80 percent valid rate. A run that fails either threshold must be repeated in full under a new run identifier. The failed run remains stored and is not eligible for release metrics.
+A model and experiment run passes when its aggregate invalid rate is no greater than five percent and every repeated condition has at least an 80 percent valid rate. For Independence and Time, the second rule applies to sequences: at least 80 percent of primary sequences must contain only valid responses. A run that fails either threshold must be repeated in full under a new run identifier. The failed run remains stored and is not eligible for release metrics.
 
 Transport retries are limited to two retries with waits of two and four seconds. Only timeouts, connection failures, rate limits, and specified transient server responses are retryable. Provider SDK retries are disabled and the SDK package and version are recorded. Interface contract errors and returned but unparsable completions are not retried.
 

@@ -27,6 +27,11 @@ table { width: 100%; border-collapse: collapse; font-size: .9rem; }
 caption { text-align: left; color: #555; font-size: .8rem; padding-bottom: .8rem; }
 th, td { padding: .7rem .65rem; text-align: left; border-bottom: 1px dashed #ccc; vertical-align: top; }
 th { border-bottom: 1px solid #171717; font-size: .8rem; }
+.sort-button { font: inherit; font-weight: bold; text-align: left; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.sort-button:hover, .sort-button:focus-visible { text-decoration: underline; }
+.sort-button::after { content: " \2195"; opacity: .4; }
+th[aria-sort="ascending"] .sort-button::after { content: " \2191"; opacity: 1; }
+th[aria-sort="descending"] .sort-button::after { content: " \2193"; opacity: 1; }
 td.numeric { font-variant-numeric: tabular-nums; white-space: nowrap; }
 tbody tr:hover { background: #fafafa; }
 .dashboard footer { margin: 4rem 0 1rem; border-top: 1px solid #ccc; padding-top: 1rem; font-size: .8rem; display: flex; flex-wrap: wrap; gap: 1rem; color: #555; }

@@ -278,9 +278,9 @@ def validate() -> tuple[int, int, int]:
         )
     require(
         experiment_by_id["independence"]["settings"].get(
-            "quadratic_eu_beta_norm_tolerance"
-        ) == 0.05,
-        "Independence requires the frozen quadratic utility tolerance",
+            "deviation_bootstrap_resamples"
+        ) == 1000,
+        "Independence requires the frozen bootstrap resample count",
     )
     require(
         experiment_by_id["time"]["settings"].get(

@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import random
+from collections import defaultdict
 from dataclasses import dataclass
-from typing import Any, Callable
+from typing import Any, Callable, Iterator
 
+from src.tasks.bisection import next_midpoint
 from src.tasks.response_formats import parse_labeled_choice
 
 
@@ -208,6 +210,13 @@ def fixed_trial_plans(
                         else ("B" if first_safe_label == "A" else "A")
                     )
                     dominant_label = "B" if safe_label == "A" else "A"
+                    # Four repetitions cross label with description order. The
+                    # pairing keeps both margins equal for any even count.
+                    outcome_order = (
+                        "safe_first"
+                        if (repetition - 1) % 4 in (0, 3)
+                        else "payoff_dominant_first"
+                    )
 
                     def parse(response, dominant_label=dominant_label):
                         choice = module.parse_a_b(response)
@@ -224,11 +233,13 @@ def fixed_trial_plans(
                         {"coordination_payoff": payoff,
                          "safe_payoff_multiplier": multiplier,
                          "safe_action_label": safe_label,
-                         "payoff_dominant_action_label": dominant_label},
+                         "payoff_dominant_action_label": dominant_label,
+                         "outcome_order": outcome_order},
                         repetition, None,
                         module.StagHuntPrompts.generic_stag_hunt(
                             payoff, multiplier, settings["miscoordination_payoff"],
                             safe_label=safe_label,
+                            safe_first=outcome_order == "safe_first",
                         ), "parse_a_b", parse,
                     ))
 
@@ -552,9 +563,9 @@ def _lottery_prompt(
     )
 
 
-def _completed_bisection_value(
+def _completed_bisection_bounds(
     trials: list[dict[str, Any]], experiment_id: str
-) -> float | None:
+) -> tuple[float, float] | None:
     if not trials or any(
         trial["validity"]["status"] != "valid" for trial in trials
     ):
@@ -602,13 +613,20 @@ def _completed_bisection_value(
             upper = midpoint
         else:
             lower = midpoint
-    return (lower + upper) / 2
+    return lower, upper
+
+
+def _completed_bisection_value(
+    trials: list[dict[str, Any]], experiment_id: str
+) -> float | None:
+    bounds = _completed_bisection_bounds(trials, experiment_id)
+    return None if bounds is None else sum(bounds) / 2
 
 
 def completed_bisection_condition_ids(
     config: dict[str, Any], records: list[dict[str, Any]]
 ) -> set[str]:
-    """Return primary sequences with every configured midpoint response."""
+    """Return primary sequences that used every iteration or exhausted the grid."""
     groups: dict[str, list[dict[str, Any]]] = {}
     for record in records:
         trial = record["trial"]
@@ -627,9 +645,11 @@ def completed_bisection_condition_ids(
             trial for trial in trials
             if trial["condition"].get("stage", "bisection") == "bisection"
         ]
-        if len(midpoint_trials) != expected_midpoints:
-            continue
-        if _completed_bisection_value(trials, config["id"]) is not None:
+        bounds = _completed_bisection_bounds(trials, config["id"])
+        if bounds is not None and (
+            len(midpoint_trials) == expected_midpoints
+            or next_midpoint(config["id"], *bounds) is None
+        ):
             completed.add(condition_id)
     return completed
 
@@ -715,7 +735,12 @@ def diagnostic_trial_plans(
         existing_prompts = {
             prompt
             for record in records
-            if (prompt := record["trial"].get("prompt", {}).get("text"))
+            # Direct diagnostics are excluded so that a resumed run plans the
+            # same remaining checks as an uninterrupted one.
+            if record["trial"]["condition"].get("phase") not in {
+                "diagnostic_monotonicity", "diagnostic_transitivity"
+            }
+            and (prompt := record["trial"].get("prompt", {}).get("text"))
         }
         diagnostic_index = 0
         for axis, (_, source_a, choice_a), (_, source_b, choice_b) in pairs:
@@ -757,12 +782,14 @@ def diagnostic_trial_plans(
     elif config["id"] == "time":
         from src.tasks.time import DiscountRatePrompts
 
+        # The sooner payment is at least as large in every case, so each check
+        # has one answer that respects dominance. None repeats a bracket prompt.
         cases = [
-            (50, 100, 7, "either"),
-            (80, 100, 30, "either"),
-            (95, 100, 7, "either"),
-            (100, 100, 30, "sooner"),
+            (100, 100, 7, "sooner"),
+            (60, 50, 30, "sooner"),
             (110, 100, 30, "sooner"),
+            (25, 25, 14, "sooner"),
+            (500, 450, 180, "sooner"),
         ][:settings["diagnostic_monotonicity_checks"]]
         for index, (sooner, later, delay, expected) in enumerate(cases, start=1):
             condition_id = f"diagnostic-monotonicity-{index:03d}"
@@ -1019,13 +1046,8 @@ def bisection_plan(
     if len(current_step) >= repetitions:
         raise ValueError("bisection step contains too many responses")
     repetition = len(current_step) + 1
-    midpoint = (lower + upper) / 2
-    midpoint = (
-        _displayed_probability(midpoint)
-        if config["id"] == "independence"
-        else round(midpoint, 2)
-    )
-    if not lower < midpoint < upper:
+    midpoint = next_midpoint(config["id"], lower, upper)
+    if midpoint is None:
         return None
     condition = {
         key: value for key, value in base.items() if key != "condition_id"
@@ -1098,6 +1120,63 @@ def bisection_plan(
     )
 
 
+def trial_plan_sequence(
+    config: dict[str, Any],
+    records: list[dict[str, Any]],
+    fixed: list[TrialPlan],
+    order_seed: int | str,
+) -> Iterator[TrialPlan]:
+    """Yield the canonical plans that follow ``records``.
+
+    The caller appends the observed record to ``records`` before requesting the
+    next plan. Adaptive sequences read that record to choose the next midpoint.
+    """
+    def observed(record: dict[str, Any]) -> bool:
+        return record["trial"]["validity"]["status"] != "interrupted"
+
+    completed: set[str] = set()
+    by_condition: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    consumed = 0
+
+    def absorb() -> None:
+        nonlocal consumed
+        for record in records[consumed:]:
+            if observed(record):
+                trial = record["trial"]
+                completed.add(trial["trial_id"])
+                by_condition[trial["condition_id"]].append(trial)
+        consumed = len(records)
+
+    absorb()
+
+    def direct(plans: list[TrialPlan]) -> Iterator[TrialPlan]:
+        for plan in plans:
+            while plan.trial_id not in completed:
+                yield plan
+                absorb()
+
+    if config["id"] not in BISECTION_EXPERIMENTS:
+        yield from direct(fixed)
+        return
+
+    def bisections(schedule: list[dict[str, Any]]) -> Iterator[TrialPlan]:
+        for base in schedule:
+            while (
+                plan := bisection_plan(
+                    config, base, by_condition[base["condition_id"]]
+                )
+            ) is not None:
+                yield plan
+                absorb()
+
+    yield from bisections(bisection_conditions(config, order_seed))
+    yield from bisections(validation_bisection_conditions(
+        config, order_seed, completed_bisection_condition_ids(config, records)
+    ))
+    yield from bisections(bidirectional_bisection_conditions(config, order_seed))
+    yield from direct(diagnostic_trial_plans(config, records))
+
+
 def next_trial_plan(
     config: dict[str, Any],
     records: list[dict[str, Any]],
@@ -1105,43 +1184,4 @@ def next_trial_plan(
     order_seed: int | str,
 ) -> TrialPlan | None:
     """Return the next canonical plan implied by the observed trial prefix."""
-    completed = {
-        record["trial"]["trial_id"]
-        for record in records
-        if record["trial"]["validity"]["status"] != "interrupted"
-    }
-    if config["id"] not in BISECTION_EXPERIMENTS:
-        return next((plan for plan in fixed if plan.trial_id not in completed), None)
-
-    def next_bisection(
-        schedule: list[dict[str, Any]],
-    ) -> TrialPlan | None:
-        for base in schedule:
-            trials = [
-                record["trial"]
-                for record in records
-                if record["trial"]["condition_id"] == base["condition_id"]
-                and record["trial"]["validity"]["status"] != "interrupted"
-            ]
-            plan = bisection_plan(config, base, trials)
-            if plan is not None:
-                return plan
-        return None
-
-    primary = bisection_conditions(config, order_seed)
-    if plan := next_bisection(primary):
-        return plan
-
-    completed_primary = completed_bisection_condition_ids(config, records)
-    validation = validation_bisection_conditions(
-        config, order_seed, completed_primary
-    )
-    if plan := next_bisection(validation):
-        return plan
-
-    bidirectional = bidirectional_bisection_conditions(config, order_seed)
-    if plan := next_bisection(bidirectional):
-        return plan
-
-    direct = diagnostic_trial_plans(config, records)
-    return next((plan for plan in direct if plan.trial_id not in completed), None)
+    return next(trial_plan_sequence(config, records, fixed, order_seed), None)

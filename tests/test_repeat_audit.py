@@ -158,19 +158,18 @@ def _quadratic_points(alpha_middle, beta_middle_middle, beta_middle_high):
 
 def test_quadratic_utility_fit_recovers_known_preferences():
     fit = _fit_quadratic_utility(
-        _quadratic_points(0.55, 0.18, 0.08), eu_beta_tolerance=0.05
+        _quadratic_points(0.55, 0.18, 0.08)
     )
     assert fit["status"] == "success"
     assert fit["alpha_middle"] == pytest.approx(0.55, abs=1e-8)
     assert fit["beta_middle_middle"] == pytest.approx(0.18, abs=1e-8)
     assert fit["beta_middle_high"] == pytest.approx(0.08, abs=1e-8)
-    assert fit["expected_utility_consistent"] is False
 
     expected_utility = _fit_quadratic_utility(
-        _quadratic_points(0.5, 0, 0), eu_beta_tolerance=0.05
+        _quadratic_points(0.5, 0, 0)
     )
     assert expected_utility["status"] == "success"
-    assert expected_utility["expected_utility_consistent"] is True
+    assert expected_utility["beta_norm"] == pytest.approx(0, abs=1e-8)
 
 
 @pytest.mark.parametrize(

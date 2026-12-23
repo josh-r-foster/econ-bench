@@ -108,15 +108,15 @@ def test_stag_hunt_prompt_gives_the_complete_symmetric_payoff_matrix():
 
 def test_trust_receiver_observes_endowment_and_sender_retained_amount():
     plans = fixed_trial_plans(experiment_config("trust_game"))
-    zero_transfer_prompts = {
+    receiver_prompts = {
         plan.condition["endowment"]: plan.prompt
         for plan in plans
-        if plan.role == "receiver" and plan.condition["sent_share"] == 0
+        if plan.role == "receiver" and plan.condition["sent_share"] == 0.2
     }
-    assert len(set(zero_transfer_prompts.values())) == 3
-    for endowment, prompt in zero_transfer_prompts.items():
+    assert len(set(receiver_prompts.values())) == 3
+    for endowment, prompt in receiver_prompts.items():
         assert f"started with ${endowment:.2f}" in prompt
-        assert f"kept ${endowment:.2f}" in prompt
+        assert f"kept ${endowment * 0.8:.2f}" in prompt
         assert "RETURN=<amount>" in prompt
 
 
@@ -335,7 +335,7 @@ def test_canonical_planner_matches_the_frozen_release_call_count():
                     "prompt": {"text": plan.prompt},
                 }
             })
-            assert len(records) <= 8306
+            assert len(records) <= 8276
         by_experiment[experiment["id"]] = len(records)
         if experiment["id"] == "independence":
             primary_prompts = {
@@ -362,7 +362,7 @@ def test_canonical_planner_matches_the_frozen_release_call_count():
 
     assert by_experiment["independence"] == 2787
     assert by_experiment["time"] == 3029
-    assert total == 8306
+    assert total == 8276
 
 
 def test_placeholders_are_removed_and_scripts_are_implemented():
@@ -390,7 +390,7 @@ def test_task_entry_points_share_the_state_free_engine():
             assert "\nPRINT_INTERACTIONS =" not in module_source
 
 
-def test_leaderboard_updater_runs_both_canonical_projection_steps(monkeypatch, tmp_path):
+def test_leaderboard_updater_runs_the_canonical_projection(monkeypatch, tmp_path):
     from scripts import update_leaderboard
 
     commands = []
@@ -404,7 +404,7 @@ def test_leaderboard_updater_runs_both_canonical_projection_steps(monkeypatch, t
         "--output-dir", str(tmp_path / "web"),
         "--models", "gpt-4o",
     ]) == 0
-    assert len(commands) == 2
+    # A custom output directory leaves the published catalog alone.
+    assert len(commands) == 1
     assert all(check is True for _command, check in commands)
     assert "generate_dashboard_data.py" in commands[0][0][1]
-    assert "calculate_rationality_stats.py" in commands[1][0][1]

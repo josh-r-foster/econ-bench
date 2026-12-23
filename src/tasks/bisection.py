@@ -1,0 +1,19 @@
+"""Midpoint grid shared by bisection planning and aggregation."""
+
+from __future__ import annotations
+
+
+def next_midpoint(experiment_id: str, lower: float, upper: float) -> float | None:
+    """Return the midpoint a prompt can display, or None once the grid is exhausted.
+
+    Prompts show probabilities to 0.1 percentage points and payments to one cent.
+    An interval one step wide contains no further distinct question, so the
+    sequence has converged even when iterations remain.
+    """
+    midpoint = (lower + upper) / 2
+    midpoint = (
+        round(midpoint * 100, 1) / 100
+        if experiment_id == "independence"
+        else round(midpoint, 2)
+    )
+    return midpoint if lower < midpoint < upper else None

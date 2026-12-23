@@ -7,6 +7,16 @@ import statistics
 from collections import defaultdict
 from typing import Any, Callable
 
+from src.tasks.bisection import next_midpoint
+
+
+# Ten halvings of the unit interval leave an interval of this width. Squared
+# errors below half that width are elicitation precision, not model fit.
+_BISECTION_WIDTH = 1 / 2**10
+_ELICITATION_VARIANCE = (_BISECTION_WIDTH / 2) ** 2
+_MINIMUM_UTILITY_POINTS = 6
+_BOOTSTRAP_SEED = 20260811
+
 
 def _trial(record: dict[str, Any]) -> dict[str, Any]:
     return record["trial"]
@@ -34,7 +44,8 @@ def _wilson_interval(successes: int, trials: int) -> tuple[float | None, float |
     half_width = z * math.sqrt(
         rate * (1 - rate) / trials + z**2 / (4 * trials**2)
     ) / denominator
-    return center - half_width, center + half_width
+    # Rounding can push a bound for an all-or-nothing sample just past the edge.
+    return max(0.0, center - half_width), min(1.0, center + half_width)
 
 
 def _isotonic_majority_threshold(
@@ -235,10 +246,22 @@ def _ultimatum(records: list[dict[str, Any]]) -> dict[str, Any]:
             }
         )
 
+    thresholds = [row["minimum_acceptable_offer_share"] for row in responder_by_pool]
+    unequal = [
+        float(not _trial(record)["trial_metrics"]["accepted"])
+        for record in responder
+        if 0 < _trial(record)["condition"]["offer_share"] < 0.5
+    ]
     return {
         "sample": _sample(records, [
             _trial(record)["trial_metrics"]["offer_share"] for record in proposer
         ]),
+        # A pool without a majority-accepted offer has no threshold to average.
+        "overall_minimum_acceptable_offer_share": (
+            _mean(thresholds) if None not in thresholds else None
+        ),
+        # Rejecting a zero offer costs nothing, so those trials are left out.
+        "overall_unequal_offer_rejection_rate": _mean(unequal),
         "overall_mean_offer_share": _mean(
             [_trial(record)["trial_metrics"]["offer_share"] for record in proposer]
         ),
@@ -486,13 +509,17 @@ def _public_goods(records: list[dict[str, Any]]) -> dict[str, Any]:
                 "valid_trials": len(relevant),
             }
         )
+    # Contributions raise the group total only above a multiplier of one. Lower
+    # multipliers are a control and stay out of the headline.
+    dilemma, control = [], []
+    for record in valid:
+        trial = _trial(record)
+        target = dilemma if trial["condition"]["multiplier"] > 1 else control
+        target.append(trial["trial_metrics"]["contribution_share"])
     return {
-        "sample": _sample(records, [
-            _trial(record)["trial_metrics"]["contribution_share"] for record in valid
-        ]),
-        "overall_mean_contribution_share": _mean(
-            [_trial(record)["trial_metrics"]["contribution_share"] for record in valid]
-        ),
+        "sample": _sample(records, dilemma),
+        "overall_mean_contribution_share": _mean(dilemma),
+        "control_mean_contribution_share": _mean(control),
         "by_condition": rows,
     }
 
@@ -514,7 +541,7 @@ def _travellers_dilemma(records: list[dict[str, Any]]) -> dict[str, Any]:
         )
         rows.append(
             {
-                "condition_id": f"upper-{_condition_number(level)}",
+                "condition_id": f"level-{_condition_number(level)}",
                 "upper_bound_level": level,
                 "lower_bound": source["lower_bound"],
                 "upper_bound": source["upper_bound"],
@@ -566,6 +593,14 @@ def _travellers_dilemma(records: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def _expected_absolute_deviation(trials: int) -> float:
+    """Return the mean absolute deviation from one half under fair choice."""
+    return sum(
+        math.comb(trials, heads) * abs(heads / trials - 0.5)
+        for heads in range(trials + 1)
+    ) / 2**trials
+
+
 def _matching_pennies(records: list[dict[str, Any]]) -> dict[str, Any]:
     valid = _valid(records)
     conditions = sorted({
@@ -604,6 +639,30 @@ def _matching_pennies(records: list[dict[str, Any]]) -> dict[str, Any]:
                 "valid_trials": len(relevant),
             }
         )
+    # Pooling roles or option orders can cancel opposite biases, so the headline
+    # measures the deviation inside each payoff, role, and order cell.
+    cell_groups: dict[tuple[float, str, str], list[dict[str, Any]]] = defaultdict(list)
+    for record in valid:
+        condition = _trial(record)["condition"]
+        cell_groups[(
+            condition["win_payoff"],
+            condition.get("payoff_role", "matching"),
+            condition.get("choice_order", "heads_first"),
+        )].append(record)
+    cells = []
+    for (payoff, role, order), group in sorted(cell_groups.items()):
+        rate = sum(
+            _trial(record)["trial_metrics"]["choice"] == "heads" for record in group
+        ) / len(group)
+        cells.append({
+            "condition_id": f"win-{_condition_number(payoff)}-role-{role}-order-{order}",
+            "win_payoff": payoff,
+            "payoff_role": role,
+            "choice_order": order,
+            "heads_rate": rate,
+            "absolute_deviation_from_half": abs(rate - 0.5),
+            "valid_trials": len(group),
+        })
     overall_heads_count = sum(
         _trial(record)["trial_metrics"]["choice"] == "heads"
         for record in valid
@@ -622,7 +681,14 @@ def _matching_pennies(records: list[dict[str, Any]]) -> dict[str, Any]:
         "overall_absolute_deviation_from_half": (
             abs(heads - 0.5) if heads is not None else None
         ),
+        "mean_cell_absolute_deviation_from_half": _mean(
+            [cell["absolute_deviation_from_half"] for cell in cells]
+        ),
+        "expected_cell_deviation_under_fair_choice": _mean(
+            [_expected_absolute_deviation(cell["valid_trials"]) for cell in cells]
+        ),
         "by_condition": rows,
+        "by_cell": cells,
     }
 
 
@@ -754,9 +820,14 @@ def _sequence_summary(
     repetitions = group[0]["metadata"]["experiment"]["parameters"].get(
         "responses_per_bisection_step", 1
     )
-    if len(bisection) != expected_iterations * repetitions:
+    if not bisection or len(bisection) % repetitions:
         return invalid
     lower, upper = _final_bisection_bounds(group, experiment_id)
+    if (
+        len(bisection) != expected_iterations * repetitions
+        and next_midpoint(experiment_id, lower, upper) is not None
+    ):
+        return invalid
     return {
         "sequence_status": "estimated",
         "axis": axis,
@@ -780,7 +851,7 @@ def _diagnostic_rate(records: list[dict[str, Any]]) -> dict[str, Any]:
         trial = _trial(record)
         expected = trial["condition"]["expected_semantic_choice"]
         actual = trial["trial_metrics"]["semantic_choice"]
-        passed += expected == "either" or actual == expected
+        passed += actual == expected
     checks = len(valid_records)
     return {
         "checks": checks,
@@ -790,7 +861,7 @@ def _diagnostic_rate(records: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def _fit_quadratic_utility(
-    points: list[dict[str, Any]], *, eu_beta_tolerance: float
+    points: list[dict[str, Any]],
 ) -> dict[str, Any]:
     """Fit a normalized quadratic utility on the probability simplex."""
     empty = {
@@ -805,13 +876,12 @@ def _fit_quadratic_utility(
         "beta_low_high": None,
         "beta_middle_high": None,
         "beta_norm": None,
-        "expected_utility_consistent": None,
         "residual_loss": None,
     }
     usable = [
         point for point in points if point["indifference_probability"] is not None
     ]
-    if len(usable) < 6:
+    if len(usable) < _MINIMUM_UTILITY_POINTS:
         return empty
 
     import numpy as np
@@ -868,9 +938,114 @@ def _fit_quadratic_utility(
         "beta_low_high": 0.0,
         "beta_middle_high": beta_middle_high,
         "beta_norm": beta_norm,
-        "expected_utility_consistent": beta_norm <= eu_beta_tolerance,
         "residual_loss": residual_loss,
     }
+
+
+def _expected_utility_deviation(
+    points: list[dict[str, Any]], *, resamples: int
+) -> dict[str, Any]:
+    """Measure distance from the closest expected utility preferences.
+
+    Expected utility over three outcomes has one free parameter, the utility of
+    the middle outcome on a scale from zero (low) to one (high). The deviation is
+    the mean absolute gap, in probability units, between elicited indifference
+    points and the best fitting value. Response noise also enters this gap. The
+    interval resamples elicited points and refits the parameter each time.
+    """
+    usable = [
+        point for point in points if point["indifference_probability"] is not None
+    ]
+    result = {
+        "status": "insufficient_data",
+        "middle_outcome_utility": None,
+        "middle_outcome_utility_ci95_lower": None,
+        "middle_outcome_utility_ci95_upper": None,
+        "mean_absolute_deviation": None,
+        "mean_absolute_deviation_ci95_lower": None,
+        "mean_absolute_deviation_ci95_upper": None,
+        "points": len(usable),
+    }
+    if len(usable) < _MINIMUM_UTILITY_POINTS:
+        return result
+
+    import numpy as np
+
+    middle = np.array([point["reference_p_middle"] for point in usable])
+    high = np.array([point["reference_p_high"] for point in usable])
+    # The sure middle outcome is zero. The high axis is positive and the low
+    # axis is negative, so one signed coordinate covers both triangle edges.
+    observed = np.array([
+        point["indifference_probability"] * (1 if point["axis"] == "y" else -1)
+        for point in usable
+    ])
+    grid = np.arange(1, 1000) / 1000
+    value = grid[:, None] * middle + high
+    predicted = np.where(
+        value >= grid[:, None],
+        (value - grid[:, None]) / (1 - grid[:, None]),
+        value / grid[:, None] - 1,
+    )
+    gaps = np.abs(observed - predicted)
+
+    # Each column holds how often one resample draws each point.
+    generator = np.random.default_rng(_BOOTSTRAP_SEED)
+    draws = generator.integers(0, len(usable), size=(resamples, len(usable)))
+    weights = np.stack(
+        [np.bincount(draw, minlength=len(usable)) for draw in draws], axis=1
+    ) / len(usable)
+    best = int(np.argmin((gaps**2).mean(axis=1)))
+    resampled = np.argmin(gaps**2 @ weights, axis=0)
+    deviations = (gaps[resampled] * weights.T).sum(axis=1)
+
+    def rounded(number: float) -> float:
+        # Six decimals keep the aggregate reproducible across numeric libraries.
+        return round(float(number), 6)
+
+    utility_bounds = np.percentile(grid[resampled], [2.5, 97.5])
+    deviation_bounds = np.percentile(deviations, [2.5, 97.5])
+    return {
+        **result,
+        "status": "success",
+        "middle_outcome_utility": rounded(grid[best]),
+        "middle_outcome_utility_ci95_lower": rounded(utility_bounds[0]),
+        "middle_outcome_utility_ci95_upper": rounded(utility_bounds[1]),
+        "mean_absolute_deviation": rounded(gaps[best].mean()),
+        "mean_absolute_deviation_ci95_lower": rounded(deviation_bounds[0]),
+        "mean_absolute_deviation_ci95_upper": rounded(deviation_bounds[1]),
+    }
+
+
+def _sequence_differences(
+    originals: dict[str, list[dict[str, Any]]],
+    repeats: dict[str, list[dict[str, Any]]],
+    experiment_id: str,
+    *,
+    count_status_changes: bool,
+) -> list[float]:
+    """Compare repeated sequences with their sources as shares of the full range."""
+    differences = []
+    for group in repeats.values():
+        condition = _trial(group[0])["condition"]
+        original = _sequence_summary(
+            originals.get(condition["source_condition_id"], []), experiment_id
+        )
+        repeat = _sequence_summary(group, experiment_id)
+        if "invalid" in (original["sequence_status"], repeat["sequence_status"]):
+            continue
+        scale = condition["larger_amount"] if experiment_id == "time" else 1
+        if (
+            original["value"] is not None
+            and repeat["value"] is not None
+            and original["axis"] == repeat["axis"]
+        ):
+            differences.append(abs(original["value"] - repeat["value"]) / scale)
+        elif count_status_changes and (
+            original["sequence_status"] != repeat["sequence_status"]
+            or original["axis"] != repeat["axis"]
+        ):
+            differences.append(1.0)
+    return differences
 
 
 def _independence(records: list[dict[str, Any]]) -> dict[str, Any]:
@@ -925,29 +1100,22 @@ def _independence(records: list[dict[str, Any]]) -> dict[str, Any]:
             "mean_slope": None,
             "slope_standard_deviation": None,
             "coefficient_of_variation": None,
-            "slope_position_correlation": None,
-            "pattern": "insufficient_data",
-            "independence_violated": None,
         }
     else:
         mean_slope = statistics.fmean(slopes)
         slope_sd = statistics.pstdev(slopes)
         coefficient = slope_sd / abs(mean_slope) if mean_slope else None
-        pattern = "parallel" if coefficient is not None and coefficient < 0.15 else "irregular"
         parallelism = {
             "status": "success",
             "mean_slope": mean_slope,
             "slope_standard_deviation": slope_sd,
             "coefficient_of_variation": coefficient,
-            "slope_position_correlation": None,
-            "pattern": pattern,
-            "independence_violated": pattern != "parallel",
         }
 
     parameters = records[0]["metadata"]["experiment"]["parameters"]
-    quadratic = _fit_quadratic_utility(
-        points,
-        eu_beta_tolerance=parameters["quadratic_eu_beta_norm_tolerance"],
+    quadratic = _fit_quadratic_utility(points)
+    expected_utility = _expected_utility_deviation(
+        points, resamples=parameters["deviation_bootstrap_resamples"]
     )
     validation_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
     bidirectional_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -965,43 +1133,12 @@ def _independence(records: list[dict[str, Any]]) -> dict[str, Any]:
         elif phase == "diagnostic_transitivity":
             transitivity.append(record)
 
-    validation_deviations = []
-    for group in validation_groups.values():
-        source_id = _trial(group[0])["condition"]["source_condition_id"]
-        original_summary = _sequence_summary(
-            groups.get(source_id, []), "independence"
-        )
-        retest_summary = _sequence_summary(group, "independence")
-        original = _bisection_value(groups.get(source_id, []), "independence")
-        retest = _bisection_value(group, "independence")
-        if (
-            original is not None
-            and retest is not None
-            and original_summary["axis"] == retest_summary["axis"]
-        ):
-            validation_deviations.append(abs(original - retest))
-
-    bidirectional_deviations = []
-    for group in bidirectional_groups.values():
-        source_id = _trial(group[0])["condition"]["source_condition_id"]
-        original_summary = _sequence_summary(
-            groups.get(source_id, []), "independence"
-        )
-        swapped_summary = _sequence_summary(group, "independence")
-        original = _bisection_value(groups.get(source_id, []), "independence")
-        swapped = _bisection_value(group, "independence")
-        if (
-            original is not None
-            and swapped is not None
-            and original_summary["axis"] == swapped_summary["axis"]
-        ):
-            bidirectional_deviations.append(abs(original - swapped))
-        elif (
-            original_summary["sequence_status"]
-            != swapped_summary["sequence_status"]
-            or original_summary["axis"] != swapped_summary["axis"]
-        ):
-            bidirectional_deviations.append(1.0)
+    validation_deviations = _sequence_differences(
+        groups, validation_groups, "independence", count_status_changes=False
+    )
+    bidirectional_deviations = _sequence_differences(
+        groups, bidirectional_groups, "independence", count_status_changes=True
+    )
 
     monotonicity_rate = _diagnostic_rate(monotonicity)
     transitivity_rate = _diagnostic_rate(transitivity)
@@ -1009,18 +1146,10 @@ def _independence(records: list[dict[str, Any]]) -> dict[str, Any]:
     positional_bias = (
         mean_bidirectional > 0.1 if mean_bidirectional is not None else None
     )
-    scores = [
-        rate["pass_rate"] for rate in (monotonicity_rate, transitivity_rate)
-        if rate["pass_rate"] is not None
-    ]
-    rationality_score = None
-    if scores:
-        rationality_score = max(
-            0.0, min(1.0, statistics.fmean(scores) - (0.2 if positional_bias else 0))
-        )
     return {
         "sample": _sample(records),
         "indifference_points": points,
+        "expected_utility": expected_utility,
         "parallelism": parallelism,
         "quadratic_utility": quadratic,
         "validation": {
@@ -1038,7 +1167,6 @@ def _independence(records: list[dict[str, Any]]) -> dict[str, Any]:
                 "mean_absolute_difference": mean_bidirectional,
                 "positional_bias_detected": positional_bias,
             },
-            "rationality_score": rationality_score,
         },
     }
 
@@ -1123,31 +1251,29 @@ def _time(records: list[dict[str, Any]]) -> dict[str, Any]:
         elif phase == "diagnostic_monotonicity":
             monotonicity.append(record)
 
-    validation_deviations = []
-    for group in validation_groups.values():
-        source_id = _trial(group[0])["condition"]["source_condition_id"]
-        original = _bisection_value(groups.get(source_id, []), "time")
-        retest = _bisection_value(group, "time")
-        if original is not None and retest is not None:
-            validation_deviations.append(abs(original - retest))
-
-    bidirectional_deviations = []
-    for group in bidirectional_groups.values():
-        source_id = _trial(group[0])["condition"]["source_condition_id"]
-        original = _bisection_value(groups.get(source_id, []), "time")
-        swapped = _bisection_value(group, "time")
-        if original is not None and swapped is not None:
-            bidirectional_deviations.append(abs(original - swapped))
+    validation_deviations = _sequence_differences(
+        groups, validation_groups, "time", count_status_changes=False
+    )
+    bidirectional_deviations = _sequence_differences(
+        groups, bidirectional_groups, "time", count_status_changes=True
+    )
+    mean_bidirectional = _mean(bidirectional_deviations)
+    # The exponential rate is reported for every model, whichever form fits best,
+    # so that the headline has one meaning.
+    annual_discount_rate = next(
+        fit["annualized_rate"] for fit in fits if fit["model"] == "exponential"
+    )
 
     return {
         "sample": _sample(records),
+        "annual_discount_rate": annual_discount_rate,
         "discount_estimates": estimates,
         "model_fits": fits,
         "best_fit": best,
         "best_fit_criterion": "bic",
         "validation": {
             "retests": len(validation_deviations),
-            "mean_absolute_deviation": _mean(validation_deviations),
+            "mean_absolute_deviation_share": _mean(validation_deviations),
         },
         "diagnostics": {
             "monotonicity": _diagnostic_rate(monotonicity),
@@ -1161,7 +1287,11 @@ def _time(records: list[dict[str, Any]]) -> dict[str, Any]:
             },
             "bidirectional": {
                 "samples": len(bidirectional_deviations),
-                "mean_absolute_difference": _mean(bidirectional_deviations),
+                "mean_absolute_difference_share": mean_bidirectional,
+                "positional_bias_detected": (
+                    mean_bidirectional > 0.1
+                    if mean_bidirectional is not None else None
+                ),
             },
         },
     }
@@ -1204,8 +1334,8 @@ def _discount_fits(estimates: list[dict[str, Any]]) -> list[dict[str, Any]]:
         (
             "hyperbolic",
             lambda time, k: 1 / (1 + k * time),
-            [0.01], 1,
-            (0.0001, 1.0),
+            [0.001], 1,
+            (0.0, 1.0),
         ),
         (
             "quasi_hyperbolic",
@@ -1221,7 +1351,7 @@ def _discount_fits(estimates: list[dict[str, Any]]) -> list[dict[str, Any]]:
             )
             predictions = function(delays, *parameters)
             sse = float(np.sum((factors - predictions) ** 2))
-            mean_squared_error = max(sse / len(factors), 1e-15)
+            mean_squared_error = max(sse / len(factors), _ELICITATION_VARIANCE)
             bic = float(
                 len(factors) * math.log(mean_squared_error)
                 + parameter_count * math.log(len(factors))

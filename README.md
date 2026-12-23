@@ -101,6 +101,8 @@ The standalone task classes are compatibility and analysis helpers. They do not 
 
 Canonical raw and derived records are written under `data/releases/1.0.0`. This path is ignored during collection so that checkpoint writes do not change the recorded repository state. Dashboard files under `web/data` are projections that must reproduce from canonical records.
 
+Results are ranked within each experiment. EconBench does not publish a combined score.
+
 The exact protocol and interpretation limits appear in [docs/protocol.md](docs/protocol.md). The advisory independent review checklist appears in [docs/protocol_audit_request.md](docs/protocol_audit_request.md).
 
 ## Website preview and publication

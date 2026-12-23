@@ -24,12 +24,9 @@ def build_catalog(web_root):
     for model in models:
         key = model_key(model)
         files = {}
-        for experiment in (*EXPERIMENTS, 'social', 'rationality'):
-            if experiment == 'rationality':
-                filename = f'{key}_rationality.json'
-            else:
-                prefix = 'independence_results' if experiment == 'independence' else f'{experiment}_experiment'
-                filename = f'{prefix}_{key}.json'
+        for experiment in (*EXPERIMENTS, 'social'):
+            prefix = 'independence_results' if experiment == 'independence' else f'{experiment}_experiment'
+            filename = f'{prefix}_{key}.json'
             path = web_root / 'data' / filename
             if path.is_file():
                 data = json.loads(path.read_text())

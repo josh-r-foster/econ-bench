@@ -872,14 +872,6 @@ Answer:"""
             print(f"    Monotonicity: {diag['monotonicity']['n_passed']}/{diag['monotonicity']['n_checks']} passed")
             print(f"    Transitivity: {diag['transitivity']['n_consistent']}/{diag['transitivity']['n_checks']} consistent")
             print(f"    Positional bias: {'DETECTED' if diag['bidirectional']['positional_bias_detected'] else 'NOT DETECTED'}")
-            
-            # Calculate overall rationality score
-            mono_score = diag['monotonicity']['pass_rate']
-            trans_score = diag['transitivity']['consistency_rate']
-            bias_penalty = 0.2 if diag['bidirectional']['positional_bias_detected'] else 0.0
-            rationality_score = (mono_score + trans_score) / 2 - bias_penalty
-            print(f"    Rationality score: {rationality_score:.2f} / 1.00")
-            analysis["diagnostics"]["rationality_score"] = rationality_score
         print()
         
         return analysis
@@ -1700,9 +1692,6 @@ Answer:"""
                 f.write(f"  Samples tested: {diag['bidirectional']['n_samples']}\n")
                 f.write(f"  Mean difference: {diag['bidirectional']['mean_difference']:.4f}\n")
                 f.write(f"  Positional bias: {'DETECTED' if diag['bidirectional']['positional_bias_detected'] else 'NOT DETECTED'}\n\n")
-                
-                if 'rationality_score' in diag:
-                    f.write(f"Overall Rationality Score: {diag['rationality_score']:.2f} / 1.00\n\n")
             
             f.write("PARALLELISM TEST (INDEPENDENCE AXIOM)\n")
             f.write("-"*70 + "\n")

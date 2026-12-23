@@ -124,7 +124,6 @@ def check_process(model: str) -> Tuple[bool, str]:
 
 EXPECTED_FILES = [
     "web/data/independence_results_{model_key}.json",
-    "web/data/{model_key}_rationality.json",
     "web/data/dictator_experiment_{model_key}.json",
     "web/data/ultimatum_experiment_{model_key}.json",
     "data/results/independence/{model_key}/mm_triangle_results.json",

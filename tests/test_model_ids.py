@@ -108,7 +108,6 @@ def test_python_consumers_and_browser_pages_use_shared_helpers():
     for path in [
         PROJECT_ROOT / "scripts" / "check_run.py",
         PROJECT_ROOT / "scripts" / "validate_results.py",
-        PROJECT_ROOT / "src" / "tools" / "calculate_rationality_stats.py",
     ]:
         source = path.read_text(encoding="utf-8")
         assert 'replace("/", "_")' not in source

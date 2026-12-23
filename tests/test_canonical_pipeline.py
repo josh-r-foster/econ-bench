@@ -21,7 +21,6 @@ from src.results.provenance import (
     text_sha256,
     utc_now,
 )
-from src.results.rationality import build_rationality_projection
 from src.results.records import build_aggregate_result, build_trial, build_trial_result
 from src.results.social_migration import migrate_legacy_social, write_social_migration
 from src.results.validation import (
@@ -187,23 +186,6 @@ def test_aggregators_and_dashboard_projections_cover_every_active_experiment():
         assert projection["model_id"] == "gpt-5.2"
         assert dashboard_filename(experiment["id"], "gpt-5.2").endswith(".json")
         json.dumps(projection)
-
-
-def test_rationality_projection_consumes_canonical_aggregates():
-    experiments = {item["id"]: item for item in active_experiments()}
-    independence_raw = raw_fixture_for(experiments["independence"])
-    time_raw = raw_fixture_for(experiments["time"])
-    independence = build_aggregate_result(
-        independence_raw[0]["metadata"], aggregate_trials(independence_raw)
-    )
-    time = build_aggregate_result(time_raw[0]["metadata"], aggregate_trials(time_raw))
-
-    projection = build_rationality_projection(independence, time)
-    assert projection["benchmark_version"] == "1.0.0"
-    assert projection["schema_version"] == "1.0.0"
-    assert projection["model"] == "gpt-5.2"
-    assert projection["metrics"]["patience"]["discount_factor"] is None
-    assert projection["metrics"]["risk"]["error_rate"] is None
 
 
 def test_validation_detects_integrity_and_collection_failures():

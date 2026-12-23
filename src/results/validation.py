@@ -530,7 +530,7 @@ def _canonical_plan_findings(
     from src.tasks.specs import (
         BISECTION_EXPERIMENTS,
         fixed_trial_plans,
-        next_trial_plan,
+        trial_plan_sequence,
     )
 
     experiment_id = metadata["experiment"]["id"]
@@ -547,6 +547,7 @@ def _canonical_plan_findings(
     )
     findings: list[ValidationFinding] = []
     prefix: list[dict[str, Any]] = []
+    plans = trial_plan_sequence(config, prefix, fixed, order_seed)
 
     for index, record in enumerate(records):
         trial = record["trial"]
@@ -560,7 +561,7 @@ def _canonical_plan_findings(
                 )
             )
         try:
-            plan = next_trial_plan(config, prefix, fixed, order_seed)
+            plan = next(plans, None)
         except Exception as error:
             findings.append(
                 ValidationFinding(
@@ -644,7 +645,7 @@ def _canonical_plan_findings(
         and provenance.get("completeness") == "complete"
     ):
         try:
-            remaining = next_trial_plan(config, prefix, fixed, order_seed)
+            remaining = next(plans, None)
         except Exception as error:
             findings.append(
                 ValidationFinding(

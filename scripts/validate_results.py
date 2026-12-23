@@ -116,23 +116,31 @@ def _cell_status(
     minimum_rate = metadata["protocol"]["invalid_response_policy"][
         "minimum_condition_valid_rate"
     ]
+    if metadata["experiment"]["id"] in {"independence", "time"}:
+        # An unusable answer ends only its own sequence. The run passes while
+        # enough primary sequences remain intact.
+        primary = [
+            trials for trials in by_condition.values()
+            if trials[0]["condition"].get("phase") is None
+        ]
+        intact = sum(
+            all(trial["validity"]["status"] == "valid" for trial in trials)
+            for trials in primary
+        )
+        if primary and intact / len(primary) < minimum_rate:
+            return {
+                "status": "PARTIAL",
+                "detail": f"only {intact} of {len(primary)} primary sequences are intact",
+                "valid_trials": sample["valid_trials"],
+                "observed_trials": sample["observed_trials"],
+            }
+        by_condition = {}
     for condition_id, trials in by_condition.items():
         valid = sum(trial["validity"]["status"] == "valid" for trial in trials)
         if valid / len(trials) < minimum_rate:
             return {
                 "status": "PARTIAL",
                 "detail": f"condition valid rate below threshold for {condition_id}",
-                "valid_trials": sample["valid_trials"],
-                "observed_trials": sample["observed_trials"],
-            }
-    if metadata["experiment"]["id"] in {"independence", "time"}:
-        if any(
-            any(trial["validity"]["status"] != "valid" for trial in trials)
-            for trials in by_condition.values()
-        ):
-            return {
-                "status": "PARTIAL",
-                "detail": "failed bisection step invalidates its sequence",
                 "valid_trials": sample["valid_trials"],
                 "observed_trials": sample["observed_trials"],
             }
