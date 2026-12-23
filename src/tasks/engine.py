@@ -238,6 +238,7 @@ def _trial_from_completion(plan: TrialPlan, sequence_index: int, completion) -> 
         "prompt_tokens": completion.prompt_tokens,
         "completion_tokens": completion.completion_tokens,
         "provider_request_id": completion.provider_request_id,
+        "served_model": completion.served_model,
     }
     if completion.status == "provider_error":
         retryable = bool(completion.error and completion.error.get("retryable"))

@@ -17,6 +17,7 @@
     "raw_text": "I would give half because it is fair.",
     "sha256": "69787686c59a65736cd42ade05b80b050040ecc2a2214711802997fd5eb413de",
     "provider_request_id": "req_fixture_002",
+    "served_model": "gpt-5.2-2025-12-11",
     "finish_reason": "stop"
   },
   "parser": {

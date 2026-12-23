@@ -5,6 +5,7 @@ import numpy as np
 import re
 
 from src.models.inference_controls import openai_reasoning_effort
+from src.models.served_model import confirm_served_model
 
 try:
     from openai import OpenAI
@@ -108,12 +109,14 @@ class LLMInterface:
                 response = self.client.responses.create(
                     **kwargs,
                 )
+                self.served_model = confirm_served_model(self.model_id, response.model)
                 content = response.output_text or ""
                 if hasattr(response, "usage") and response.usage:
                     prompt_tokens = getattr(response.usage, "input_tokens", None)
                     completion_tokens = getattr(response.usage, "output_tokens", None)
             else:
                 response = self.client.chat.completions.create(**kwargs)
+                self.served_model = confirm_served_model(self.model_id, response.model)
                 content = response.choices[0].message.content or ""
 
                 if hasattr(response, "usage") and response.usage:

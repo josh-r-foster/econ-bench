@@ -96,6 +96,7 @@ class FixtureBatchSender(BatchSender):
             BatchAnswer(
                 request.custom_id,
                 response=self.interface.generate_response(prompt=request.prompt)[0],
+                served_model=self.interface.model_id,
             )
             for request in reversed(self.batches[batch_id])
         ], {
@@ -336,6 +337,7 @@ class BatchRun:
                 prompt_tokens=item["prompt_tokens"],
                 completion_tokens=item["completion_tokens"],
                 provider_request_id=f"{collected['batch_id']}/{item['custom_id']}",
+                served_model=item["served_model"],
             )
         return stopped
 
@@ -421,7 +423,9 @@ class BatchRun:
     def collect_round(self, submission: dict[str, Any], batch_id: str) -> None:
         while not self._check(lambda: self.sender.ended(batch_id)):
             self.sleeper(self.poll_seconds)
-        answers, missing_error = self._check(lambda: self.sender.collect(batch_id))
+        answers, missing_error = self._check(
+            lambda: self.sender.collect_confirmed(batch_id)
+        )
         by_id = {answer.custom_id: answer for answer in answers}
         collected = self.journal.append(
             "collected", label=submission["label"], batch_id=batch_id,

@@ -20,7 +20,7 @@ Prompt text is always retained in full. A SHA256 digest permits an application v
 
 JSON Schema validates digest representation but cannot prove that a digest matches its text. The offline application validator must recompute both digests.
 
-Provider request identifiers and finish reasons remain null when the provider does not report them. A provider failure has null response text because no model completion was observed.
+Provider request identifiers and finish reasons remain null when the provider does not report them. `served_model` holds the model name that the provider reported with the response. It is null for a provider failure and for local models. A provider failure has null response text because no model completion was observed.
 
 ## Parser record
 

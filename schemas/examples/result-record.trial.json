@@ -100,6 +100,7 @@
       "raw_text": "$40",
       "sha256": "6d1f50e6a259ccaee2fe099e9af5dda7c8da1b49014c8060991b516c22754f46",
       "provider_request_id": "req_fixture_001",
+      "served_model": "gpt-5.2-2025-12-11",
       "finish_reason": "stop"
     },
     "parser": {

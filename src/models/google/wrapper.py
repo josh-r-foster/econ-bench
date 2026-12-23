@@ -3,6 +3,7 @@ import time
 from typing import Optional, Dict, Tuple
 
 from src.models.inference_controls import google_thinking_control
+from src.models.served_model import confirm_served_model
 
 try:
     from google import genai
@@ -95,6 +96,9 @@ class LLMInterface:
                 model=self.model_id,
                 contents=prompt,
                 config=config
+            )
+            self.served_model = confirm_served_model(
+                self.model_id, response.model_version
             )
             if response.text:
                 content = response.text

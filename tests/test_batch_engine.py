@@ -2,11 +2,12 @@
 
 import copy
 import hashlib
+from dataclasses import replace
 
 import pytest
 
 from scripts import run_benchmark
-from src.models.batching import BatchAnswer, BatchLookupUnsupported, failure
+from src.models.batching import BatchLookupUnsupported, failure
 from src.results.io import read_jsonl
 from src.results.validation import validate_result_pair
 from src.tasks import batch_engine, engine
@@ -125,7 +126,7 @@ def test_repeats_after_an_unusable_answer_are_left_out_of_the_records(tmp_path):
             first = self.batches[batch_id][1].custom_id
             if len(self.asked) == 1:
                 answers = [
-                    BatchAnswer(item.custom_id, response="unclear")
+                    replace(item, response="unclear")
                     if item.custom_id == first else item
                     for item in answers
                 ]
@@ -197,6 +198,31 @@ def test_a_question_that_keeps_failing_pauses_and_resumes(
     assert len(provider.asked[-1]) == 1
     assert result["derived"]["metadata"]["run"]["attempt"] == 2
     assert validate_result_pair(result["raw"], result["derived"]) == []
+
+
+def test_an_answer_from_another_model_pauses_without_being_saved(tmp_path):
+    class Rerouted(Provider):
+        def collect(self, batch_id):
+            answers, missing = super().collect(batch_id)
+            if len(self.asked) == 1:
+                answers[0] = replace(answers[0], served_model="another-model")
+            return answers, missing
+
+    provider = Rerouted()
+    with pytest.raises(engine.ProviderOutageError, match="another-model answered"):
+        run(provider, tmp_path)
+    assert len(provider.asked) == 1
+    rejected = [
+        item for entry in journal(tmp_path) if entry["event"] == "collected"
+        for item in entry["answers"] if item["error"]
+    ]
+    assert [item["response"] for item in rejected] == [None]
+
+    [result] = run(provider, tmp_path, resume=True)
+    assert [len(asked) for asked in provider.asked] == [len(result["raw"]), 1]
+    assert {
+        record["trial"]["response"]["served_model"] for record in result["raw"]
+    } == {"offline-fixture"}
 
 
 def test_missing_answers_are_treated_as_failures(tmp_path):

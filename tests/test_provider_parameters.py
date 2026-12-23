@@ -29,6 +29,7 @@ class AnthropicClient:
     def create(self, **kwargs):
         self.calls.append(kwargs)
         return SimpleNamespace(
+            model=kwargs["model"],
             content=[SimpleNamespace(type="text", text="Success")],
             usage=SimpleNamespace(input_tokens=2, output_tokens=1),
         )
@@ -41,6 +42,7 @@ class ChatCompletions:
     def create(self, **kwargs):
         self.calls.append(kwargs)
         return SimpleNamespace(
+            model=kwargs["model"],
             choices=[SimpleNamespace(
                 message=SimpleNamespace(content="Success"), logprobs=None
             )],
@@ -55,6 +57,7 @@ class Responses:
     def create(self, **kwargs):
         self.calls.append(kwargs)
         return SimpleNamespace(
+            model=kwargs["model"],
             output_text="Success",
             usage=SimpleNamespace(input_tokens=2, output_tokens=1),
         )
@@ -129,7 +132,10 @@ def test_provider_requests_and_metadata_agree_that_seed_is_unset(monkeypatch):
         models=SimpleNamespace(
             generate_content=lambda **kwargs: (
                 google_calls.append(kwargs)
-                or SimpleNamespace(text="Success", usage_metadata=None)
+                or SimpleNamespace(
+                    text="Success", usage_metadata=None,
+                    model_version=kwargs["model"],
+                )
             )
         )
     )
@@ -157,14 +163,16 @@ def test_provider_requests_and_metadata_agree_that_seed_is_unset(monkeypatch):
 
 def test_provider_wrappers_preserve_raw_whitespace():
     anthropic = anthropic_interface("claude-haiku-4-5-20251001")
-    anthropic.client.create = lambda **_kwargs: SimpleNamespace(
+    anthropic.client.create = lambda **kwargs: SimpleNamespace(
+        model=kwargs["model"],
         content=[SimpleNamespace(type="text", text="  DECISION=ACCEPT\n")],
         usage=None,
     )
     assert anthropic.generate_response("Reply")[0] == "  DECISION=ACCEPT\n"
 
     openai = openai_interface("gpt-4o-2024-11-20", "chat")
-    openai.client.chat.completions.create = lambda **_kwargs: SimpleNamespace(
+    openai.client.chat.completions.create = lambda **kwargs: SimpleNamespace(
+        model=kwargs["model"],
         choices=[SimpleNamespace(
             message=SimpleNamespace(content="  CHOICE=A\n"), logprobs=None
         )],

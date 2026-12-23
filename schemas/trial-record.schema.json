@@ -402,6 +402,7 @@
         "raw_text",
         "sha256",
         "provider_request_id",
+        "served_model",
         "finish_reason"
       ],
       "properties": {
@@ -420,6 +421,9 @@
               "type": "null"
             }
           ]
+        },
+        "served_model": {
+          "$ref": "#/$defs/nullableNonEmptyString"
         },
         "provider_request_id": {
           "$ref": "#/$defs/nullableNonEmptyString"

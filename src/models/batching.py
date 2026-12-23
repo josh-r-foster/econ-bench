@@ -11,6 +11,8 @@ import json
 from dataclasses import dataclass
 from typing import Any, Iterable, Iterator
 
+from src.models.served_model import ModelMismatchError, confirm_served_model
+
 RETRYABLE_STATUS_CODES = frozenset({408, 409, 425, 429, 500, 502, 503, 504})
 
 
@@ -31,6 +33,7 @@ class BatchAnswer:
     prompt_tokens: int | None = None
     completion_tokens: int | None = None
     error: dict[str, Any] | None = None
+    served_model: str | None = None
 
 
 class BatchLookupUnsupported(RuntimeError):
@@ -66,6 +69,7 @@ def _chat_answer(custom_id: str, body: dict[str, Any]) -> BatchAnswer:
         response=(choices[0].get("message") or {}).get("content") or "",
         prompt_tokens=usage.get("prompt_tokens"),
         completion_tokens=usage.get("completion_tokens"),
+        served_model=body.get("model"),
     )
 
 
@@ -82,6 +86,7 @@ def _responses_answer(custom_id: str, body: dict[str, Any]) -> BatchAnswer:
         custom_id, response=text,
         prompt_tokens=usage.get("input_tokens"),
         completion_tokens=usage.get("output_tokens"),
+        served_model=body.get("model"),
     )
 
 
@@ -106,6 +111,24 @@ class BatchSender:
     def collect(self, batch_id: str) -> tuple[list[BatchAnswer], dict[str, Any]]:
         """Return the answers and the error that applies to any missing one."""
         raise NotImplementedError
+
+    def collect_confirmed(
+        self, batch_id: str
+    ) -> tuple[list[BatchAnswer], dict[str, Any]]:
+        """Collect a batch and reject answers from any other model."""
+        answers, missing_error = self.collect(batch_id)
+        return [self._confirmed(answer) for answer in answers], missing_error
+
+    def _confirmed(self, answer: BatchAnswer) -> BatchAnswer:
+        if answer.error is not None:
+            return answer
+        try:
+            confirm_served_model(self.interface.model_id, answer.served_model)
+        except ModelMismatchError as error:
+            return failure(
+                answer.custom_id, type(error).__name__, str(error), retryable=False
+            )
+        return answer
 
 
 class OpenAIBatchSender(BatchSender):
@@ -288,6 +311,7 @@ class AnthropicBatchSender(BatchSender):
                     row.custom_id, response=self.interface.message_text(message),
                     prompt_tokens=message.usage.input_tokens,
                     completion_tokens=message.usage.output_tokens,
+                    served_model=message.model,
                 ))
             elif result.type == "errored":
                 error = result.error.error
@@ -383,6 +407,7 @@ class GoogleBatchSender(BatchSender):
             ),
             prompt_tokens=usage.get("promptTokenCount"),
             completion_tokens=usage.get("candidatesTokenCount"),
+            served_model=response.get("modelVersion"),
         )
 
 

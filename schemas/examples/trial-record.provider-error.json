@@ -17,6 +17,7 @@
     "raw_text": null,
     "sha256": null,
     "provider_request_id": null,
+    "served_model": null,
     "finish_reason": null
   },
   "parser": {

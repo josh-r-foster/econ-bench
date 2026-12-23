@@ -46,6 +46,7 @@ class CompletionResult:
     prompt_tokens: int | None = None
     completion_tokens: int | None = None
     provider_request_id: str | None = None
+    served_model: str | None = None
 
 
 def is_retryable_transport_error(exception: Exception) -> bool:
@@ -180,6 +181,7 @@ def request_model_completion(
     response: str | None = None
     logprobs = None
     error: dict[str, Any] | None = None
+    served_model: str | None = None
     attempts = 0
 
     for attempt in range(maximum_retries + 1):
@@ -200,6 +202,8 @@ def request_model_completion(
             if not isinstance(response, str):
                 response = None
                 raise TypeError("model interface response must be a string")
+            # Hosted wrappers confirm this before they return. Local models have none.
+            served_model = getattr(interface, "served_model", None)
             error = None
             break
         except Exception as exception:
@@ -234,6 +238,7 @@ def request_model_completion(
         "prompt": prompt,
         "prompt_sha256": text_sha256(prompt),
         "response": response,
+        "served_model": served_model,
         "response_sha256": text_sha256(response) if response is not None else None,
         "response_valid": bool(response),
         "logprobs": logprobs,
@@ -249,6 +254,7 @@ def request_model_completion(
         completed_at=completed_at,
         latency_ms=latency_ms,
         error=error,
+        served_model=served_model,
     )
 
 

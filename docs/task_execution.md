@@ -26,6 +26,8 @@ A round contains every question that can be asked with the answers seen so far. 
 
 The journal at `data/releases/1.0.0/batches/{model_key}/{run_id}.jsonl` records every submission before it is sent and every answer received. Stopping the command does not stop a batch that was already submitted. Repeat the command with the same run identifier and `--resume` to collect it. The canonical raw file is written when the run pauses or completes, with trials in plan order.
 
+An answer from a model other than the requested one pauses the run and is not sent again until it is resumed.
+
 A failed or expired question is sent again in the next round, up to the same three attempts as a live call. After that the run pauses. Batch trials record no latency, because queueing time says nothing about the model.
 
 If the connection fails while a batch is being submitted, the runner looks for the batch by name before sending it again. Anthropic batches have no name, so that run pauses. Check the Anthropic console, cancel the batch if it exists, then resume with `--resubmit-unconfirmed`.

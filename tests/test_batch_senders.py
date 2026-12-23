@@ -26,8 +26,9 @@ def lines(rows):
     return "".join(json.dumps(row) + "\n" for row in rows)
 
 
-def chat(text):
+def chat(text, model):
     return {
+        "model": model,
         "choices": [{"message": {"content": text}}],
         "usage": {"prompt_tokens": 9, "completion_tokens": 3},
     }
@@ -94,7 +95,7 @@ def test_openai_format(
         f"GET {prefix}/batches/batch_1": finished,
         f"GET {prefix}/files/out/content": lines([{
             "custom_id": FIRST, "error": None,
-            "response": {"status_code": 200, "body": chat(" CHOICE=A\u2028")},
+            "response": {"status_code": 200, "body": chat(" CHOICE=A\u2028", model_id)},
         }]),
         f"GET {prefix}/files/err/content": lines([{
             "custom_id": SECOND, "response": None,
@@ -121,7 +122,7 @@ def test_openai_format(
     assert sender.find("label-2") is None
     assert sender.ended("batch_1")
     answers, missing = sender.collect("batch_1")
-    assert answers[0] == batching.BatchAnswer(FIRST, " CHOICE=A\u2028", 9, 3)
+    assert answers[0] == batching.BatchAnswer(FIRST, " CHOICE=A\u2028", 9, 3, served_model=model_id)
     assert answers[1].error["retryable"] is True
     assert missing["retryable"] is True
 
@@ -141,6 +142,7 @@ def test_openai_responses_models_and_a_failed_file(monkeypatch):
     assert missing["retryable"] is False
     assert missing["message"] == "queue is full"
     row = {"custom_id": FIRST, "response": {"status_code": 200, "body": {
+        "model": "gpt-5.2-pro-2025-12-11",
         "output": [
             {"type": "reasoning", "summary": []},
             {"type": "message", "content": [{"type": "output_text", "text": "OFFER=5"}]},
@@ -148,7 +150,7 @@ def test_openai_responses_models_and_a_failed_file(monkeypatch):
         "usage": {"input_tokens": 9, "output_tokens": 3},
     }}}
     assert sender._answer(row, batching._responses_answer) == batching.BatchAnswer(
-        FIRST, "OFFER=5", 9, 3
+        FIRST, "OFFER=5", 9, 3, served_model="gpt-5.2-pro-2025-12-11"
     )
 
 
@@ -162,7 +164,7 @@ def test_xai_format(monkeypatch):
         return {"results": [{
             "batch_request_id": FIRST,
             "batch_result": {
-                "error": "", "response": {"chat_get_completion": chat("CHOICE=B")},
+                "error": "", "response": {"chat_get_completion": chat("CHOICE=B", "grok-4.7")},
             },
         }], "pagination_token": "next"}
 
@@ -194,7 +196,7 @@ def test_xai_format(monkeypatch):
     state.update(num_requests=2, num_success=1, num_error=1)
     assert sender.ended("b1")
     answers, _ = sender.collect("b1")
-    assert answers[0] == batching.BatchAnswer(FIRST, "CHOICE=B", 9, 3)
+    assert answers[0] == batching.BatchAnswer(FIRST, "CHOICE=B", 9, 3, served_model="grok-4.7")
     assert answers[1].error["message"] == "overloaded"
     batch.update(cancel_time="now", cancel_by_xai_message="line 2 is invalid")
     assert sender.collect("b1")[1] == {
@@ -210,7 +212,7 @@ def test_anthropic_format(monkeypatch):
         "results_url": "https://api.anthropic.com/v1/messages/batches/msgbatch_1/results",
     }
     message = {
-        "id": "msg_1", "type": "message", "role": "assistant", "model": "m",
+        "id": "msg_1", "type": "message", "role": "assistant", "model": "claude-opus-4-7",
         "content": [
             {"type": "thinking", "thinking": "", "signature": "s"},
             {"type": "text", "text": "CHOICE=A"},
@@ -244,7 +246,9 @@ def test_anthropic_format(monkeypatch):
     }
     assert sender.ended("msgbatch_1")
     answers = {item.custom_id: item for item in sender.collect("msgbatch_1")[0]}
-    assert answers["a"] == batching.BatchAnswer("a", "CHOICE=A", 9, 3)
+    assert answers["a"] == batching.BatchAnswer(
+        "a", "CHOICE=A", 9, 3, served_model="claude-opus-4-7"
+    )
     assert [answers[key].error["retryable"] for key in "bcde"] == [
         True, False, True, False
     ]
@@ -267,6 +271,7 @@ def test_google_format(monkeypatch):
             "candidates": [{"content": {"parts": [
                 {"text": "hidden", "thought": True}, {"text": "CHOICE=A"},
             ]}}],
+            "modelVersion": "gemini-2.5-flash-lite",
             "usageMetadata": {"promptTokenCount": 9, "candidatesTokenCount": 3},
         }},
         {"key": SECOND, "error": {"code": 14, "message": "unavailable"}},
@@ -276,7 +281,9 @@ def test_google_format(monkeypatch):
         api_key="test-key",
         http_options={"httpx_client": httpx.Client(transport=httpx.MockTransport(
             lambda request: live_bodies.append(json.loads(request.content))
-            or httpx.Response(200, json={"candidates": []})
+            or httpx.Response(200, json={
+                "candidates": [], "modelVersion": "gemini-2.5-flash-lite",
+            })
         ))},
     )
     interface.generate_response("Première question", 64, 0.5)
@@ -308,7 +315,9 @@ def test_google_format(monkeypatch):
     assert row["request"] == live_bodies[0]
     assert sender.find("label-1") == "batches/1"
     answers, _ = sender.collect("batches/1")
-    assert answers[0] == batching.BatchAnswer(FIRST, "CHOICE=A", 9, 3)
+    assert answers[0] == batching.BatchAnswer(
+        FIRST, "CHOICE=A", 9, 3, served_model="gemini-2.5-flash-lite"
+    )
     assert answers[1].error["retryable"] is True
     job.dest, job.state.name = None, "JOB_STATE_EXPIRED"
     assert sender.collect("batches/1") == ([], {

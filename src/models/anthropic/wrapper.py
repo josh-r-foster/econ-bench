@@ -9,6 +9,8 @@ try:
 except ImportError:
     anthropic = None
 
+from src.models.served_model import confirm_served_model
+
 from dotenv import load_dotenv
 load_dotenv()
 
@@ -85,6 +87,7 @@ class LLMInterface:
             # If logprobs are strictly required, this might be a limitation.
 
             response = self.client.messages.create(**kwargs)
+            self.served_model = confirm_served_model(self.model_id, response.model)
 
             content = self.message_text(response)
 
