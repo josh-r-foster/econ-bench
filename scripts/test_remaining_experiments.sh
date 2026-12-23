@@ -113,15 +113,4 @@ if (( ${#failed_list[@]} > 0 )); then
   done
 fi
 
-# Refresh aggregate stats whenever we produced new data.
-if (( ran > 0 )) && [[ "$DRY_RUN" != "1" ]]; then
-  log ""
-  log "Recalculating rationality stats..."
-  if python src/tools/calculate_rationality_stats.py >> "$RUN_LOG" 2>&1; then
-    log "[OK  ] calculate_rationality_stats.py"
-  else
-    log "[WARN] calculate_rationality_stats.py failed (see $RUN_LOG)"
-  fi
-fi
-
 (( failed == 0 ))

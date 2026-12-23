@@ -318,10 +318,7 @@
         "status",
         "mean_slope",
         "slope_standard_deviation",
-        "coefficient_of_variation",
-        "slope_position_correlation",
-        "pattern",
-        "independence_violated"
+        "coefficient_of_variation"
       ],
       "properties": {
         "status": {
@@ -339,30 +336,6 @@
         },
         "coefficient_of_variation": {
           "$ref": "#/$defs/nullableNonNegativeNumber"
-        },
-        "slope_position_correlation": {
-          "type": [
-            "number",
-            "null"
-          ],
-          "minimum": -1,
-          "maximum": 1
-        },
-        "pattern": {
-          "enum": [
-            "parallel",
-            "fanning_out",
-            "fanning_in",
-            "irregular",
-            "insufficient_data",
-            "failed"
-          ]
-        },
-        "independence_violated": {
-          "type": [
-            "boolean",
-            "null"
-          ]
         }
       }
     },
@@ -381,7 +354,6 @@
         "beta_low_high",
         "beta_middle_high",
         "beta_norm",
-        "expected_utility_consistent",
         "residual_loss"
       ],
       "properties": {
@@ -422,12 +394,6 @@
         "beta_norm": {
           "$ref": "#/$defs/nullableNonNegativeNumber"
         },
-        "expected_utility_consistent": {
-          "type": [
-            "boolean",
-            "null"
-          ]
-        },
         "residual_loss": {
           "$ref": "#/$defs/nullableNonNegativeNumber"
         }
@@ -442,7 +408,8 @@
         "parallelism",
         "quadratic_utility",
         "validation",
-        "diagnostics"
+        "diagnostics",
+        "expected_utility"
       ],
       "properties": {
         "sample": {
@@ -487,8 +454,7 @@
           "required": [
             "monotonicity",
             "transitivity",
-            "bidirectional",
-            "rationality_score"
+            "bidirectional"
           ],
           "properties": {
             "monotonicity": {
@@ -520,16 +486,11 @@
                   ]
                 }
               }
-            },
-            "rationality_score": {
-              "type": [
-                "number",
-                "null"
-              ],
-              "minimum": -1,
-              "maximum": 1
             }
           }
+        },
+        "expected_utility": {
+          "$ref": "#/$defs/expectedUtilityMetrics"
         }
       }
     },
@@ -712,7 +673,8 @@
         "best_fit",
         "best_fit_criterion",
         "validation",
-        "diagnostics"
+        "diagnostics",
+        "annual_discount_rate"
       ],
       "properties": {
         "sample": {
@@ -750,15 +712,15 @@
           "additionalProperties": false,
           "required": [
             "retests",
-            "mean_absolute_deviation"
+            "mean_absolute_deviation_share"
           ],
           "properties": {
             "retests": {
               "type": "integer",
               "minimum": 0
             },
-            "mean_absolute_deviation": {
-              "$ref": "#/$defs/nullableNonNegativeNumber"
+            "mean_absolute_deviation_share": {
+              "$ref": "#/$defs/nullableShare"
             }
           }
         },
@@ -805,19 +767,29 @@
               "additionalProperties": false,
               "required": [
                 "samples",
-                "mean_absolute_difference"
+                "mean_absolute_difference_share",
+                "positional_bias_detected"
               ],
               "properties": {
                 "samples": {
                   "type": "integer",
                   "minimum": 0
                 },
-                "mean_absolute_difference": {
-                  "$ref": "#/$defs/nullableNonNegativeNumber"
+                "mean_absolute_difference_share": {
+                  "$ref": "#/$defs/nullableShare"
+                },
+                "positional_bias_detected": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
                 }
               }
             }
           }
+        },
+        "annual_discount_rate": {
+          "$ref": "#/$defs/nullableNonNegativeNumber"
         }
       }
     },
@@ -1089,7 +1061,9 @@
         "sample",
         "overall_mean_offer_share",
         "proposer_by_pool",
-        "responder_by_pool"
+        "responder_by_pool",
+        "overall_minimum_acceptable_offer_share",
+        "overall_unequal_offer_rejection_rate"
       ],
       "properties": {
         "sample": {
@@ -1109,6 +1083,12 @@
           "items": {
             "$ref": "#/$defs/ultimatumResponderCondition"
           }
+        },
+        "overall_minimum_acceptable_offer_share": {
+          "$ref": "#/$defs/nullableShare"
+        },
+        "overall_unequal_offer_rejection_rate": {
+          "$ref": "#/$defs/nullableShare"
         }
       }
     },
@@ -1715,7 +1695,8 @@
       "required": [
         "sample",
         "overall_mean_contribution_share",
-        "by_condition"
+        "by_condition",
+        "control_mean_contribution_share"
       ],
       "properties": {
         "sample": {
@@ -1729,6 +1710,9 @@
           "items": {
             "$ref": "#/$defs/publicGoodsCondition"
           }
+        },
+        "control_mean_contribution_share": {
+          "$ref": "#/$defs/nullableShare"
         }
       }
     },
@@ -1992,7 +1976,10 @@
         "overall_heads_rate_ci95_lower",
         "overall_heads_rate_ci95_upper",
         "overall_absolute_deviation_from_half",
-        "by_condition"
+        "by_condition",
+        "mean_cell_absolute_deviation_from_half",
+        "expected_cell_deviation_under_fair_choice",
+        "by_cell"
       ],
       "properties": {
         "sample": {
@@ -2023,6 +2010,117 @@
           "items": {
             "$ref": "#/$defs/matchingPenniesCondition"
           }
+        },
+        "mean_cell_absolute_deviation_from_half": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 0.5
+        },
+        "expected_cell_deviation_under_fair_choice": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 0.5
+        },
+        "by_cell": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/matchingPenniesCell"
+          }
+        }
+      }
+    },
+    "expectedUtilityMetrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "success",
+            "insufficient_data"
+          ]
+        },
+        "points": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "middle_outcome_utility": {
+          "$ref": "#/$defs/nullableShare"
+        },
+        "middle_outcome_utility_ci95_lower": {
+          "$ref": "#/$defs/nullableShare"
+        },
+        "middle_outcome_utility_ci95_upper": {
+          "$ref": "#/$defs/nullableShare"
+        },
+        "mean_absolute_deviation": {
+          "$ref": "#/$defs/nullableNonNegativeNumber"
+        },
+        "mean_absolute_deviation_ci95_lower": {
+          "$ref": "#/$defs/nullableNonNegativeNumber"
+        },
+        "mean_absolute_deviation_ci95_upper": {
+          "$ref": "#/$defs/nullableNonNegativeNumber"
+        }
+      },
+      "required": [
+        "status",
+        "points",
+        "middle_outcome_utility",
+        "middle_outcome_utility_ci95_lower",
+        "middle_outcome_utility_ci95_upper",
+        "mean_absolute_deviation",
+        "mean_absolute_deviation_ci95_lower",
+        "mean_absolute_deviation_ci95_upper"
+      ]
+    },
+    "matchingPenniesCell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "condition_id",
+        "win_payoff",
+        "payoff_role",
+        "choice_order",
+        "heads_rate",
+        "absolute_deviation_from_half",
+        "valid_trials"
+      ],
+      "properties": {
+        "condition_id": {
+          "$ref": "#/$defs/conditionId"
+        },
+        "win_payoff": {
+          "$ref": "#/$defs/nonNegativeNumber"
+        },
+        "payoff_role": {
+          "enum": [
+            "matching",
+            "mismatching"
+          ]
+        },
+        "choice_order": {
+          "enum": [
+            "heads_first",
+            "tails_first"
+          ]
+        },
+        "heads_rate": {
+          "$ref": "#/$defs/share"
+        },
+        "absolute_deviation_from_half": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.5
+        },
+        "valid_trials": {
+          "type": "integer",
+          "minimum": 1
         }
       }
     }

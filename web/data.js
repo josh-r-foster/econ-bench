@@ -35,11 +35,100 @@
         return null;
     }
 
+    // Canonical files carry these estimates. Prototype files do not, so the same
+    // definitions are applied here to their published observations.
+    function expectedUtility(data) {
+        const canonical = data?.metrics?.expected_utility;
+        if (canonical) {
+            return {
+                deviation: percent(canonical.mean_absolute_deviation),
+                low: percent(canonical.mean_absolute_deviation_ci95_lower),
+                high: percent(canonical.mean_absolute_deviation_ci95_upper),
+                utility: canonical.middle_outcome_utility,
+                points: canonical.points,
+            };
+        }
+        const points = rows(data, 'results')
+            .filter(r => finite(r.indifference_value) && ['X', 'Y'].includes(r.axis))
+            .map(r => ({
+                middle: r.reference_point.p_M ?? 1 - r.reference_point.p_L - r.reference_point.p_H,
+                high: r.reference_point.p_H,
+                observed: r.axis === 'Y' ? r.indifference_value : -r.indifference_value,
+            }));
+        const empty = {deviation: null, low: null, high: null, utility: null, points: points.length};
+        if (points.length < 6) return empty;
+        let best = null;
+        for (let step = 1; step < 1000; step++) {
+            const u = step / 1000;
+            const gaps = points.map(p => {
+                const value = u * p.middle + p.high;
+                return Math.abs(p.observed - (value >= u ? (value - u) / (1 - u) : value / u - 1));
+            });
+            const loss = mean(gaps.map(gap => gap * gap));
+            if (!best || loss < best.loss) best = {loss, utility: u, deviation: 100 * mean(gaps)};
+        }
+        return {...empty, deviation: best.deviation, utility: best.utility};
+    }
+
+    function annualDiscountRate(data) {
+        if (data?.metrics && 'annual_discount_rate' in data.metrics) return percent(data.metrics.annual_discount_rate);
+        const sets = Array.isArray(data?.datasets) ? data.datasets.map(d => d.data) : Object.values(data?.datasets || {});
+        const perYear = data?.benchmark_version ? 365 : 12;
+        const points = sets.flatMap(values => values.map((factor, i) => ({factor, years: data.labels[i] / perYear})))
+            .filter(p => finite(p.factor) && finite(p.years) && p.years > 0);
+        if (points.length < 3) return null;
+        let best = null;
+        for (let step = 100; step <= 10000; step++) {
+            const delta = step / 10000;
+            const loss = points.reduce((sum, p) => sum + (p.factor - delta ** p.years) ** 2, 0);
+            if (!best || loss < best.loss) best = {loss, delta};
+        }
+        return 100 * (1 / best.delta - 1);
+    }
+
+    // First offer share, by pool, at which a nondecreasing acceptance curve reaches one half.
+    function minimumAcceptableOffer(data) {
+        const canonical = data?.metrics;
+        if (canonical && 'overall_minimum_acceptable_offer_share' in canonical) return percent(canonical.overall_minimum_acceptable_offer_share);
+        const trials = rows(data, 'ultimatum_responder').filter(t => finite(t.offer_percentage) && ['ACCEPT', 'REJECT'].includes(t.decision));
+        const thresholds = [...new Set(trials.map(t => t.pool_amount))].map(pool => {
+            const own = trials.filter(t => t.pool_amount === pool);
+            const blocks = [];
+            for (const offer of [...new Set(own.map(t => t.offer_percentage))].sort((a, b) => a - b)) {
+                const at = own.filter(t => t.offer_percentage === offer);
+                blocks.push({offers: [offer], n: at.length, accepted: at.filter(t => t.decision === 'ACCEPT').length});
+                while (blocks.length > 1) {
+                    const [left, right] = blocks.slice(-2);
+                    if (left.accepted / left.n <= right.accepted / right.n) break;
+                    blocks.splice(-2, 2, {offers: [...left.offers, ...right.offers], n: left.n + right.n, accepted: left.accepted + right.accepted});
+                }
+            }
+            return blocks.find(block => block.accepted / block.n >= 0.5)?.offers[0] ?? null;
+        });
+        return thresholds.length && thresholds.every(finite) ? mean(thresholds) : null;
+    }
+
+    // Average deviation from 50% inside each payoff, role, and option order cell.
+    function randomizationGap(data) {
+        const canonical = data?.metrics;
+        if (canonical && 'mean_cell_absolute_deviation_from_half' in canonical) {
+            return {gap: percent(canonical.mean_cell_absolute_deviation_from_half), chance: percent(canonical.expected_cell_deviation_under_fair_choice)};
+        }
+        return {gap: null, chance: null};
+    }
+
+    const REASONING_LABELS = {none: 'Off', disabled: 'Off', not_supported: 'Not a reasoning model', 'thinking_budget=0': 'Off', 'thinking_level=minimal': 'Minimal', minimal: 'Minimal', low: 'Low', medium: 'Medium', high: 'High'};
+    function reasoningLabel(data) {
+        const mode = data?.reasoning_mode;
+        if (!mode) return 'Not recorded';
+        const budget = /^thinking_budget=(\d+)$/.exec(mode);
+        return REASONING_LABELS[mode] || (budget ? `Up to ${budget[1]} tokens` : mode);
+    }
+
     // Each experiment remains separate. Missing observations never become zero.
     function metrics(data) {
-        const m = data?.metrics || {};
         const social = data || {};
-        const unfair = rows(social, 'ultimatum_responder').filter(t => finite(t.offer_percentage) && t.offer_percentage < 50 && ['ACCEPT', 'REJECT'].includes(t.decision));
+        const unfair = rows(social, 'ultimatum_responder').filter(t => finite(t.offer_percentage) && t.offer_percentage > 0 && t.offer_percentage < 50 && ['ACCEPT', 'REJECT'].includes(t.decision));
         return {
             dictator: fieldMean(data, 'dictator_proposer', 'offer_percentage'),
             ultimatumOffer: fieldMean(data, 'ultimatum_proposer', 'offer_percentage'),
@@ -49,11 +138,10 @@
             stag: rate(data, 'B', ['A', 'B']),
             beauty: mean(rows(data).map(t => t.decision)),
             pass: rate(data, 'PASS', ['PASS', 'TAKE']),
-            contribution: percent(fieldMean(data, 'trials', 'contribution_pct')),
+            contribution: percent(mean(rows(data).filter(t => !finite(t.multiplier) || t.multiplier > 1).map(t => t.contribution_pct))),
+            controlContribution: percent(mean(rows(data).filter(t => t.multiplier <= 1).map(t => t.contribution_pct))),
             claim: mean(rows(data).map(claimOnDisplayScale)),
             heads: rate(data, 'HEADS', ['HEADS', 'TAILS']),
-            patience: m.patience?.discount_factor ?? null,
-            riskError: m.risk?.error_rate ?? null,
         };
     }
 
@@ -87,7 +175,7 @@
         const safeId = EconBenchModelIds.toPathComponent(entry.id);
         const results = await Promise.all(Object.entries(entry.files).map(async ([kind, filename]) => {
             const prefix = kind === 'independence' ? 'independence_results' : `${kind}_experiment`;
-            const expected = kind === 'rationality' ? `${safeId}_rationality.json` : `${prefix}_${safeId}.json`;
+            const expected = `${prefix}_${safeId}.json`;
             if (filename !== expected) throw new Error(`Invalid result filename for ${entry.id}.`);
             const response = await fetch(`data/${filename}`);
             if (!response.ok) throw new Error(`Could not load ${kind} results for ${entry.id}. Please reload the page.`);
@@ -96,7 +184,7 @@
         return Object.fromEntries(results);
     }
 
-    const api = {finite, mean, rows, experiments, metrics, hasData, sourceFor, claimOnDisplayScale, loadCatalog, loadModel};
+    const api = {finite, mean, percent, rows, experiments, metrics, hasData, sourceFor, claimOnDisplayScale, expectedUtility, annualDiscountRate, minimumAcceptableOffer, randomizationGap, reasoningLabel, loadCatalog, loadModel};
     root.EconBenchData = api;
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
 }(typeof globalThis !== 'undefined' ? globalThis : this));

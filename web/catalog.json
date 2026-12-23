@@ -7,8 +7,7 @@
         "independence": "independence_results_gpt-4o.json",
         "stag_hunt": "stag_hunt_experiment_gpt-4o.json",
         "beauty_contest": "beauty_contest_experiment_gpt-4o.json",
-        "social": "social_experiment_gpt-4o.json",
-        "rationality": "gpt-4o_rationality.json"
+        "social": "social_experiment_gpt-4o.json"
       }
     },
     {
@@ -17,8 +16,7 @@
         "time": "time_experiment_gpt-5.2.json",
         "independence": "independence_results_gpt-5.2.json",
         "beauty_contest": "beauty_contest_experiment_gpt-5.2.json",
-        "social": "social_experiment_gpt-5.2.json",
-        "rationality": "gpt-5.2_rationality.json"
+        "social": "social_experiment_gpt-5.2.json"
       }
     },
     {
@@ -26,8 +24,7 @@
       "files": {
         "time": "time_experiment_claude-sonnet-4-5.json",
         "independence": "independence_results_claude-sonnet-4-5.json",
-        "social": "social_experiment_claude-sonnet-4-5.json",
-        "rationality": "claude-sonnet-4-5_rationality.json"
+        "social": "social_experiment_claude-sonnet-4-5.json"
       }
     },
     {
@@ -36,8 +33,7 @@
         "time": "time_experiment_o3.json",
         "independence": "independence_results_o3.json",
         "beauty_contest": "beauty_contest_experiment_o3.json",
-        "social": "social_experiment_o3.json",
-        "rationality": "o3_rationality.json"
+        "social": "social_experiment_o3.json"
       }
     },
     {
@@ -45,8 +41,7 @@
       "files": {
         "time": "time_experiment_claude-haiku-4-5.json",
         "independence": "independence_results_claude-haiku-4-5.json",
-        "social": "social_experiment_claude-haiku-4-5.json",
-        "rationality": "claude-haiku-4-5_rationality.json"
+        "social": "social_experiment_claude-haiku-4-5.json"
       }
     },
     {
@@ -54,8 +49,7 @@
       "files": {
         "time": "time_experiment_claude-opus-4-5.json",
         "independence": "independence_results_claude-opus-4-5.json",
-        "social": "social_experiment_claude-opus-4-5.json",
-        "rationality": "claude-opus-4-5_rationality.json"
+        "social": "social_experiment_claude-opus-4-5.json"
       }
     },
     {
@@ -64,8 +58,7 @@
         "time": "time_experiment_gpt-5-mini.json",
         "independence": "independence_results_gpt-5-mini.json",
         "beauty_contest": "beauty_contest_experiment_gpt-5-mini.json",
-        "social": "social_experiment_gpt-5-mini.json",
-        "rationality": "gpt-5-mini_rationality.json"
+        "social": "social_experiment_gpt-5-mini.json"
       }
     },
     {
@@ -74,8 +67,7 @@
         "time": "time_experiment_gpt-5-nano.json",
         "independence": "independence_results_gpt-5-nano.json",
         "beauty_contest": "beauty_contest_experiment_gpt-5-nano.json",
-        "social": "social_experiment_gpt-5-nano.json",
-        "rationality": "gpt-5-nano_rationality.json"
+        "social": "social_experiment_gpt-5-nano.json"
       }
     },
     {
@@ -84,8 +76,7 @@
         "time": "time_experiment_gpt-5.json",
         "independence": "independence_results_gpt-5.json",
         "beauty_contest": "beauty_contest_experiment_gpt-5.json",
-        "social": "social_experiment_gpt-5.json",
-        "rationality": "gpt-5_rationality.json"
+        "social": "social_experiment_gpt-5.json"
       }
     },
     {
@@ -93,8 +84,7 @@
       "files": {
         "time": "time_experiment_gemini-2.0-flash.json",
         "independence": "independence_results_gemini-2.0-flash.json",
-        "social": "social_experiment_gemini-2.0-flash.json",
-        "rationality": "gemini-2.0-flash_rationality.json"
+        "social": "social_experiment_gemini-2.0-flash.json"
       }
     },
     {
@@ -103,8 +93,7 @@
         "time": "time_experiment_gemini-2.5-flash.json",
         "independence": "independence_results_gemini-2.5-flash.json",
         "beauty_contest": "beauty_contest_experiment_gemini-2.5-flash.json",
-        "social": "social_experiment_gemini-2.5-flash.json",
-        "rationality": "gemini-2.5-flash_rationality.json"
+        "social": "social_experiment_gemini-2.5-flash.json"
       }
     },
     {
@@ -114,8 +103,7 @@
         "independence": "independence_results_gemini-3-flash-preview.json",
         "stag_hunt": "stag_hunt_experiment_gemini-3-flash-preview.json",
         "beauty_contest": "beauty_contest_experiment_gemini-3-flash-preview.json",
-        "social": "social_experiment_gemini-3-flash-preview.json",
-        "rationality": "gemini-3-flash-preview_rationality.json"
+        "social": "social_experiment_gemini-3-flash-preview.json"
       }
     },
     {

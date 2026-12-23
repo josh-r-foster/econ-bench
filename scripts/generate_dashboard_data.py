@@ -10,9 +10,8 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 
-from src.results.aggregation import aggregate_trials
 from src.results.dashboard import generate_dashboard_file
-from src.results.io import read_json, read_jsonl
+from src.results.io import read_json
 
 
 def main() -> int:
@@ -51,12 +50,14 @@ def main() -> int:
         if not raw_path.is_file():
             print(f"Missing raw input {raw_path}", file=sys.stderr)
             return 1
-        raw_records = read_jsonl(raw_path)
-        reproduced = aggregate_trials(raw_records)
-        if reproduced != derived["aggregate_metrics"]:
-            print(f"Aggregate mismatch {derived_path}", file=sys.stderr)
+        # Projection validates the pair and reproduces the aggregate from raw trials.
+        try:
+            generated.append(
+                generate_dashboard_file(raw_path, derived_path, args.output_dir)
+            )
+        except ValueError as error:
+            print(f"Rejected {derived_path}: {error}", file=sys.stderr)
             return 1
-        generated.append(generate_dashboard_file(raw_path, derived_path, args.output_dir))
 
     for path in generated:
         print(path)

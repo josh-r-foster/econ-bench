@@ -24,6 +24,10 @@ advisory and no longer blocks pilot provider requests.
 
 When every elicitation sequence brackets and completes, the planner schedules 2,787 Independence calls, 3,029 Time calls, and 2,490 strategic game calls. This maximum is 8,306 calls per model and 132,896 calls for the 16 model cohort. Censored sequences stop early. The estimate excludes retries and replacement runs.
 
+## Task review of 2026-12-23
+
+A later review removed 30 Trust receiver calls whose only feasible answer was zero. The planner now schedules 2,460 strategic game calls, 8,276 calls per model, and 132,416 calls for the 16 model cohort. The review also revised scoring and run acceptance. `docs/protocol.md` describes the operative rules. Earlier entries in this record that mention a beta norm tolerance or 8,306 calls are historical.
+
 ## Final audit corrections
 
 | Finding | Correction | Evidence |

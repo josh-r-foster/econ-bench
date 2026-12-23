@@ -36,6 +36,7 @@ def _base(derived: dict[str, Any]) -> dict[str, Any]:
         "schema_version": metadata["schema_version"],
         "model_id": metadata["model"]["id"],
         "timestamp": metadata["run"]["completed_at"],
+        "reasoning_mode": metadata["model"]["parameters"]["effective_reasoning_mode"],
     }
 
 
@@ -66,6 +67,7 @@ def _dictator_projection(
         **base,
         "tldr": f"Dictator Give: {percentage:.1f}%." if percentage is not None else "Dictator Give: N/A.",
         "analysis_text": "Generated from canonical Dictator trials.",
+        "metrics": metrics,
         "dictator_proposer": trials,
     }
 
@@ -110,6 +112,7 @@ def _ultimatum_projection(
         **base,
         "tldr": f"Ultimatum Offer: {percentage:.1f}%." if percentage is not None else "Ultimatum Offer: N/A.",
         "analysis_text": "Generated from canonical Ultimatum trials.",
+        "metrics": metrics,
         "ultimatum_proposer": proposer,
         "ultimatum_responder": responder,
     }
@@ -187,6 +190,7 @@ def _simple_trial_projection(
             row = {
                 "payoff": condition["coordination_payoff"],
                 "x_multiplier": condition["safe_payoff_multiplier"],
+                "outcome_order": condition.get("outcome_order", "safe_first"),
                 "decision": "B" if metrics["action"] == "stag" else "A",
             }
         elif experiment_id == "beauty_contest":
@@ -225,6 +229,8 @@ def _simple_trial_projection(
             row = {
                 "win_payoff": condition["win_payoff"],
                 "lose_payoff": condition["lose_payoff"],
+                "payoff_role": condition.get("payoff_role", "matching"),
+                "choice_order": condition.get("choice_order", "heads_first"),
                 "decision": metrics["choice"].upper(),
             }
         else:

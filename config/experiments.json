@@ -58,7 +58,7 @@
         "diagnostic_monotonicity_checks": 5,
         "diagnostic_transitivity_checks": 10,
         "diagnostic_bidirectional_sequences": 5,
-        "quadratic_eu_beta_norm_tolerance": 0.05
+        "deviation_bootstrap_resamples": 1000
       }
     },
     {
@@ -163,7 +163,6 @@
         ],
         "multiplier": 3,
         "receiver_sent_proportions": [
-          0,
           0.2,
           0.4,
           0.6,

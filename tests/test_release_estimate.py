@@ -26,8 +26,8 @@ def test_release_estimate_matches_frozen_trial_design():
         "diagnostic_calls": 185,
         "total_calls": 3029,
     }
-    assert estimate["calls_per_model"] == 8306
-    assert estimate["release_calls"] == 132896
+    assert estimate["calls_per_model"] == 8276
+    assert estimate["release_calls"] == 132416
 
 
 def test_release_estimate_prices_every_active_model():

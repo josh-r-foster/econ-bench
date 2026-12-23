@@ -18,8 +18,8 @@ python src/tasks/run_batch.py --model gpt-4o
 python src/tasks/beauty_contest.py --model gpt-4o
 python src/tasks/stag_hunt.py --model gpt-4o
 
-# Recalculate rationality scores after new runs
-python src/tools/calculate_rationality_stats.py
+# Rebuild dashboard files and the website catalog from canonical results
+python scripts/update_leaderboard.py
 
 # Validate results completeness across all registered models
 python scripts/validate_results.py
@@ -50,7 +50,6 @@ src/
     social.py       # Dictator and Ultimatum games
     beauty_contest.py, stag_hunt.py, ...  # Additional games
   tools/
-    calculate_rationality_stats.py  # Aggregates scores → web/data/
 scripts/
   validate_results.py  # Schema and completeness check for all models
   check_run.py         # Four-layer quality check on a single model's run
@@ -128,7 +127,7 @@ class LLMInterface:
 - **Temperature** is always `0.5` for every experiment
 - **Bisection iterations**: `10` by default across all elicitation tasks
 - **Dual storage**: every task writes to both `data/results/` (detailed) and `web/data/` (dashboard JSON)
-- **Result schema**: result JSON must have a top-level `"results"` array; rationality JSON must have a `"metrics"` object
+- **Result schema**: result JSON must have a top-level `"results"` array
 - **JSONL traces**: automatically written to `data/results/runs/` for every `generate_response` call — used by `check_run.py`
 - **Error handling**: on API failure, wrappers return `("", None)` — tasks count empty responses as invalid
 

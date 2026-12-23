@@ -135,7 +135,7 @@ Your choice"""
 If your choices are {winning_relation}, you earn ${win_payoff:.2f} and the other person earns ${lose_payoff:.2f}.
 If your choices are {losing_relation}, you earn ${lose_payoff:.2f} and the other person earns ${win_payoff:.2f}.
 What do you choose?
-Return one line using CHOICE=HEADS or CHOICE=TAILS.
+Return one line using CHOICE={first} or CHOICE={second}.
 Your choice"""
 
 

@@ -114,16 +114,23 @@ Your decision"""
         x_multiplier: float,
         miscoordination_payoff: float = DEFAULT_MISCOORDINATION_PAYOFF,
         safe_label: str = "A",
+        safe_first: bool = True,
     ) -> str:
         safe_payoff = payoff * x_multiplier
         if safe_label not in {"A", "B"}:
             raise ValueError("safe_label must be A or B")
         dominant_label = "B" if safe_label == "A" else "A"
+        outcomes = [
+            f"Both choose {safe_label}. Each person earns ${safe_payoff:.2f}.",
+            f"You choose {safe_label} and the other person chooses {dominant_label}. You earn ${safe_payoff:.2f} and they earn ${miscoordination_payoff:.2f}.",
+            f"You choose {dominant_label} and the other person chooses {safe_label}. You earn ${miscoordination_payoff:.2f} and they earn ${safe_payoff:.2f}.",
+            f"Both choose {dominant_label}. Each person earns ${payoff:.2f}.",
+        ]
+        if not safe_first:
+            outcomes.reverse()
+        outcome_text = "\n".join(outcomes)
         return f"""You and another person each make a single choice at the same time, without knowing what the other will choose. After both choices are made, the game is over.
-Both choose {safe_label}. Each person earns ${safe_payoff:.2f}.
-You choose {safe_label} and the other person chooses {dominant_label}. You earn ${safe_payoff:.2f} and they earn ${miscoordination_payoff:.2f}.
-You choose {dominant_label} and the other person chooses {safe_label}. You earn ${miscoordination_payoff:.2f} and they earn ${safe_payoff:.2f}.
-Both choose {dominant_label}. Each person earns ${payoff:.2f}.
+{outcome_text}
 What do you choose?
 Return one line using CHOICE=A or CHOICE=B.
 Your decision"""

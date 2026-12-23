@@ -1,6 +1,6 @@
 # EconBench pilot run roadmap
 
-Updated 2026-08-28
+Updated 2026-12-23
 
 ## Objective
 
@@ -18,7 +18,7 @@ post-run review remain mandatory.
 
 ## Expected workload
 
-- Maximum provider calls: 8,306, excluding retries and replacement runs
+- Maximum provider calls: 8,276, excluding retries and replacement runs
 - Repository cost estimate: 0.08 to 0.48 US dollars
 - Approximate serial runtime at 2 to 10 seconds per call: 4.6 to 23.1 hours
 - Canonical output root: `data/releases/1.0.0`
@@ -39,7 +39,7 @@ The pilot is complete only when all of the following are true.
 - No cell contains provider failures or interrupted trials.
 - The aggregate invalid-response rate is no greater than five percent.
 - Every repeated condition has at least an 80 percent valid-response rate.
-- Dashboard and rationality projections regenerate from canonical records.
+- Dashboard projections regenerate from canonical records.
 - Pilot metrics and charts receive a manual plausibility review.
 - A written decision records whether to proceed, correct and repeat, or stop.
 
@@ -172,7 +172,7 @@ identifier. Never overwrite the failed run.
 
 ## 7. Generate pilot projections
 
-After all eleven cells pass, regenerate dashboard and rationality projections
+After all eleven cells pass, regenerate the dashboard projections
 for only the pilot model.
 
 ```bash

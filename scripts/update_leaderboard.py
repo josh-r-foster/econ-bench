@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerate dashboard and rationality projections from canonical results."""
+"""Regenerate dashboard projections and the website catalog from canonical results."""
 
 from __future__ import annotations
 
@@ -24,18 +24,19 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--models", nargs="*")
     args = parser.parse_args(argv)
 
-    common = [
+    command = [
+        sys.executable, str(PROJECT_ROOT / "scripts" / "generate_dashboard_data.py"),
         "--release-root", str(args.release_root),
         "--output-dir", str(args.output_dir),
     ]
     if args.models:
-        common.extend(["--models", *args.models])
-    commands = [
-        [sys.executable, str(PROJECT_ROOT / "scripts" / "generate_dashboard_data.py"), *common],
-        [sys.executable, str(PROJECT_ROOT / "src" / "tools" / "calculate_rationality_stats.py"), *common],
-    ]
-    for command in commands:
-        subprocess.run(command, check=True)
+        command.extend(["--models", *args.models])
+    subprocess.run(command, check=True)
+    if args.output_dir.resolve() == (PROJECT_ROOT / "web" / "data").resolve():
+        subprocess.run(
+            [sys.executable, str(PROJECT_ROOT / "scripts" / "build_web_catalog.py")],
+            check=True,
+        )
     return 0
 
 

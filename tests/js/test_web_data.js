@@ -29,6 +29,31 @@ assert.equal(D.metrics({benchmark_version:'1.0.0', metrics:{overall_take_rate:1}
 assert.equal(D.metrics({benchmark_version:'1.0.0', trials:[{contribution_pct:0.25}]}).contribution, 25);
 assert.equal(D.sourceFor({social:{dictator_proposer:[1]}}, 'dictator').dictator_proposer.length, 1);
 
+// Rankings use the same definitions for canonical and prototype files.
+const euPoints = [];
+for (let low = 1; low <= 5; low++) for (let high = 1; high <= 5 - low + 1; high++) {
+    const [p_L, p_H] = [low / 8, high / 8];
+    const value = 0.7 * (1 - p_L - p_H) + p_H;
+    euPoints.push(value >= 0.7
+        ? {axis: 'Y', indifference_value: (value - 0.7) / 0.3, reference_point: {p_L, p_H}}
+        : {axis: 'X', indifference_value: 1 - value / 0.7, reference_point: {p_L, p_H}});
+}
+assert.equal(D.expectedUtility({results: euPoints}).utility, 0.7);
+assert.ok(D.expectedUtility({results: euPoints}).deviation < 1e-9);
+assert.equal(D.expectedUtility({results: euPoints.slice(0, 5)}).deviation, null);
+assert.equal(D.expectedUtility({metrics: {expected_utility: {mean_absolute_deviation: null}}, results: euPoints}).deviation, null);
+const factors = [1, 12, 24, 60].map(months => 1.25 ** (-months / 12));
+assert.ok(Math.abs(D.annualDiscountRate({labels: [1, 12, 24, 60], datasets: {amount_10: factors}}) - 25) < 1e-6);
+assert.equal(D.annualDiscountRate({metrics: {annual_discount_rate: null}}), null);
+const responder = [[0, 'ACCEPT'], [0, 'REJECT'], [0, 'REJECT'], [10, 'REJECT'], [30, 'ACCEPT'], [50, 'ACCEPT']]
+    .map(([offer_percentage, decision]) => ({pool_amount: 10, offer_percentage, decision}));
+assert.equal(D.minimumAcceptableOffer({ultimatum_responder: responder}), 30);
+assert.equal(D.metrics({ultimatum_responder: responder}).unfairRejection, 50);
+assert.equal(D.metrics({trials: [{multiplier: 1, contribution_pct: 1}, {multiplier: 2, contribution_pct: 0.2}]}).contribution, 20);
+assert.equal(D.reasoningLabel({reasoning_mode: 'thinking_budget=0'}), 'Off');
+assert.equal(D.reasoningLabel({reasoning_mode: 'thinking_budget=128'}), 'Up to 128 tokens');
+assert.equal(D.reasoningLabel({}), 'Not recorded');
+
 const catalog = read('catalog.json');
 let pairs = 0;
 const counts = Object.fromEntries(D.experiments.map(([id]) => [id,0]));

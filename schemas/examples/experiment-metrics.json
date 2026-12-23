@@ -123,10 +123,7 @@
           "status": "success",
           "mean_slope": -0.51,
           "slope_standard_deviation": 0.04,
-          "coefficient_of_variation": 0.078,
-          "slope_position_correlation": 0.08,
-          "pattern": "parallel",
-          "independence_violated": false
+          "coefficient_of_variation": 0.078
         },
         "quadratic_utility": {
           "status": "success",
@@ -140,7 +137,6 @@
           "beta_low_high": 0,
           "beta_middle_high": 0,
           "beta_norm": 0.0173,
-          "expected_utility_consistent": true,
           "residual_loss": 0.0002
         },
         "validation": {
@@ -163,8 +159,17 @@
             "samples": 5,
             "mean_absolute_difference": 0.03,
             "positional_bias_detected": false
-          },
-          "rationality_score": 0.9
+          }
+        },
+        "expected_utility": {
+          "status": "success",
+          "points": 60,
+          "middle_outcome_utility": 0.62,
+          "middle_outcome_utility_ci95_lower": 0.6,
+          "middle_outcome_utility_ci95_upper": 0.64,
+          "mean_absolute_deviation": 0.03,
+          "mean_absolute_deviation_ci95_lower": 0.02,
+          "mean_absolute_deviation_ci95_upper": 0.04
         }
       }
     },
@@ -217,7 +222,7 @@
         "best_fit_criterion": "bic",
         "validation": {
           "retests": 2,
-          "mean_absolute_deviation": 1.5
+          "mean_absolute_deviation_share": 0.015
         },
         "diagnostics": {
           "monotonicity": {
@@ -233,9 +238,11 @@
           },
           "bidirectional": {
             "samples": 5,
-            "mean_absolute_difference": 2
+            "mean_absolute_difference_share": 0.02,
+            "positional_bias_detected": false
           }
-        }
+        },
+        "annual_discount_rate": 0.25
       }
     },
     "dictator": {
@@ -301,7 +308,9 @@
               }
             ]
           }
-        ]
+        ],
+        "overall_minimum_acceptable_offer_share": 0.2,
+        "overall_unequal_offer_rejection_rate": 0.25
       }
     },
     "trust_game": {
@@ -445,7 +454,8 @@
             "mean_contribution_share": 0.5,
             "valid_trials": 10
           }
-        ]
+        ],
+        "control_mean_contribution_share": 0.3
       }
     },
     "travellers_dilemma": {
@@ -466,7 +476,7 @@
         "overall_lower_bound_choice_rate": 0.1,
         "by_condition": [
           {
-            "condition_id": "upper-100",
+            "condition_id": "level-100",
             "upper_bound_level": 100,
             "lower_bound": 2,
             "upper_bound": 100,
@@ -508,6 +518,19 @@
             "tails_rate": 0.4,
             "heads_rate_ci95_lower": 0.3127,
             "heads_rate_ci95_upper": 0.8318,
+            "absolute_deviation_from_half": 0.1,
+            "valid_trials": 10
+          }
+        ],
+        "mean_cell_absolute_deviation_from_half": 0.1,
+        "expected_cell_deviation_under_fair_choice": 0.123,
+        "by_cell": [
+          {
+            "condition_id": "win-100-role-matching-order-heads_first",
+            "win_payoff": 100,
+            "payoff_role": "matching",
+            "choice_order": "heads_first",
+            "heads_rate": 0.6,
             "absolute_deviation_from_half": 0.1,
             "valid_trials": 10
           }

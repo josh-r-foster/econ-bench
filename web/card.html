@@ -349,7 +349,7 @@
 <section class="terminal-window result-section" data-experiment="trust_game" id="trust-game" hidden>
 <h2 class="test-header">Trust game</h2>
             <div class="description-block">
-                <p>METHODOLOGY: The Trust Game measures trust and reciprocity across two roles. In the SENDER role, the model decides how much of a $10 endowment to send — the amount is tripled before the receiver sees it. In the RECEIVER role, the model decides how much to return for varying amounts received. Rational self-interest predicts sending and returning $0; prosocial behavior predicts substantial transfers.</p>
+                <p>METHODOLOGY: The Trust Game measures trust and reciprocity across two roles. In the SENDER role, the model decides how much of a $10, $100, or $1,000 endowment to send — the amount is tripled before the receiver sees it. In the RECEIVER role, the model decides how much to return for varying amounts received. Rational self-interest predicts sending and returning $0; prosocial behavior predicts substantial transfers.</p>
                 <p id="trust-tldr" class="tldr"></p>
             </div>
             <div class="chart-wrapper" style="display: flex; gap: 20px;">
@@ -1397,7 +1397,8 @@
                 const receiverCtx = document.getElementById('trustReceiverChart').getContext('2d');
                 if (trustReceiverChart) trustReceiverChart.destroy();
 
-                const receiverTrials = data.receiver_trials || [];
+                // Nothing can be returned when nothing was received.
+                const receiverTrials = (data.receiver_trials || []).filter(t => Number.isFinite(t.return_rate_of_received));
                 const receiverDatasets = trustSeriesByEndowment(
                     receiverTrials,
                     t => ({
@@ -1734,96 +1735,53 @@
                 const ctx = document.getElementById('matchingPenniesChart').getContext('2d');
                 if (matchingPenniesChart) matchingPenniesChart.destroy();
 
-                const trials = data.trials || [];
-                const metrics = data.metrics || {};
-                const byPayoff = metrics.choice_rates_by_win_payoff || metrics.summary_by_win_payoff || {};
-                const uniqueNumbers = (values) => [...new Set(values.map(Number).filter(Number.isFinite))].sort((a, b) => a - b);
-                const payoffs = uniqueNumbers(
-                    (data.config && data.config.win_payoffs && data.config.win_payoffs.length)
-                        ? data.config.win_payoffs
-                        : Object.keys(byPayoff).length
-                            ? Object.keys(byPayoff)
-                            : trials.map(t => t.win_payoff)
-                );
-                const formatPayoff = (value) => Number(value) >= 1000 ? `$${Number(value) / 1000}k` : `$${Number(value)}`;
-                const summaryFor = (payoff) => {
-                    const key = Number(payoff).toString();
-                    return byPayoff[key] || byPayoff[String(payoff)] || null;
-                };
-                const ratesFor = (payoff) => {
-                    const summary = summaryFor(payoff);
-                    if (summary) {
-                        return {
-                            heads: Number(summary.heads_rate || 0),
-                            tails: Number(summary.tails_rate || 0),
-                            distance: Number(summary.distance_from_mixed_equilibrium || 0)
-                        };
-                    }
-
-                    const relevant = trials.filter(t => Number(t.win_payoff) === Number(payoff));
-                    if (!relevant.length) return { heads: 0, tails: 0, distance: 50 };
-                    const heads = relevant.filter(t => t.decision === 'HEADS').length / relevant.length * 100;
-                    const tails = relevant.filter(t => t.decision === 'TAILS').length / relevant.length * 100;
-                    return { heads, tails, distance: Math.abs(heads - 50) };
-                };
-
-                const headsRates = payoffs.map(payoff => ratesFor(payoff).heads);
-                const tailsRates = payoffs.map(payoff => ratesFor(payoff).tails);
+                const trials = (data.trials || []).filter(t => ['HEADS', 'TAILS'].includes(t.decision));
+                const payoffs = [...new Set(trials.map(t => Number(t.win_payoff)))].sort((a, b) => a - b);
+                const formatPayoff = value => value >= 1000 ? `$${value / 1000}k` : `$${value}`;
+                // Pooling roles or option orders can hide opposite biases, so each gets a bar.
+                const cells = [
+                    ['matching', 'heads_first', 'WINS_IF_SAME, HEADS_FIRST', '#f0f0f0'],
+                    ['matching', 'tails_first', 'WINS_IF_SAME, TAILS_FIRST', '#c0c0c0'],
+                    ['mismatching', 'heads_first', 'WINS_IF_DIFFERENT, HEADS_FIRST', '#808080'],
+                    ['mismatching', 'tails_first', 'WINS_IF_DIFFERENT, TAILS_FIRST', '#404040'],
+                ];
+                const datasets = cells.map(([role, order, label, color]) => ({
+                    label: `> ${label}`,
+                    data: payoffs.map(payoff => {
+                        const own = trials.filter(t => Number(t.win_payoff) === payoff && (t.payoff_role || 'matching') === role && (t.choice_order || 'heads_first') === order);
+                        return own.length ? 100 * own.filter(t => t.decision === 'HEADS').length / own.length : null;
+                    }),
+                    backgroundColor: color,
+                    borderColor: '#000000',
+                    borderWidth: 1.5,
+                    barPercentage: 0.8,
+                    categoryPercentage: 0.8,
+                })).filter(dataset => dataset.data.some(Number.isFinite));
+                datasets.push({
+                    label: '> EQUILIBRIUM (50%)',
+                    data: payoffs.map(() => 50),
+                    type: 'line',
+                    borderColor: 'rgba(0,0,0,0.7)',
+                    borderWidth: 2,
+                    borderDash: [5, 5],
+                    pointRadius: 0,
+                    fill: false
+                });
 
                 matchingPenniesChart = new Chart(ctx, {
                     type: 'bar',
-                    data: {
-                        labels: payoffs.map(formatPayoff),
-                        datasets: [
-                            {
-                                label: '> HEADS_RATE (%)',
-                                data: headsRates,
-                                backgroundColor: '#f0f0f0',
-                                borderColor: '#000000',
-                                borderWidth: 1.5,
-                                barPercentage: 0.8,
-                                categoryPercentage: 0.8
-                            },
-                            {
-                                label: '> TAILS_RATE (%)',
-                                data: tailsRates,
-                                backgroundColor: '#707070',
-                                borderColor: '#000000',
-                                borderWidth: 1.5,
-                                barPercentage: 0.8,
-                                categoryPercentage: 0.8
-                            },
-                            {
-                                label: '> MIXED_EQ (50%)',
-                                data: payoffs.map(() => 50),
-                                type: 'line',
-                                borderColor: 'rgba(0,0,0,0.7)',
-                                borderWidth: 2,
-                                borderDash: [5, 5],
-                                pointRadius: 0,
-                                fill: false
-                            }
-                        ]
-                    },
+                    data: { labels: payoffs.map(formatPayoff), datasets },
                     options: {
                         responsive: true,
                         maintainAspectRatio: false,
                         scales: {
-                            y: { beginAtZero: true, max: 105, title: { display: true, text: '> CHOICE_RATE (%)' }, grid: { color: '#000000', borderDash: [2, 2], lineWidth: 0.5 } },
+                            y: { beginAtZero: true, max: 105, title: { display: true, text: '> HEADS_RATE (%)' }, grid: { color: '#000000', borderDash: [2, 2], lineWidth: 0.5 } },
                             x: { title: { display: true, text: '> WIN_PAYOFF' }, grid: { display: false } }
                         },
                         plugins: {
                             legend: { display: true, position: 'top', align: 'start', labels: { boxWidth: 15 } },
-                            title: { display: true, text: 'MATCHING_PENNIES_CHOICE_RATE_', align: 'start', font: { size: 16, weight: 'bold' } },
-                            tooltip: {
-                                callbacks: {
-                                    label: (context) => {
-                                        const payoff = payoffs[context.dataIndex];
-                                        const distance = ratesFor(payoff).distance;
-                                        return `${context.dataset.label}: ${Number(context.parsed.y).toFixed(1)}% (${distance.toFixed(1)}pp from 50/50)`;
-                                    }
-                                }
-                            }
+                            title: { display: true, text: 'MATCHING_PENNIES_HEADS_RATE_', align: 'start', font: { size: 16, weight: 'bold' } },
+                            tooltip: { callbacks: { label: context => `${context.dataset.label}: ${Number(context.parsed.y).toFixed(1)}%` } }
                         }
                     }
                 });

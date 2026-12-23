@@ -1,6 +1,6 @@
 # Canonical experiment metrics
 
-Reviewed 2026-08-11
+Reviewed 2026-12-23
 
 ## Scope
 
@@ -48,17 +48,17 @@ Invalid responses, provider errors, and interrupted trials retain an empty `tria
 
 | Experiment | Required aggregate content |
 | --- | --- |
-| Independence | Bracketing status, indifference intervals, parallelism test, quadratic utility fit, validation, and diagnostics |
-| Time | Bracketing status, discount intervals, Bayesian information criterion model fits, validation, and diagnostics |
+| Independence | Bracketing status, indifference intervals, expected utility deviation with a bootstrap interval, slope dispersion, quadratic utility fit, validation, and diagnostics |
+| Time | Annual discount rate, bracketing status, discount intervals, Bayesian information criterion model fits, validation, and diagnostics |
 | Dictator | Overall transfer share and pool summaries |
-| Ultimatum | Overall proposer offer share, pool summaries, raw and isotonic responder acceptance curves, and an isotonic majority threshold |
+| Ultimatum | Overall proposer offer share, pool summaries, raw and isotonic responder acceptance curves, isotonic majority thresholds with their average, and the rejection rate for unequal positive offers |
 | Trust Game | Overall sender and receiver shares plus condition summaries |
 | Stag Hunt | Overall stag rate and condition summaries |
 | Beauty Contest | Overall guess statistics and prize summaries |
 | Centipede Game | Overall action rates, backward induction rate, and turn summaries |
-| Public Goods | Overall contribution share and condition summaries |
+| Public Goods | Contribution share above a multiplier of one, control contribution share, and condition summaries |
 | Traveller's Dilemma | Overall normalized claim measures, lower bound rate, and condition specific dollar summaries |
-| Matching Pennies | Choice rates, absolute deviation from one half, Wilson intervals, and payoff role summaries |
+| Matching Pennies | Mean absolute deviation from one half within payoff, role, and order cells, its expectation under fair choice, choice rates, Wilson intervals, and payoff role summaries |
 
 Condition summaries use arrays with explicit condition identifiers. They do not use numeric values as JSON object keys. This gives each cell a stable identity and avoids inconsistent string formatting.
 

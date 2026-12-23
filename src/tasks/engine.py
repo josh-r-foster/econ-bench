@@ -39,7 +39,7 @@ from src.tasks.specs import (
     BISECTION_EXPERIMENTS,
     TrialPlan,
     fixed_trial_plans,
-    next_trial_plan,
+    trial_plan_sequence,
 )
 
 
@@ -95,7 +95,7 @@ class FixtureModel:
             return "DECISION=ACCEPT", None
         if "CHOICE=A OR CHOICE=B" in upper:
             return "CHOICE=A", None
-        if "CHOICE=HEADS OR CHOICE=TAILS" in upper:
+        if "CHOICE=HEADS" in upper and "CHOICE=TAILS" in upper:
             return "CHOICE=HEADS", None
         if "ACTION=PASS OR ACTION=TAKE" in upper:
             return "ACTION=TAKE", None
@@ -396,7 +396,7 @@ def run_experiment(
     retry = metadata["protocol"]["transport_retry_policy"]
     sleeper_function = sleeper if sleeper is not None else __import__("time").sleep
 
-    while (plan := next_trial_plan(config, records, fixed, order_seed)) is not None:
+    for plan in trial_plan_sequence(config, records, fixed, order_seed):
         started_at = utc_now()
         try:
             completion = request_model_completion(
