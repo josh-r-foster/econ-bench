@@ -3,6 +3,7 @@ import time
 from typing import Optional, Dict, Tuple
 
 from src.models.inference_controls import google_thinking_control
+from src.models.served_model import confirm_served_model
 
 try:
     from google import genai
@@ -34,23 +35,9 @@ class LLMInterface:
         )
         print(f"Initialized Gemini interface for: {self.model_id}")
 
-    def generate_response(self, prompt: str, max_new_tokens: int = 1000, temperature: float = 0.5,
-                         return_logprobs: bool = False, verbose: bool = False) -> Tuple[str, Optional[Dict]]:
-        
-        if verbose:
-            print("\n" + "─"*70)
-            print("PROMPT:")
-            print("─"*70)
-            print(prompt)
-            print()
-
-        t0 = time.time()
-        prompt_tokens = completion_tokens = None
-
-        # Initialize defaults
-        content = ""
-        logprob_dict = None
-        
+    def build_config(self, max_new_tokens: int, temperature: float,
+                     return_logprobs: bool = False):
+        """Return the generation settings shared by live and batch calls."""
         # Prepare config
         # Note: response_logprobs=True is needed if we want logprobs, but the library support might vary by model version.
         
@@ -76,7 +63,7 @@ class LLMInterface:
         ]
         
         thinking_control = google_thinking_control(self.model_id)
-        config = types.GenerateContentConfig(
+        return types.GenerateContentConfig(
             temperature=temperature,
             max_output_tokens=max_new_tokens,
             response_logprobs=return_logprobs, 
@@ -85,11 +72,33 @@ class LLMInterface:
             thinking_config=types.ThinkingConfig(**thinking_control),
         )
 
+    def generate_response(self, prompt: str, max_new_tokens: int = 1000, temperature: float = 0.5,
+                         return_logprobs: bool = False, verbose: bool = False) -> Tuple[str, Optional[Dict]]:
+
+        if verbose:
+            print("\n" + "─"*70)
+            print("PROMPT:")
+            print("─"*70)
+            print(prompt)
+            print()
+
+        t0 = time.time()
+        prompt_tokens = completion_tokens = None
+
+        # Initialize defaults
+        content = ""
+        logprob_dict = None
+
+        config = self.build_config(max_new_tokens, temperature, return_logprobs)
+
         try:
             response = self.client.models.generate_content(
                 model=self.model_id,
                 contents=prompt,
                 config=config
+            )
+            self.served_model = confirm_served_model(
+                self.model_id, response.model_version
             )
             if response.text:
                 content = response.text

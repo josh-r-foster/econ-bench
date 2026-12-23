@@ -27,6 +27,8 @@ cp .env.example .env
 OPENAI_API_KEY=...
 ANTHROPIC_API_KEY=...
 GOOGLE_API_KEY=...
+XAI_API_KEY=...
+DASHSCOPE_API_KEY=...
 ```
 
 ## Validation
@@ -81,6 +83,13 @@ Run the full active experiment set for one registered model.
 
 ```bash
 python scripts/run_benchmark.py --model gpt-5.2 --run-id pilot-001
+```
+
+Run the same experiments through the provider's discounted batch endpoint. A
+batch run can take a day or more. See [Batch mode](docs/task_execution.md#batch-mode).
+
+```bash
+python scripts/run_benchmark.py --model gpt-5.2 --run-id pilot-001 --batch
 ```
 
 Run a selected experiment through the same canonical path.

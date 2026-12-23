@@ -24,6 +24,13 @@ class RunPaths:
     raw: Path
     derived: Path
 
+    @property
+    def batch_journal(self) -> Path:
+        """Locate the journal shared by every experiment in one batch run."""
+        model_directory = self.raw.parents[1]
+        release_root = model_directory.parents[1]
+        return release_root / "batches" / model_directory.name / self.raw.name
+
 
 def _read_json(path: Path) -> dict[str, Any]:
     with path.open(encoding="utf-8") as handle:

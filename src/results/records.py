@@ -38,6 +38,7 @@ def build_trial(
     validity_reason_code: str | None = None,
     validity_reason: str | None = None,
     provider_request_id: str | None = None,
+    served_model: str | None = None,
     finish_reason: str | None = None,
     attempts: int = 1,
     latency_ms: float | None = None,
@@ -61,6 +62,7 @@ def build_trial(
         "raw_text": raw_response,
         "sha256": text_sha256(raw_response) if raw_response is not None else None,
         "provider_request_id": provider_request_id,
+        "served_model": served_model,
         "finish_reason": finish_reason,
     }
 

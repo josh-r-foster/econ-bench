@@ -80,7 +80,9 @@ Invalid responses are not replaced by a default action. They are excluded from m
 
 A model and experiment run passes when its aggregate invalid rate is no greater than five percent and every repeated condition has at least an 80 percent valid rate. For Independence and Time, the second rule applies to sequences: at least 80 percent of primary sequences must contain only valid responses. A run that fails either threshold must be repeated in full under a new run identifier. The failed run remains stored and is not eligible for release metrics.
 
-Transport retries are limited to two retries with waits of two and four seconds. Only timeouts, connection failures, rate limits, and specified transient server responses are retryable. Provider SDK retries are disabled and the SDK package and version are recorded. Interface contract errors and returned but unparsable completions are not retried. A call that still has no completion pauses the run. Resuming the run requests that trial again, because no response was observed.
+Transport retries are limited to two retries with waits of two and four seconds. Only timeouts, connection failures, rate limits, and specified transient server responses are retryable. Provider SDK retries are disabled and the SDK package and version are recorded. Interface contract errors and returned but unparsable completions are not retried. A call that still has no completion pauses the run. Resuming the run requests that trial again, because no response was observed. In batch mode, a failed question is retried in the next batch round instead of after two and four seconds. The limit of two retries is unchanged.
+
+Each response must come from the requested model. The model name that the provider reports must equal the requested endpoint, or that endpoint followed by a date or a build number of three or more digits. Any other name, or a missing name, pauses the run. The response is not saved as an answer and the request is not retried until the run is resumed.
 
 ## Canonical data locations
 

@@ -143,6 +143,7 @@ def _legacy_metadata(
                 "trial.prompt.text",
                 "trial.response.finish_reason",
                 "trial.response.provider_request_id",
+                "trial.response.served_model",
                 "trial.transport.completion_tokens",
                 "trial.transport.latency_ms",
                 "trial.transport.prompt_tokens",

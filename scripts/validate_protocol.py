@@ -69,7 +69,7 @@ def validate() -> tuple[int, int, int]:
             f"Model path component collision for {model_id} and {model_id_by_key.get(model_key)}",
         )
         require(model.get("status") in {"active", "retired"}, f"Invalid model status for {model_id}")
-        require(model.get("provider") in {"openai", "anthropic", "google"}, f"Invalid provider for {model_id}")
+        require(model.get("provider") in {"openai", "anthropic", "google", "xai", "alibaba"}, f"Invalid provider for {model_id}")
         require(bool(model.get("api_model_id")), f"Missing API model identifier for {model_id}")
         if model["status"] == "retired":
             require(bool(model.get("retired_reason")), f"Missing retirement reason for {model_id}")
@@ -116,6 +116,8 @@ def validate() -> tuple[int, int, int]:
         "openai": "developers.openai.com",
         "anthropic": "platform.claude.com",
         "google": "ai.google.dev",
+        "xai": "docs.x.ai",
+        "alibaba": "www.alibabacloud.com",
     }
     for record in availability_records:
         model_id = record.get("id")

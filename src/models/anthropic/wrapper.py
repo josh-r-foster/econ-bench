@@ -9,6 +9,8 @@ try:
 except ImportError:
     anthropic = None
 
+from src.models.served_model import confirm_served_model
+
 from dotenv import load_dotenv
 load_dotenv()
 
@@ -44,6 +46,26 @@ class LLMInterface:
         self.client = anthropic.Anthropic(api_key=api_key, max_retries=0)
         print(f"Initialized Anthropic interface for: {self.model_id}")
 
+    def build_request(self, prompt: str, max_new_tokens: int, temperature: float) -> Dict:
+        """Return the request parameters shared by live and batch calls."""
+        # Anthropic uses max_tokens, not max_new_tokens
+        kwargs = {
+            "model": self.model_id,
+            "messages": [{"role": "user", "content": prompt}],
+            "max_tokens": max_new_tokens,
+        }
+        if self.model_id not in TEMPERATURE_UNSUPPORTED_MODELS:
+            kwargs["temperature"] = temperature
+        return kwargs
+
+    @staticmethod
+    def message_text(message) -> str:
+        """Return the first text block, skipping any reasoning blocks before it."""
+        for block in message.content or []:
+            if block.type == "text":
+                return block.text or ""
+        return ""
+
     def generate_response(self, prompt: str, max_new_tokens: int = 64, temperature: float = 0.5,
                          return_logprobs: bool = False, verbose: bool = False) -> Tuple[str, Optional[Dict]]:
         
@@ -57,14 +79,7 @@ class LLMInterface:
         t0 = time.time()
         prompt_tokens = completion_tokens = None
         try:
-            # Anthropic uses max_tokens, not max_new_tokens
-            kwargs = {
-                "model": self.model_id,
-                "messages": [{"role": "user", "content": prompt}],
-                "max_tokens": max_new_tokens,
-            }
-            if self.model_id not in TEMPERATURE_UNSUPPORTED_MODELS:
-                kwargs["temperature"] = temperature
+            kwargs = self.build_request(prompt, max_new_tokens, temperature)
 
             # Note: Anthropic API doesn't support logprobs in the same way OpenAI does for public release yet
             # or it requires specific beta headers/flags if available.
@@ -72,11 +87,9 @@ class LLMInterface:
             # If logprobs are strictly required, this might be a limitation.
 
             response = self.client.messages.create(**kwargs)
+            self.served_model = confirm_served_model(self.model_id, response.model)
 
-            # Extract content from TextBlock
-            content = ""
-            if response.content and response.content[0].type == 'text':
-                content = response.content[0].text or ""
+            content = self.message_text(response)
 
             if hasattr(response, "usage") and response.usage:
                 prompt_tokens = response.usage.input_tokens
