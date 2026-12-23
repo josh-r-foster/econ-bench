@@ -158,11 +158,19 @@ def test_provider_failure_retries_and_cannot_become_a_choice(monkeypatch, tmp_pa
             raise TimeoutError("offline provider failure")
 
     model = FailingModel()
-    result = engine.run_experiment(
-        "gpt-5.2", "dictator", run_id="failed-run", interface=model,
-        release_root=tmp_path, sleeper=lambda _seconds: None,
+    with pytest.raises(engine.ProviderOutageError):
+        engine.run_experiment(
+            "gpt-5.2", "dictator", run_id="failed-run", interface=model,
+            release_root=tmp_path, sleeper=lambda _seconds: None,
+        )
+    paths = canonical_run_paths(
+        "gpt-5.2", "dictator", "failed-run", release_root=tmp_path
     )
-    trial = result["raw"][0]["trial"]
+    records = read_jsonl(paths.raw)
+    assert len(records) == 1
+    assert records[0]["metadata"]["run"]["status"] == "interrupted"
+    assert not paths.derived.exists()
+    trial = records[0]["trial"]
     assert model.calls == 3
     assert trial["validity"]["status"] == "provider_error"
     assert trial["transport"]["attempts"] == 3

@@ -12,7 +12,12 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.tasks.config import active_experiments
-from src.tasks.engine import new_run_id, run_batch
+from src.tasks.engine import (
+    ProviderOutageError,
+    new_run_id,
+    report_provider_outage,
+    run_batch,
+)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -30,10 +35,14 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     run_id = args.run_id or new_run_id()
-    results = run_batch(
-        args.model, run_id=run_id, experiment_ids=args.experiments,
-        fixture=args.fixture, resume=args.resume, release_root=args.release_root,
-    )
+    try:
+        results = run_batch(
+            args.model, run_id=run_id, experiment_ids=args.experiments,
+            fixture=args.fixture, resume=args.resume, release_root=args.release_root,
+        )
+    except ProviderOutageError as exc:
+        report_provider_outage(exc, run_id)
+        return 1
     for result in results:
         print(result["paths"].derived)
     return 0

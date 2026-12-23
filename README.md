@@ -68,7 +68,7 @@ Launch the complete pilot.
 python scripts/run_pilot.py --run-id pilot-gemini-flash-lite-001
 ```
 
-Resume that run after an interruption.
+Resume that run after an interruption or a provider outage.
 
 ```bash
 python scripts/run_pilot.py --run-id pilot-gemini-flash-lite-001 --resume

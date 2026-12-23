@@ -10,11 +10,11 @@ Each task module retains its prompt builders, response parsers, and analysis hel
 
 The shared path resolver in `src/tasks/config.py` constructs every canonical raw and derived location. A run identifier is required by the engine and is shared by the raw trial records and the derived aggregate. Every observed trial is checkpointed before the next request begins.
 
-Resume loads the existing raw file for the same model, experiment, and run identifier. Valid, invalid, and provider failure records remain unchanged. An interrupted record is replaced when collection resumes. A valid trial is never requested twice.
+Resume loads the existing raw file for the same model, experiment, and run identifier. Valid and invalid records remain unchanged. An interrupted or provider failure record holds no response, so it is removed and the same trial is requested again. A trial that received a response is never requested twice.
 
 ## Failures
 
-Provider exceptions receive at most two retries after the initial request. The waits follow the frozen two and four second schedule. Exhausted calls become provider error trials with empty metric objects.
+Provider exceptions receive at most two retries after the initial request. The waits follow the frozen two and four second schedule. An exhausted or nonretryable call is recorded as a provider error trial with an empty metric object. The run is then marked interrupted, and the command stops with a nonzero exit code before any further request. Resume the same run identifier once the provider is available. The run attempt number increases on each resume.
 
 A returned completion is parsed once. An ambiguous or infeasible completion becomes an invalid response trial. It is not retried and is never replaced with a default choice. A failed bisection step prevents an estimate for its full sequence.
 
