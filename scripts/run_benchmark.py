@@ -11,6 +11,11 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 
+from src.models.spending import (
+    SpendingLimitReached,
+    add_budget_arguments,
+    budget_from_arguments,
+)
 from src.tasks.batch_engine import (
     DEFAULT_POLL_SECONDS,
     FixtureBatchSender,
@@ -49,7 +54,9 @@ def main(argv: list[str] | None = None) -> int:
         "--resubmit-unconfirmed", action="store_true",
         help="Resend a batch after checking that the provider never received it",
     )
+    add_budget_arguments(parser)
     args = parser.parse_args(argv)
+    budget = budget_from_arguments(parser, args, required=not args.fixture)
 
     run_id = args.run_id or new_run_id()
     try:
@@ -59,16 +66,19 @@ def main(argv: list[str] | None = None) -> int:
                 sender=FixtureBatchSender() if args.fixture else None,
                 resume=args.resume, release_root=args.release_root,
                 poll_seconds=args.poll_seconds,
-                resubmit_unconfirmed=args.resubmit_unconfirmed,
+                resubmit_unconfirmed=args.resubmit_unconfirmed, budget=budget,
             )
         else:
             results = run_batch(
                 args.model, run_id=run_id, experiment_ids=args.experiments,
                 fixture=args.fixture, resume=args.resume,
-                release_root=args.release_root,
+                release_root=args.release_root, budget=budget,
             )
     except ProviderOutageError as exc:
         report_provider_outage(exc, run_id)
+        return 1
+    except SpendingLimitReached as exc:
+        print(f"RUN STOPPED AT THE SPENDING LIMIT: {exc}", file=sys.stderr)
         return 1
     for result in results:
         print(result["paths"].derived)

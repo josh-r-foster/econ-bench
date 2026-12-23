@@ -32,6 +32,14 @@ A failed or expired question is sent again in the next round, up to the same thr
 
 If the connection fails while a batch is being submitted, the runner looks for the batch by name before sending it again. Anthropic batches have no name, so that run pauses. Check the Anthropic console, cancel the batch if it exists, then resume with `--resubmit-unconfirmed`.
 
+## Spending limit
+
+A paid run needs `--budget NAME` and `--max-spend-usd AMOUNT`. Runs that share a name share one limit, across models and across live and batch mode. The ledger at `data/releases/spending/{name}.jsonl` keeps the limit it was created with.
+
+Before a question is sent, its highest possible cost is set aside, using the full output limit and the price in `config/model_pricing.json`. When the answer arrives, that amount is replaced by the cost of the tokens used. A question that does not fit is not sent. In batch mode, a round that does not fit is split into smaller batches, and the run stops when fewer than 25 questions fit. A stopped run keeps its answers and can resume. The limit is only as accurate as the recorded prices, so review them first.
+
+`python scripts/report_spending.py NAME` shows what each model cost and what a full batch run would cost at the same answer length.
+
 ## Metrics
 
 Canonical aggregation excludes every nonvalid trial from substantive denominators. Trial counts retain all validity states. Repeated strategic estimates include a standard error for the primary pooled estimand. Valid and invalid response rates include binomial standard errors.

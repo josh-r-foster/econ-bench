@@ -326,9 +326,14 @@ def test_openai_deprecation_ledger_controls_release_status():
     assert set(matrix["matrix"]["o3"].values()) == {"excluded"}
     assert "o3" not in reviewed
 
-    assert by_id["gpt-4o"]["status"] == "active"
-    assert set(matrix["matrix"]["gpt-4o"].values()) == {"required"}
-    assert "gpt-4o" in reviewed
+    # OpenAI shuts this snapshot down during the collection period.
+    assert by_id["gpt-4o"]["status"] == "retired"
+    assert set(matrix["matrix"]["gpt-4o"].values()) == {"excluded"}
+    assert "gpt-4o" not in reviewed
+
+    assert by_id["gpt-5.2"]["status"] == "active"
+    assert set(matrix["matrix"]["gpt-5.2"].values()) == {"required"}
+    assert "gpt-5.2" in reviewed
 
 
 def test_manifest_estimands_do_not_overclaim_latent_constructs():

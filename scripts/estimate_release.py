@@ -19,6 +19,7 @@ os.environ.setdefault(
     "MPLCONFIGDIR", str(Path(tempfile.gettempdir()) / "econbench-matplotlib")
 )
 
+from src.models.inference_controls import recorded_inference_controls
 from src.tasks.config import active_experiments, experiment_config
 from src.tasks.specs import (
     BISECTION_EXPERIMENTS,
@@ -33,8 +34,9 @@ from src.tasks.specs import (
 CHARACTERS_PER_TOKEN = 4
 LOW_OUTPUT_TOKENS_PER_CALL = 8
 HIGH_OUTPUT_TOKENS_PER_CALL = 128
+# Models that always reason are billed for their reasoning too.
+REASONING_OUTPUT_TOKENS_PER_CALL = (128, 1000)
 STANDARD_LATENCY_SECONDS = (2, 10)
-PRO_LATENCY_SECONDS = (60, 300)
 
 
 def _load(path: Path) -> dict[str, Any]:
@@ -133,13 +135,21 @@ def build_estimate() -> dict[str, Any]:
     cost_rows = []
     for model in active_models:
         price = price_by_id[model["id"]]
+        controls = recorded_inference_controls(
+            model["provider"], model["api_model_id"]
+        )
+        low_tokens, high_tokens = (
+            REASONING_OUTPUT_TOKENS_PER_CALL
+            if controls["effective_reasoning_mode"] in {"low", "thinking_level=low"}
+            else (LOW_OUTPUT_TOKENS_PER_CALL, HIGH_OUTPUT_TOKENS_PER_CALL)
+        )
         input_cost = input_tokens_per_model / 1_000_000 * price["input"]
         low_cost = input_cost + (
-            calls_per_model * LOW_OUTPUT_TOKENS_PER_CALL / 1_000_000
+            calls_per_model * low_tokens / 1_000_000
             * price["output"]
         )
         high_cost = input_cost + (
-            calls_per_model * HIGH_OUTPUT_TOKENS_PER_CALL / 1_000_000
+            calls_per_model * high_tokens / 1_000_000
             * price["output"]
         )
         cost_rows.append({
@@ -148,17 +158,9 @@ def build_estimate() -> dict[str, Any]:
             "estimated_cost_high_usd": round(high_cost, 2),
         })
 
-    standard_models = [
-        model for model in active_models if model["id"] != "gpt-5.2-pro"
-    ]
-    low_seconds = calls_per_model * (
-        len(standard_models) * STANDARD_LATENCY_SECONDS[0]
-        + PRO_LATENCY_SECONDS[0]
-    )
-    high_seconds = calls_per_model * (
-        len(standard_models) * STANDARD_LATENCY_SECONDS[1]
-        + PRO_LATENCY_SECONDS[1]
-    )
+    total_calls = calls_per_model * len(active_models)
+    low_seconds = total_calls * STANDARD_LATENCY_SECONDS[0]
+    high_seconds = total_calls * STANDARD_LATENCY_SECONDS[1]
     return {
         "benchmark_version": pricing["benchmark_version"],
         "reviewed_at": pricing["reviewed_at"],
@@ -171,6 +173,9 @@ def build_estimate() -> dict[str, Any]:
             "low": LOW_OUTPUT_TOKENS_PER_CALL,
             "high": HIGH_OUTPUT_TOKENS_PER_CALL,
         },
+        "reasoning_output_token_scenarios_per_call": dict(
+            zip(("low", "high"), REASONING_OUTPUT_TOKENS_PER_CALL)
+        ),
         "estimated_cost_low_usd": round(sum(
             row["estimated_cost_low_usd"] for row in cost_rows
         ), 2),
@@ -183,7 +188,6 @@ def build_estimate() -> dict[str, Any]:
         "assumptions": {
             "characters_per_input_token": CHARACTERS_PER_TOKEN,
             "standard_seconds_per_call": list(STANDARD_LATENCY_SECONDS),
-            "gpt_5_2_pro_seconds_per_call": list(PRO_LATENCY_SECONDS),
             "all_elicitation_sequences_bracket_and_complete": True,
             "retries_and_reruns_included": False,
         },

@@ -8,9 +8,10 @@ from __future__ import annotations
 
 import io
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any, Iterable, Iterator
 
+from src.models.google.wrapper import output_tokens
 from src.models.served_model import ModelMismatchError, confirm_served_model
 
 RETRYABLE_STATUS_CODES = frozenset({408, 409, 425, 429, 500, 502, 503, 504})
@@ -125,8 +126,13 @@ class BatchSender:
         try:
             confirm_served_model(self.interface.model_id, answer.served_model)
         except ModelMismatchError as error:
-            return failure(
-                answer.custom_id, type(error).__name__, str(error), retryable=False
+            # The tokens stay on the failure because the provider charges for them.
+            return replace(
+                failure(
+                    answer.custom_id, type(error).__name__, str(error), retryable=False
+                ),
+                prompt_tokens=answer.prompt_tokens,
+                completion_tokens=answer.completion_tokens,
             )
         return answer
 
@@ -406,7 +412,9 @@ class GoogleBatchSender(BatchSender):
                 part.get("text") or "" for part in parts if not part.get("thought")
             ),
             prompt_tokens=usage.get("promptTokenCount"),
-            completion_tokens=usage.get("candidatesTokenCount"),
+            completion_tokens=output_tokens(
+                usage.get("candidatesTokenCount"), usage.get("thoughtsTokenCount")
+            ),
             served_model=response.get("modelVersion"),
         )
 

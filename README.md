@@ -53,7 +53,7 @@ The canonical runner is `scripts/run_benchmark.py`. Native collection requires a
 
 ### One-model pilot
 
-The designated pilot model is Gemini 2.5 Flash Lite. The pilot command checks
+The designated pilot model is Gemini 3.1 Flash-Lite. The pilot command checks
 Python, model registration, repository cleanliness, and `GOOGLE_API_KEY`; runs
 an eight-token live endpoint smoke check; then delegates all eleven experiments
 to the canonical runner.
@@ -67,13 +67,13 @@ python scripts/run_pilot.py --preflight-only
 Launch the complete pilot.
 
 ```bash
-python scripts/run_pilot.py --run-id pilot-gemini-flash-lite-001
+python scripts/run_pilot.py --run-id pilot-gemini-flash-lite-001 --budget pilot --max-spend-usd 2
 ```
 
 Resume that run after an interruption or a provider outage.
 
 ```bash
-python scripts/run_pilot.py --run-id pilot-gemini-flash-lite-001 --resume
+python scripts/run_pilot.py --run-id pilot-gemini-flash-lite-001 --budget pilot --max-spend-usd 2 --resume
 ```
 
 The project owner waived the independent-audit restriction for the pilot on
@@ -82,20 +82,22 @@ The project owner waived the independent-audit restriction for the pilot on
 Run the full active experiment set for one registered model.
 
 ```bash
-python scripts/run_benchmark.py --model gpt-5.2 --run-id pilot-001
+python scripts/run_benchmark.py --model gpt-5.2 --run-id pilot-001 --budget pilot --max-spend-usd 10
 ```
 
 Run the same experiments through the provider's discounted batch endpoint. A
 batch run can take a day or more. See [Batch mode](docs/task_execution.md#batch-mode).
 
 ```bash
-python scripts/run_benchmark.py --model gpt-5.2 --run-id pilot-001 --batch
+python scripts/run_benchmark.py --model gpt-5.2 --run-id pilot-001 --batch --budget pilot --max-spend-usd 10
 ```
+
+Every paid run needs a named budget and a [spending limit](docs/task_execution.md#spending-limit).
 
 Run a selected experiment through the same canonical path.
 
 ```bash
-python scripts/run_benchmark.py --model gpt-5.2 --run-id pilot-001 --experiments independence
+python scripts/run_benchmark.py --model gpt-5.2 --run-id pilot-001 --experiments independence --budget pilot --max-spend-usd 10
 ```
 
 Run an offline fixture without provider requests.

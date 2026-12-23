@@ -64,7 +64,7 @@ def interface_for(provider, served):
     else:
         interface = object.__new__(openai_wrapper.LLMInterface)
         interface._api_mode = provider
-        interface.model_id = "gpt-5"
+        interface.model_id = "gpt-5.2"
         interface.client = SimpleNamespace(
             responses=SimpleNamespace(create=reply(
                 output_text="TRANSFER=0", usage=None, model=served
@@ -86,15 +86,15 @@ def test_a_live_run_records_the_model_and_stops_on_another(tmp_path, provider):
         if served is None:
             with pytest.raises(engine.ProviderOutageError, match="another-model"):
                 engine.run_experiment(
-                    "gpt-5", "dictator", run_id=run_id, interface=interface,
+                    "gpt-5.2", "dictator", run_id=run_id, interface=interface,
                     release_root=tmp_path,
                 )
         else:
             engine.run_experiment(
-                "gpt-5", "dictator", run_id=run_id, interface=interface,
+                "gpt-5.2", "dictator", run_id=run_id, interface=interface,
                 release_root=tmp_path,
             )
-        paths = canonical_run_paths("gpt-5", "dictator", run_id, release_root=tmp_path)
+        paths = canonical_run_paths("gpt-5.2", "dictator", run_id, release_root=tmp_path)
         return [record["trial"] for record in read_jsonl(paths.raw)], calls
 
     requested = interface_for(provider, "")[0].model_id

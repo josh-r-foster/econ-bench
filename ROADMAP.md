@@ -8,7 +8,7 @@ Run the complete EconBench 1.0.0 experiment matrix for one model, validate all
 canonical raw and derived records, regenerate the pilot dashboard projections,
 and decide whether the protocol is ready for broader collection.
 
-The designated pilot is `gemini-2.5-flash-lite`. It covers all eleven active
+The designated pilot is `gemini-3.1-flash-lite`. It covers all eleven active
 experiments through `scripts/run_pilot.py`, which delegates collection to the
 canonical runner in `scripts/run_benchmark.py`.
 
@@ -19,10 +19,10 @@ post-run review remain mandatory.
 ## Expected workload
 
 - Maximum provider calls: 8,276, excluding retries and replacement runs
-- Repository cost estimate: 0.08 to 0.48 US dollars
+- Repository cost estimate: 0.24 to 1.73 US dollars
 - Approximate serial runtime at 2 to 10 seconds per call: 4.6 to 23.1 hours
 - Canonical output root: `data/releases/1.0.0`
-- Pilot model: `gemini-2.5-flash-lite`
+- Pilot model: `gemini-3.1-flash-lite`
 - Recommended run identifier: `pilot-gemini-flash-lite-001`
 
 Actual workload can be lower when elicitation sequences are censored before
@@ -65,7 +65,7 @@ cp .env.example .env
 GOOGLE_API_KEY=...
 ```
 
-Confirm that the selected account has access to `gemini-2.5-flash-lite` and
+Confirm that the selected account has access to `gemini-3.1-flash-lite` and
 enough quota for the expected call volume. The launcher performs a fresh live
 smoke request before collection.
 
@@ -94,7 +94,7 @@ Google.
 
 ```bash
 python scripts/run_pilot.py \
-  --model gemini-2.5-flash-lite \
+  --model gemini-3.1-flash-lite \
   --run-id pilot-gemini-flash-lite-001 \
   --preflight-only
 ```
@@ -107,8 +107,9 @@ Use the same model and run identifier from preflight.
 
 ```bash
 python scripts/run_pilot.py \
-  --model gemini-2.5-flash-lite \
-  --run-id pilot-gemini-flash-lite-001
+  --model gemini-3.1-flash-lite \
+  --run-id pilot-gemini-flash-lite-001 \
+  --budget pilot --max-spend-usd 2
 ```
 
 The launcher first requests one response capped at eight output tokens. A
@@ -118,13 +119,13 @@ followed by the complete eleven-experiment matrix.
 Each observed trial is checkpointed immediately. Raw records are stored at:
 
 ```text
-data/releases/1.0.0/raw/gemini-2.5-flash-lite/<experiment>/pilot-gemini-flash-lite-001.jsonl
+data/releases/1.0.0/raw/gemini-3.1-flash-lite/<experiment>/pilot-gemini-flash-lite-001.jsonl
 ```
 
 Each completed aggregate is stored at:
 
 ```text
-data/releases/1.0.0/derived/gemini-2.5-flash-lite/<experiment>.json
+data/releases/1.0.0/derived/gemini-3.1-flash-lite/<experiment>.json
 ```
 
 Do not edit generated records by hand.
@@ -137,8 +138,9 @@ Python environments. Resume with the exact model and run identifier.
 
 ```bash
 python scripts/run_pilot.py \
-  --model gemini-2.5-flash-lite \
+  --model gemini-3.1-flash-lite \
   --run-id pilot-gemini-flash-lite-001 \
+  --budget pilot --max-spend-usd 2 \
   --resume
 ```
 
@@ -156,7 +158,7 @@ successfully and report eleven `PASS` cells.
 
 ```bash
 python scripts/validate_results.py \
-  --models gemini-2.5-flash-lite
+  --models gemini-3.1-flash-lite
 ```
 
 Interpret nonpassing states as follows.
@@ -178,7 +180,7 @@ for only the pilot model.
 
 ```bash
 python scripts/update_leaderboard.py \
-  --models gemini-2.5-flash-lite
+  --models gemini-3.1-flash-lite
 ```
 
 Review the resulting `web/data` changes and confirm that each projection names

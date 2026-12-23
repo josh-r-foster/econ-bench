@@ -29,6 +29,7 @@ from src.models.batching import (
     BatchSender,
     create_batch_sender,
 )
+from src.models.spending import Budget, SpendingLimitReached, model_price
 from src.results.io import read_jsonl, write_jsonl
 from src.results.provenance import require_clean_repository, utc_now
 from src.results.records import build_trial_result
@@ -70,6 +71,9 @@ from src.tasks.specs import (
 DEFAULT_POLL_SECONDS = 60.0
 # Status checks cost nothing, so a brief outage should not pause a long run.
 MAXIMUM_CHECK_FAILURES = 10
+# Each batch can take hours, so a nearly spent budget stops the run instead of
+# sending a long series of tiny batches.
+MINIMUM_PARTIAL_BATCH = 25
 
 
 class FixtureBatchSender(BatchSender):
@@ -291,7 +295,11 @@ class BatchRun:
         experiments: dict[str, BatchExperiment], sender: BatchSender,
         maximum_attempts: int, poll_seconds: float,
         sleeper: Callable[[float], None], resubmit_unconfirmed: bool,
+        budget: Budget | None = None,
     ):
+        self.model_id = model_id
+        self.budget = budget
+        self.price = model_price(model_id, batch=True) if budget else None
         self.journal = journal
         self.experiments = experiments
         self.sender = sender
@@ -311,6 +319,53 @@ class BatchRun:
         self.attempts: dict[tuple[str, str], int] = {}
         for entry in journal.of_kind("collected"):
             self._apply(entry)
+            self._settle(entry)
+
+    def _release(self, label: str) -> None:
+        """Return the money set aside for a batch that was never created."""
+        if self.budget is not None:
+            self.budget.settle(label, 0.0, model_id=self.model_id, questions=0)
+
+    def _settle(self, collected: dict[str, Any]) -> None:
+        """Replace the money set aside for a batch with what its answers cost."""
+        if self.budget is None:
+            return
+        reserved = self.budget.state().open.get(collected["label"])
+        if reserved is None:
+            return
+        answers = collected["answers"]
+        usd = 0.0
+        measured = []
+        for item in answers:
+            usage = (item["prompt_tokens"], item["completion_tokens"])
+            if None not in usage:
+                usd += self.price.cost(*usage)
+                measured.append(usage)
+            elif item["error"] is None:
+                # An answer without a token count is charged its full share.
+                usd += reserved / len(answers)
+        self.budget.settle(
+            collected["label"], usd, model_id=self.model_id, questions=len(measured),
+            prompt_tokens=sum(usage[0] for usage in measured),
+            completion_tokens=sum(usage[1] for usage in measured),
+        )
+
+    def _affordable(self, requests: list[BatchRequest]) -> tuple[int, float]:
+        """Return how many leading questions fit the budget, and their highest cost."""
+        remaining = self.budget.remaining_usd()
+        total = 0.0
+        for count, request in enumerate(requests):
+            highest = self.price.highest_cost(request.prompt, request.max_new_tokens)
+            if total + highest > remaining:
+                if count < MINIMUM_PARTIAL_BATCH:
+                    raise SpendingLimitReached(
+                        f"{len(requests)} question(s) are still open, and the "
+                        f"${remaining:.2f} left of the ${self.budget.limit_usd:.2f} "
+                        f"limit safely covers only {count}"
+                    )
+                return count, total
+            total += highest
+        return len(requests), total
 
     def _apply(self, collected: dict[str, Any]) -> list[dict[str, Any]]:
         """Store collected answers and return failures that should pause the run."""
@@ -360,6 +415,14 @@ class BatchRun:
                 }
         if not requests:
             return None
+        if self.budget is not None:
+            count, highest_cost = self._affordable(requests)
+            # The questions left out are asked in a later round.
+            requests = requests[:count]
+            entries = {item.custom_id: entries[item.custom_id] for item in requests}
+            # Left over only if the last attempt stopped before sending this label.
+            self._release(label)
+            self.budget.reserve(label, highest_cost, model_id=self.model_id)
         submission = self.journal.append("submitting", label=label, requests=entries)
         try:
             batch_id = self.sender.submit(label, requests)
@@ -370,6 +433,7 @@ class BatchRun:
                 self.sleeper(self.poll_seconds)
                 return submission
             self.journal.append("rejected", label=label, error=str(error))
+            self._release(label)
             self.rejections += 1
             if (
                 not is_retryable_transport_error(error)
@@ -399,6 +463,7 @@ class BatchRun:
             batch_id = None
         if batch_id is None:
             self.journal.append("abandoned", label=label)
+            self._release(label)
         else:
             self.journal.append("submitted", label=label, batch_id=batch_id)
         return batch_id
@@ -439,6 +504,7 @@ class BatchRun:
                 for custom_id, entry in submission["requests"].items()
             ],
         )
+        self._settle(collected)
         if stopped := self._apply(collected):
             first = stopped[0]
             raise ProviderOutageError(
@@ -472,6 +538,7 @@ def run_batch_mode(
     poll_seconds: float = DEFAULT_POLL_SECONDS,
     resubmit_unconfirmed: bool = False,
     sleeper: Callable[[float], None] = time.sleep,
+    budget: Budget | None = None,
 ) -> list[dict[str, Any]]:
     """Run canonical experiments for one model through its provider's batches."""
     root = Path(project_root)
@@ -550,11 +617,11 @@ def run_batch_mode(
         sender=sender,
         maximum_attempts=policy["transport_retry_policy"]["maximum_retries"] + 1,
         poll_seconds=poll_seconds, sleeper=sleeper,
-        resubmit_unconfirmed=resubmit_unconfirmed,
+        resubmit_unconfirmed=resubmit_unconfirmed, budget=budget,
     )
     try:
         run.run()
-    except (ProviderOutageError, KeyboardInterrupt):
+    except (ProviderOutageError, SpendingLimitReached, KeyboardInterrupt):
         for experiment in experiments.values():
             experiment.save_paused()
         raise

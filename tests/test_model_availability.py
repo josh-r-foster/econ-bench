@@ -32,9 +32,9 @@ def test_availability_review_records_near_term_anthropic_retirements():
     reviewed = {
         model["id"]: model for model in load("model_availability.json")["models"]
     }
-    assert reviewed["claude-sonnet-4-5"]["earliest_retirement_date"] == "2026-09-29"
     assert reviewed["claude-haiku-4-5"]["earliest_retirement_date"] == "2026-10-15"
-    assert reviewed["claude-opus-4-5"]["earliest_retirement_date"] == "2026-11-24"
+    assert reviewed["claude-sonnet-4-6"]["earliest_retirement_date"] == "2027-02-17"
+    assert reviewed["claude-opus-4-7"]["earliest_retirement_date"] == "2027-04-16"
 
 
 def test_availability_review_records_provider_smoke_evidence():
@@ -45,13 +45,11 @@ def test_availability_review_records_provider_smoke_evidence():
         if record["account_access_status"] == "verified"
     }
     assert availability["live_provider_checks"] == "passed_for_each_active_provider"
-    assert verified == {
-        "gpt-4o-mini", "claude-haiku-4-5", "gemini-2.5-flash-lite"
-    }
+    assert verified == {"claude-haiku-4-5"}
     assert set(availability["account_access_unverified_model_ids"]) == (
         set(reviewed) - verified
     )
 
 
 def test_protocol_validator_includes_availability_review():
-    assert validate_protocol.validate() == (16, 8, 264)
+    assert validate_protocol.validate() == (14, 19, 363)

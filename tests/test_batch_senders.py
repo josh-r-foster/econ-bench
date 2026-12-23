@@ -272,7 +272,10 @@ def test_google_format(monkeypatch):
                 {"text": "hidden", "thought": True}, {"text": "CHOICE=A"},
             ]}}],
             "modelVersion": "gemini-2.5-flash-lite",
-            "usageMetadata": {"promptTokenCount": 9, "candidatesTokenCount": 3},
+            "usageMetadata": {
+                "promptTokenCount": 9, "candidatesTokenCount": 2,
+                "thoughtsTokenCount": 1,
+            },
         }},
         {"key": SECOND, "error": {"code": 14, "message": "unavailable"}},
     ])

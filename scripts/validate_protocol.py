@@ -212,6 +212,13 @@ def validate() -> tuple[int, int, int]:
         "The pricing review must contain every active model exactly once",
     )
 
+    multipliers = pricing_manifest.get("batch_price_multiplier", {})
+    for provider in {model_by_id[model_id]["provider"] for model_id in active_model_ids}:
+        require(
+            0 < multipliers.get(provider, 0) <= 1,
+            f"Invalid batch price multiplier for {provider}",
+        )
+
     experiments = experiments_manifest.get("experiments")
     require(isinstance(experiments, list) and experiments, "The experiment manifest must contain experiments")
 

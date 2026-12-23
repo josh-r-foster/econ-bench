@@ -9,12 +9,15 @@ try:
 except ImportError:
     anthropic = None
 
+from src.models.inference_controls import (
+    accepts_temperature,
+    anthropic_reasoning_parameters,
+)
 from src.models.served_model import confirm_served_model
 
 from dotenv import load_dotenv
 load_dotenv()
 
-TEMPERATURE_UNSUPPORTED_MODELS = {"claude-opus-4-7"}
 
 try:
     from ..logger import log_model_call
@@ -54,8 +57,9 @@ class LLMInterface:
             "messages": [{"role": "user", "content": prompt}],
             "max_tokens": max_new_tokens,
         }
-        if self.model_id not in TEMPERATURE_UNSUPPORTED_MODELS:
+        if accepts_temperature("anthropic", self.model_id):
             kwargs["temperature"] = temperature
+        kwargs.update(anthropic_reasoning_parameters(self.model_id))
         return kwargs
 
     @staticmethod
@@ -78,6 +82,7 @@ class LLMInterface:
 
         t0 = time.time()
         prompt_tokens = completion_tokens = None
+        self.last_usage = None
         try:
             kwargs = self.build_request(prompt, max_new_tokens, temperature)
 
@@ -86,6 +91,9 @@ class LLMInterface:
             # For now, we will ignore return_logprobs for Anthropic or handle it if it becomes standard.
             # If logprobs are strictly required, this might be a limitation.
 
+            if "output_config" in kwargs:
+                # The pinned client library has no argument for this field.
+                kwargs["extra_body"] = {"output_config": kwargs.pop("output_config")}
             response = self.client.messages.create(**kwargs)
             self.served_model = confirm_served_model(self.model_id, response.model)
 
@@ -110,6 +118,7 @@ class LLMInterface:
             )
             raise
 
+        self.last_usage = (prompt_tokens, completion_tokens)
         log_model_call(
             model=self.model_id,
             prompt_chars=len(prompt),

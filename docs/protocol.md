@@ -8,7 +8,7 @@ The release studies economic choice by language models under fixed prompts and f
 
 ## Model cohort
 
-The release cohort contains 16 active models. Each active model is represented by a stable EconBench identifier and a pinned or stable provider endpoint. The provider endpoint is the value in `api_model_id` within `config/models.json`.
+The release cohort contains 14 active models. Each active model is represented by a stable EconBench identifier and a pinned or stable provider endpoint. The provider endpoint is the value in `api_model_id` within `config/models.json`.
 
 Preview endpoints are excluded. Retired provider endpoints are excluded. Duplicate identifiers that refer to the same provider snapshot are excluded. These rules prevent the release matrix from counting one model twice or relying on an endpoint that can change during data collection.
 
@@ -38,9 +38,9 @@ The standalone risk and transitivity placeholders are excluded from version `1.0
 
 All active experiments request temperature `0.5`. This common setting keeps the sampling policy fixed across task families. Repeated observations estimate response variation in strategic games. The elicitation tasks retain their bisection and consistency checks under the same sampling setting.
 
-Some provider endpoints do not expose temperature. The runner must omit the parameter for those endpoints and record a null effective temperature. It must not replace the requested value with another numeric value. This rule makes unsupported sampling controls explicit in the released metadata.
+Many current endpoints do not accept this setting. All selected OpenAI models, Claude Opus 5.6, Claude Opus 4.7, Claude Sonnet 5.6, and Claude Haiku 5.5 run at the provider default. Their response variation is therefore not measured at the same setting as that of the other models. The runner must omit the parameter for those endpoints and record a null effective temperature. It must not replace the requested value with another numeric value. This rule makes unsupported sampling controls explicit in the released metadata.
 
-The benchmark fixes the lowest supported reasoning control for each selected endpoint. OpenAI reasoning models use a fixed effort. Claude 4 models use thinking disabled. Gemini 2.5 Flash and Flash Lite use a thinking budget of zero. Gemini 2.5 Pro uses its minimum supported budget of 128. Gemini 3.1 Flash Lite uses the minimal thinking level. Every requested control and the Google safety thresholds are stored in `provider_options`. These endpoint capabilities are not identical and comparisons must retain the recorded control as a model attribute.
+The benchmark fixes the lowest supported reasoning control for each selected endpoint. Reasoning is off for GPT-6.1 Terra, GPT-6 Luna, GPT-5.2, Claude Haiku 5.5, and the Claude 4 models. Gemini 3.1 and 3.5 Flash-Lite use the minimal thinking level. GPT-6.2 Sol, Claude Opus 5.6, Claude Sonnet 5.6, Gemini 4 Carbon, and Gemini 3.8 Flash cannot turn reasoning off and use the low level. Every requested control and the Google safety thresholds are stored in `provider_options`. These endpoint capabilities are not identical and comparisons must retain the recorded control as a model attribute.
 
 Tools and system prompts are disabled. Conditions use a deterministic permutation derived from seed `20260811`, the model identifier, and the experiment identifier. The elicitation phases run in primary, validation, then bidirectional order, and conditions within each phase retain the shared seeded permutation. Binary labels and presentation order are balanced within the design. In Time, the sequences that share an amount and a gap between payments use the same option order at every front-end delay, and that assignment is the same for every model. The exact order seed is stored with every run.
 

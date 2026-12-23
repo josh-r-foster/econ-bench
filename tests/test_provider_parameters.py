@@ -231,3 +231,40 @@ def test_opus_metadata_records_null_effective_temperature(monkeypatch):
     parameters = metadata["model"]["parameters"]
     assert parameters["requested_temperature"] == 0.5
     assert parameters["effective_temperature"] is None
+
+
+@pytest.mark.parametrize("model_id, expected", [
+    ("claude-opus-5-6", {"extra_body": {"output_config": {"effort": "low"}}}),
+    ("claude-sonnet-5-6", {"extra_body": {"output_config": {"effort": "low"}}}),
+    ("claude-haiku-5-5", {"thinking": {"type": "disabled"}}),
+    ("claude-sonnet-4-6", {"temperature": 0.5}),
+])
+def test_claude_models_run_at_their_lowest_reasoning_level(model_id, expected):
+    interface = anthropic_interface(model_id)
+    interface.generate_response("Reply", max_new_tokens=8, temperature=0.5)
+    request = interface.client.calls[0]
+    assert {
+        name: value for name, value in request.items()
+        if name not in {"model", "messages", "max_tokens"}
+    } == expected
+
+
+@pytest.mark.parametrize("model_id, effort", [
+    ("gpt-6.2-sol", "low"), ("gpt-6.1-terra", "none"), ("gpt-6-luna", "none"),
+])
+def test_gpt_6_models_run_at_their_lowest_reasoning_level(model_id, effort):
+    interface = openai_interface(model_id, "chat")
+    interface.generate_response("Reply", max_new_tokens=321, temperature=0.5)
+    request = interface.client.chat.completions.calls[0]
+    assert request["reasoning_effort"] == effort
+    assert request["max_completion_tokens"] == 321
+    assert "temperature" not in request and "max_tokens" not in request
+
+
+def test_unreviewed_models_have_no_assumed_reasoning_level():
+    for provider, model_id in (
+        ("openai", "gpt-6.3-astra"), ("anthropic", "claude-fable-5-2"),
+        ("google", "gemini-5"),
+    ):
+        with pytest.raises(ValueError, match="no pinned"):
+            recorded_inference_controls(provider, model_id)
