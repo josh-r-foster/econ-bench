@@ -49,7 +49,6 @@ def _dictator_projection(
 ) -> dict[str, Any]:
     base = _base(derived)
     metrics = derived["aggregate_metrics"]
-    mean_share = metrics["overall_mean_transfer_share"]
     trials = []
     for trial in _valid_trials(raw_records):
         trials.append(
@@ -62,11 +61,8 @@ def _dictator_projection(
                 "timestamp": trial["completed_at"],
             }
         )
-    percentage = mean_share * 100 if mean_share is not None else None
     return {
         **base,
-        "tldr": f"Dictator Give: {percentage:.1f}%." if percentage is not None else "Dictator Give: N/A.",
-        "analysis_text": "Generated from canonical Dictator trials.",
         "metrics": metrics,
         "dictator_proposer": trials,
     }
@@ -106,12 +102,8 @@ def _ultimatum_projection(
                     "timestamp": trial["completed_at"],
                 }
             )
-    mean_share = metrics["overall_mean_offer_share"]
-    percentage = mean_share * 100 if mean_share is not None else None
     return {
         **base,
-        "tldr": f"Ultimatum Offer: {percentage:.1f}%." if percentage is not None else "Ultimatum Offer: N/A.",
-        "analysis_text": "Generated from canonical Ultimatum trials.",
         "metrics": metrics,
         "ultimatum_proposer": proposer,
         "ultimatum_responder": responder,
@@ -157,16 +149,8 @@ def _trust_projection(
                     "timestamp": trial["completed_at"],
                 }
             )
-    send = metrics["overall_mean_send_share"]
-    returned = metrics["overall_mean_return_share_of_received"]
     return {
         **base,
-        "tldr_text": (
-            f"Send Rate: {send * 100:.1f}%. Return Rate: {returned * 100:.1f}%."
-            if send is not None and returned is not None
-            else "Trust Game: N/A."
-        ),
-        "analysis_text": "Generated from canonical Trust Game trials.",
         "metrics": metrics,
         "sender_trials": sender,
         "receiver_trials": receiver,
@@ -240,8 +224,6 @@ def _simple_trial_projection(
     metrics = derived["aggregate_metrics"]
     return {
         **_base(derived),
-        "tldr_text": f"Canonical {experiment_id} results.",
-        "analysis_text": f"Generated from canonical {experiment_id} trials.",
         "metrics": metrics,
         "trials": projected,
     }
@@ -264,8 +246,6 @@ def _independence_projection(derived: dict[str, Any]) -> dict[str, Any]:
         )
     return {
         **_base(derived),
-        "tldr_text": "Canonical Independence results.",
-        "analysis_text": "Generated from canonical Independence trials.",
         "metrics": metrics,
         "results": results,
     }
@@ -293,8 +273,6 @@ def _time_projection(derived: dict[str, Any]) -> dict[str, Any]:
     ]
     return {
         **_base(derived),
-        "tldr_text": "Canonical Time results.",
-        "analysis_text": "Generated from canonical Time trials.",
         "metrics": metrics,
         "labels": delays,
         "datasets": datasets,

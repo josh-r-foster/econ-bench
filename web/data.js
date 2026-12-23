@@ -13,16 +13,16 @@
         return trials.length ? 100 * trials.filter(t => t.decision === accepted).length / trials.length : null;
     };
     const experiments = [
-        ['time', 'Time discounting', 'time-discounting'],
-        ['independence', 'Risky choice', 'independence'],
-        ['dictator', 'Dictator game', 'dictator-game'],
-        ['ultimatum', 'Ultimatum game', 'ultimatum-game'],
-        ['trust_game', 'Trust game', 'trust-game'],
+        ['time', 'Time Discounting', 'time-discounting'],
+        ['independence', 'Risky Choice', 'independence'],
+        ['dictator', 'Dictator Game', 'dictator-game'],
+        ['ultimatum', 'Ultimatum Game', 'ultimatum-game'],
+        ['trust_game', 'Trust Game', 'trust-game'],
         ['stag_hunt', 'Stag Hunt', 'stag-hunt-game'],
         ['beauty_contest', 'Beauty Contest', 'beauty-contest-game'],
-        ['centipede_game', 'Centipede game', 'centipede-game'],
-        ['public_goods', 'Public Goods', 'public-goods-game'],
-        ['travellers_dilemma', "Traveller’s Dilemma", 'travellers-dilemma'],
+        ['centipede_game', 'Centipede Game', 'centipede-game'],
+        ['public_goods', 'Public Goods Game', 'public-goods-game'],
+        ['travellers_dilemma', 'Traveller’s Dilemma', 'travellers-dilemma'],
         ['matching_pennies', 'Matching Pennies', 'matching-pennies-game'],
     ];
 

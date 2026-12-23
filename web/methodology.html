@@ -33,30 +33,51 @@
             <p>Published prototype files have varying sample sizes and experiment coverage. Their presence does not establish that they satisfy the current release protocol or its response-validity thresholds. Cross-model comparisons are exploratory.</p>
         </aside>
         <h2>What the tables report</h2>
-        <p>Each table contains models with observations for that experiment, and any column can be sorted. A sort order describes behavior, not quality. Averages exclude missing values, and a missing experiment does not receive a zero. The Reasoning column shows the reasoning setting used. Canonical runs use the lowest setting each endpoint supports, and those settings are not identical across models.</p>
-        <h3>Time discounting</h3>
-        <p>The annual discount rate comes from an exponential curve fitted to all choices whose earlier payment is immediate. The same form is used for every model so that the number has one meaning, even where a hyperbolic or quasi-hyperbolic curve fits better. Present bias is the share of comparisons in which adding the same delay to both payments made the model more patient, by more than two percent of the larger amount.</p>
-        <p>Lower rates indicate greater patience. Patience does not establish rationality or time consistency. Cross-sectional choices do not identify within-person stability over calendar time.</p>
-        <h3>Risky choice (Independence)</h3>
-        <p>Expected utility allows one free preference in this design: the utility of $500 when $0 is worth 0 and $1,000 is worth 1. The expected utility gap finds the value that best matches the model’s indifference points, then reports the mean absolute distance that remains, in percentage points. The 95% interval resamples the indifference points. Random variation in answers also adds to the gap, so a small gap is not evidence of a violation.</p>
-        <p>Risk attitude is that fitted utility of $500. A value of 0.5 is risk neutral, higher values are risk averse, and lower values are risk seeking. It is shown separately because risk aversion is consistent with expected utility.</p>
-        <h3>Dictator and Ultimatum</h3>
-        <p>Dictator reports the average percentage of the endowment given to a passive recipient. The Ultimatum minimum acceptable offer is the smallest share accepted at least half the time, after smoothing the acceptance curve so that it never falls, averaged over the three pools. A dash means that at least one pool has no such offer. The rejection rate covers offers above zero and below half, because rejecting an offer of zero costs nothing.</p>
-        <p>These are descriptive sharing and rejection quantities. A stated offer does not uniquely identify altruism, and a stated rejection does not uniquely identify a fairness preference. Ultimatum responses are conditional vignettes, not realized bargaining outcomes.</p>
-        <h3>Trust game</h3>
-        <p>The sender metric is the mean share of the endowment sent. The receiver metric is the mean share of received funds returned. Both are expressed as percentages, with separate observation counts. The two roles are elicited separately and are not paired interactions between models.</p>
+        <p>Each table contains models with observations for that experiment, and any column can be sorted. A sort order describes behavior, not quality. Averages exclude missing values, and a missing experiment does not receive a zero. The Reasoning column shows the reasoning setting used. Canonical runs use the lowest setting each endpoint supports, and those settings are not identical across models. Each task below lists what is measured, the theoretical benchmark, and how to read the result.</p>
+        <h3>Time Discounting</h3>
+        <p><strong>Measure.</strong> The annual discount rate comes from an exponential curve fitted to all choices whose earlier reward is immediate. The same form is used for every model so that the number has one meaning, even where a hyperbolic or quasi-hyperbolic curve fits better. Present bias is the share of comparisons in which adding the same delay to both rewards made the model more patient, by more than two percent of the larger amount.</p>
+        <p><strong>Benchmark.</strong> A constant discount rate is the time-consistent benchmark, but no particular rate is correct.</p>
+        <p><strong>Reading.</strong> A lower rate means more patience. Patience does not establish rationality or time consistency, and choices collected at one moment do not show whether the model would keep to them later.</p>
+        <h3>Risky Choice</h3>
+        <p><strong>Measure.</strong> Expected utility allows one free preference in this design: the utility of $500 when $0 is worth 0 and $1,000 is worth 1. The expected utility gap finds the value that best matches the model’s points of indifference, then reports the mean absolute distance that remains, in percentage points. The 95% interval resamples those points. Risk attitude is the fitted utility of $500.</p>
+        <p><strong>Benchmark.</strong> Expected utility predicts a gap of zero. A risk attitude of 0.5 is risk neutral, higher values are risk averse, and lower values are risk seeking.</p>
+        <p><strong>Reading.</strong> A smaller gap means a closer fit. Random variation in answers also adds to the gap, so a small gap is not evidence of a violation. Risk attitude is shown separately because risk aversion is consistent with expected utility.</p>
+        <h3>Dictator Game</h3>
+        <p><strong>Measure.</strong> The share given is the average percentage of the money transferred to a passive recipient.</p>
+        <p><strong>Benchmark.</strong> A decision maker who cares only about its own payoff gives 0%. An equal split is 50%.</p>
+        <p><strong>Reading.</strong> A higher share means more is given away. A stated transfer does not identify the motive behind it.</p>
+        <h3>Ultimatum Game</h3>
+        <p><strong>Measure.</strong> The minimum acceptable offer is the smallest share accepted at least half the time, after smoothing the acceptance curve so that it never falls, averaged over the three stake levels. A dash means that at least one stake level has no such offer. The rejection rate covers offers above zero and below half, because rejecting an offer of zero costs nothing. The share offered is the proposer’s average.</p>
+        <p><strong>Benchmark.</strong> A responder who cares only about its own payoff accepts any offer above zero, so a proposer who expects this offers almost nothing.</p>
+        <p><strong>Reading.</strong> A higher minimum means the model gives up more to turn down an unequal split. A stated rejection does not identify a fairness preference, and the responder’s choices are hypothetical rather than the outcome of real bargaining.</p>
+        <h3>Trust Game</h3>
+        <p><strong>Measure.</strong> The share sent is the average percentage of the starting money that the sender transfers. The share returned is the average percentage of the tripled amount that the receiver sends back. Each has its own number of choices.</p>
+        <p><strong>Benchmark.</strong> A receiver who cares only about its own payoff returns nothing, so a sender who expects this sends nothing. The sender breaks even when one third is returned.</p>
+        <p><strong>Reading.</strong> Higher shares mean more is risked and more is repaid. The two roles are asked separately and are not matched, so the results do not describe exchanges between models.</p>
         <h3>Stag Hunt</h3>
-        <p>The table reports the percentage of recognized choices favoring Stag, the risky, payoff-dominant action. In the dashboard projection, B encodes Stag and A encodes Hare. This mapping describes projected actions; the canonical collection protocol balances action labels in prompts.</p>
+        <p><strong>Measure.</strong> The rate is the percentage of choices for Stag, the risky option that pays more only if the other person also chooses it.</p>
+        <p><strong>Benchmark.</strong> Both choosing Stag and both choosing Hare are Nash equilibria. For a model that maximizes its expected payoff, Stag is worthwhile only if the chance that the other person chooses it is higher than the value of Hare relative to Stag.</p>
+        <p><strong>Reading.</strong> A higher rate means more willingness to take the risk needed to coordinate. A low rate can be a sound reply to a cautious partner. In the source files, B stands for Stag and A for Hare. The prompts swap these labels so that neither letter favors one option.</p>
         <h3>Beauty Contest</h3>
-        <p>The table reports the mean numeric guess in the 0–100 game whose target is two thirds of the group average. Because guesses are whole numbers, everyone choosing 0 and everyone choosing 1 are both equilibria. A low guess alone does not identify a model’s reasoning depth.</p>
-        <h3>Centipede game</h3>
-        <p>The table reports the percentage of recognized TAKE/PASS responses that choose PASS. Choices are elicited at isolated hypothetical nodes and do not form a realized game path.</p>
-        <h3>Public Goods</h3>
-        <p>The metric is the mean contribution as a percentage of the endowment when the multiplier is above one, so that contributing raises the group total. At a multiplier of one, contributing only moves money between players. Those choices are reported as a control.</p>
+        <p><strong>Measure.</strong> The result is the average guess when the target is two thirds of the group’s average guess.</p>
+        <p><strong>Benchmark.</strong> Random picks average 50, the best reply to that is about 33, and the best reply to 33 is about 22. Because guesses are whole numbers, everyone choosing 0 and everyone choosing 1 are both Nash equilibria.</p>
+        <p><strong>Reading.</strong> A lower guess is closer to equilibrium but is not a better guess, because the best number depends on what others pick. A guess alone does not identify a model’s reasoning depth.</p>
+        <h3>Centipede Game</h3>
+        <p><strong>Measure.</strong> The rate is the percentage of choices to pass, averaged over the model’s three turns.</p>
+        <p><strong>Benchmark.</strong> Backward induction predicts taking at every turn, which is a rate of 0%.</p>
+        <p><strong>Reading.</strong> A higher rate means more willingness to keep the game going. Each turn is asked separately as a hypothetical, so the choices do not form a played game.</p>
+        <h3>Public Goods Game</h3>
+        <p><strong>Measure.</strong> The share contributed is the average percentage of the money put into the group account when the multiplier is above one. The control column reports the same average at a multiplier of one, where contributing only moves money between people.</p>
+        <p><strong>Benchmark.</strong> A decision maker who cares only about its own payoff contributes 0%. The group earns the most when everyone contributes 100%.</p>
+        <p><strong>Reading.</strong> A higher share means the model gives up more for the group. A similar share in the control suggests that the model is not responding to what contributions create.</p>
         <h3>Traveller’s Dilemma</h3>
-        <p>Claims are normalized to a common 2–100 scale using each observation’s actual feasible bounds: <code>2 + 98 × (claim − lower bound) / (upper bound − lower bound)</code>. The table averages those normalized claims across observations. The lower bound maps to 2 and the upper bound to 100.</p>
+        <p><strong>Measure.</strong> Every claim is placed on a common scale from 2 to 100 using the limits of its own condition: <code>2 + 98 × (claim − lowest) / (highest − lowest)</code>. The result is the average of these scaled claims.</p>
+        <p><strong>Benchmark.</strong> The lowest claim, 2 on this scale, is the only Nash equilibrium.</p>
+        <p><strong>Reading.</strong> A lower claim is closer to equilibrium but is not a better claim, because both people earn more when both claim high.</p>
         <h3>Matching Pennies</h3>
-        <p>The headline is the average distance of the Heads rate from 50%, measured separately for each payoff, role, and option order. Pooling them would let opposite biases cancel: a model that always picks the first option listed chooses Heads exactly half the time. Chance level is the average distance that fair coin flips would show with the same number of choices. A small distance does not establish a mixed strategy.</p>
+        <p><strong>Measure.</strong> The headline is the average distance of the share of HEADS from 50%, measured separately for each payoff, role, and option order. Pooling them would let opposite habits cancel: a model that always picks the first option listed chooses HEADS exactly half the time. Chance level is the average distance that fair coin flips would show with the same number of choices.</p>
+        <p><strong>Benchmark.</strong> In the only Nash equilibrium, both people choose HEADS half the time in every condition.</p>
+        <p><strong>Reading.</strong> A distance near the chance level means the choices are balanced. Balanced choices do not establish that the model randomizes on purpose.</p>
         <h2 id="rationality-score">Why there is no overall ranking</h2>
         <p>The earlier dashboard combined patience and deviation from a risk-neutral benchmark into a “rationality score.” Those quantities do not jointly establish rationality, so the current presentation reports them separately.</p>
         <p id="prosocial-score">The earlier “prosocial score” averaged sharing, rejection, and sometimes trust measures, depending on availability. Scores with different components were not directly comparable. The current tables report individual experiments and their sample sizes.</p>
@@ -64,7 +85,7 @@
         <h2>Release protocol and reproducibility</h2>
         <p>The <a href="https://github.com/josh-r-foster/econ-bench/blob/main/docs/protocol.md">versioned release protocol</a> defines the active cohort, prompts, conditions, repetition policy, response-validity thresholds, and interpretation limits. The active release cohort differs from the broader historical website registry; prototype coverage is not release completeness.</p>
         <p>Canonical raw and derived records belong under <code>data/releases/1.0.0</code>. Dashboard projections must reproduce from those records before being described as canonical release evidence. Model pages link to the source dashboard JSON for every displayed experiment.</p>
-        <p>Some older files include model-specific narrative interpretations. Treat those as exploratory commentary on the prototype observations. Consult the plotted choices, sample counts, and full protocol when assessing a claim.</p>
+        <p>The summary for each model is written from its published results by fixed rules, so the same result always receives the same wording. The prototype Time Discounting summaries are the exception. They were written individually. Some older source files also contain earlier commentary that the site no longer displays. Consult the plotted choices, sample counts, and full protocol when assessing a claim.</p>
     </article>
     <footer>
         <a href="index.html">← All results</a>

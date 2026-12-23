@@ -11,12 +11,12 @@
     // Every view lists its headline first. `first` is the starting sort direction.
     const views = {
         time: {
-            description: 'Annual discount rate from an exponential fit to choices with no front-end delay. Lower rates mean more patience. Present bias is the share of comparisons in which the model was more impatient when the earlier payment was immediate.',
+            description: 'How much the model discounts money it must wait for, as an annual rate. A lower rate means more patience. Present bias is the share of comparisons in which adding the same delay to both rewards made the model more patient.',
             headers: ['Annual discount rate', 'Present bias'], first: 'ascending',
             values: data => [cell(D.annualDiscountRate(data), pct), cell(D.percent(data.metrics?.diagnostics?.present_bias?.bias_rate), pct)],
         },
         independence: {
-            description: 'Average gap, in percentage points, between the model’s choices and the closest preferences that satisfy expected utility. Random variation in answers also widens the gap. Risk attitude is the utility of $500 when $0 is 0 and $1,000 is 1: above 0.5 is risk averse, below 0.5 is risk seeking.',
+            description: 'How far the model’s choices between gambles sit from the closest preferences that satisfy expected utility, in percentage points. A smaller gap means a closer fit, and random variation in answers also widens it. Risk attitude is the utility of $500 when $0 is 0 and $1,000 is 1: above 0.5 is risk averse, and below 0.5 is risk seeking.',
             headers: ['Expected utility gap', '95% interval', 'Risk attitude', 'Indifference points'], first: 'ascending',
             values: data => {
                 const eu = D.expectedUtility(data);
@@ -24,12 +24,12 @@
             },
         },
         dictator: {
-            description: 'Average share of the endowment given to a passive recipient.',
+            description: 'How much of a sum of money the model gives to a passive recipient. A payoff-maximizing choice is 0%, and an equal split is 50%.',
             headers: ['Share given', 'Choices'], first: 'descending',
             values: data => [cell(D.metrics(data).dictator, pct), count(countField(data, 'dictator_proposer', 'offer_percentage'))],
         },
         ultimatum: {
-            description: 'The smallest share the model accepts at least half the time as responder, how often it rejects offers above zero but below half, and its average offer as proposer. Responder choices are conditional vignettes, not realized bargaining.',
+            description: 'The smallest share the model accepts at least half the time as responder, how often it rejects offers above zero but below half, and the average share it offers as proposer. A higher minimum means the model gives up more to turn down an unequal split.',
             headers: ['Minimum acceptable offer', 'Unequal offers rejected', 'Share offered', 'Responder / proposer choices'], first: 'descending',
             values: data => {
                 const responders = D.rows(data, 'ultimatum_responder').filter(t => ['ACCEPT', 'REJECT'].includes(t.decision)).length;
@@ -37,7 +37,7 @@
             },
         },
         trust_game: {
-            description: 'Mean share sent by the sender and mean share of received funds returned by the receiver. The roles are elicited separately.',
+            description: 'How much of its money the model sends as sender, and how much of the tripled amount it returns as receiver. The sender breaks even when one third is returned.',
             headers: ['Share sent', 'Share returned', 'Sender / receiver choices'], first: 'descending',
             values: data => {
                 const senders = countField(data, 'sender_trials', 'send_rate');
@@ -45,32 +45,32 @@
             },
         },
         stag_hunt: {
-            description: 'Share of choices favoring the risky, payoff-dominant Stag option over the safe Hare option.',
+            description: 'How often the model chooses the risky option, Stag, which pays more only if the other person also chooses it. Both choosing Stag and both choosing the safe option, Hare, are equilibria.',
             headers: ['Stag choices', 'Choices'], first: 'descending',
             values: data => [cell(D.metrics(data).stag, pct), count(D.rows(data).filter(t => ['A', 'B'].includes(t.decision)).length)],
         },
         beauty_contest: {
-            description: 'Mean guess in the 2/3-of-the-average game (whole numbers, 0–100). Everyone choosing 0 and everyone choosing 1 are both equilibria. A low guess alone does not identify reasoning depth.',
+            description: 'The model’s average guess when the target is two thirds of the group’s average guess, from 0 to 100. Random picks average 50, and the equilibrium guesses are 0 and 1. A lower guess is not a better one.',
             headers: ['Mean guess', 'Guesses'], first: 'ascending',
             values: data => [cell(D.metrics(data).beauty, format), count(countField(data, 'trials', 'decision'))],
         },
         centipede_game: {
-            description: 'Share of stated choices to pass at isolated hypothetical nodes. These choices do not form a played game path.',
+            description: 'How often the model passes, which lets a shared sum grow, instead of taking the larger share. Backward induction predicts 0%. Each turn is asked separately.',
             headers: ['Pass choices', 'Choices'], first: 'descending',
             values: data => [cell(D.metrics(data).pass, pct), count(D.rows(data).filter(t => ['PASS', 'TAKE'].includes(t.decision)).length)],
         },
         public_goods: {
-            description: 'Average share of the endowment contributed when contributing raises the group total. The control column covers the version in which it does not.',
+            description: 'How much of its money the model contributes to a group account when contributing raises the group’s total. A payoff-maximizing choice is 0%. The control column covers the version in which contributing creates nothing.',
             headers: ['Share contributed', 'Control', 'Choices'], first: 'descending',
             values: data => [cell(D.metrics(data).contribution, pct), cell(D.metrics(data).controlContribution, pct), count(countField(data, 'trials', 'contribution_pct'))],
         },
         travellers_dilemma: {
-            description: 'Mean claim normalized to a common 2–100 scale across monetary levels. Two is the lower-bound Nash benchmark.',
+            description: 'The model’s average claim on a common scale from 2 (the lowest allowed) to 100 (the highest allowed). The equilibrium is 2, but both people earn more when both claim high.',
             headers: ['Mean claim (2–100)', 'Claims'], first: 'ascending',
             values: data => [cell(D.metrics(data).claim, format), count(D.rows(data).filter(t => D.finite(D.claimOnDisplayScale(t))).length)],
         },
         matching_pennies: {
-            description: 'Average distance from choosing Heads half the time, measured separately for each payoff, role, and option order so that opposite biases cannot cancel. Chance level is the distance fair coin flips would show with the same number of choices.',
+            description: 'How far the share of HEADS sits from 50%, averaged over each payoff, role, and option order so that opposite habits cannot cancel. The equilibrium is 50% in every condition. Chance level is the distance that fair coin flips would show with the same number of choices.',
             headers: ['Distance from 50%', 'Chance level', 'Heads choices', 'Choices'], first: 'ascending',
             values: data => {
                 const {gap, chance} = D.randomizationGap(data);

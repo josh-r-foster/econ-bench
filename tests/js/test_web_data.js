@@ -54,6 +54,34 @@ assert.equal(D.reasoningLabel({reasoning_mode: 'thinking_budget=0'}), 'Off');
 assert.equal(D.reasoningLabel({reasoning_mode: 'thinking_budget=128'}), 'Up to 128 tokens');
 assert.equal(D.reasoningLabel({}), 'Not recorded');
 
+// Every task has the same text parts, and every published result gets a complete summary.
+const T = require('../../web/text.js');
+assert.deepEqual(Object.keys(T.tasks), D.experiments.map(([id]) => id));
+for (const [id, task] of Object.entries(T.tasks)) {
+    assert.match(task.methodology, /^We (present|give|ask) /, id);
+    assert.match(task.methodology, /We (repeat this for three distinct (stake|prize) levels|adjust one lottery)/, id);
+    assert.match(task.test, /^In this test, the model faces a standard /, id);
+    assert.ok(task.references.length >= 2, id);
+    task.references.forEach(item => assert.match(item, /\(\d{4}\)\. .*\.$/, id));
+}
+const card = fs.readFileSync(path.join(web, 'card.html'), 'utf8');
+for (const [id, title] of D.experiments) assert.ok(card.includes(`data-experiment="${id}"`) && card.includes(`>${title}</h2>`), id);
+for (const part of ['methodology', 'tldr', 'test', 'details', 'references']) assert.equal(card.split(`data-text="${part}"`).length - 1, 11, part);
+const describe = (id, data) => {
+    const {tldr, details} = T.tasks[id].describe(data);
+    assert.ok(tldr.endsWith('.') && details.endsWith('.'), id);
+    assert.doesNotMatch(tldr + details, /undefined|NaN|null|Infinity/, id);
+    return {tldr, details};
+};
+const pennies = ['heads_first', 'tails_first'].flatMap(choice_order => Array(50).fill({
+    win_payoff: 10, choice_order, decision: choice_order === 'heads_first' ? 'HEADS' : 'TAILS'}));
+assert.match(describe('matching_pennies', {trials: pennies}).details, /listed first 100% of the time/);
+const goods = [[1, 0], [1.25, 0.2], [2, 0.6]].map(([multiplier, contribution_pct]) => ({endowment: 10, multiplier, contribution_pct}));
+assert.match(describe('public_goods', {trials: goods}).tldr, /gives more when contributions do more/);
+assert.match(describe('public_goods', {trials: goods}).details, /about 40%|is 40%/);
+assert.match(describe('time', {benchmark_version: '1.0.0', labels: [365, 1825], datasets: [{label: '$10', data: [0.9, 0.6]}],
+    metrics: {annual_discount_rate: 0.11, diagnostics: {present_bias: {bias_rate: 0.5}}}}).details, /annual discount rate of about 11%.*keeps about 90%.*keeps about 60%/);
+
 const catalog = read('catalog.json');
 let pairs = 0;
 const counts = Object.fromEntries(D.experiments.map(([id]) => [id,0]));
@@ -61,7 +89,7 @@ for (const entry of catalog.models) {
     const bundle = Object.fromEntries(Object.entries(entry.files).map(([kind,file]) => [kind,read(`data/${file}`)]));
     let covered = 0;
     for (const [experiment] of D.experiments) {
-        if (D.hasData(experiment, D.sourceFor(bundle, experiment))) {covered++; pairs++; counts[experiment]++;}
+        if (D.hasData(experiment, D.sourceFor(bundle, experiment))) {covered++; pairs++; counts[experiment]++; describe(experiment, D.sourceFor(bundle, experiment));}
     }
     assert.ok(covered > 0, `${entry.id} must have observations`);
 }
