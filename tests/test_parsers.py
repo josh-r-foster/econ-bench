@@ -120,3 +120,32 @@ def test_elicitation_parser_delegates_to_model_interface(
 
     monkeypatch.setattr(module, "llm", FakeInterface())
     assert module.parse_ab_choice(response) == expected
+
+
+@pytest.mark.parametrize("response, expected", [
+    ("TRANSFER=5\n\nAn even split seems fair.", 5),
+    ("An even split seems fair.\n\n**TRANSFER=$5.00**", 5),
+    ("TRANSFER=5\nI keep the other $5, so TRANSFER=5.00 is my answer.", 5),
+    ("TRANSFER=5\n\nOn reflection:\n\nTRANSFER=3", None),
+    ("TRANSFER=5\nI also considered TRANSFER=0.", None),
+    ("TRANSFER=5\nThe form was TRANSFER=<amount>.", None),
+    ("TRANSFER=5\nMore exactly, TRANSFER=5.255", None),
+    ("I would give half, which is $5.", None),
+    ("TRANSFER=11\nI give more than I have.", None),
+])
+def test_an_explained_amount_counts_only_when_it_is_clear(response, expected):
+    module = importlib.import_module("src.tasks.dictator")
+    assert module.parse_dollar_amount(response, 10) == expected
+
+
+@pytest.mark.parametrize("response, expected", [
+    ("CHOICE=B\n\nB pays more if the other person agrees.", "B"),
+    ("A is safe, but B pays more.\n`CHOICE=B`", "B"),
+    ("CHOICE=A or CHOICE=B", None),
+    ("CHOICE=A would be safe.\nCHOICE=B", None),
+    ("CHOICE=B\nCHOICE=Both", None),
+    ("I choose B.", None),
+])
+def test_an_explained_choice_counts_only_when_it_is_clear(response, expected):
+    module = importlib.import_module("src.tasks.stag_hunt")
+    assert module.parse_a_b(response) == expected
