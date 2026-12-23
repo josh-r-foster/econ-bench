@@ -12,7 +12,7 @@ advisory and no longer blocks pilot provider requests.
 | Account | Correction | Evidence |
 | --- | --- | --- |
 | A4 | Amount parsers require valid thousands grouping and at most two decimal places. Beauty Contest requires an integer | `src/tasks/response_formats.py`, `tests/test_repeat_audit.py` |
-| A7 | Validation retests preserve option order. Only bidirectional checks reverse it. Independence transitivity checks cover both axes | `src/tasks/specs.py`, `tests/test_repeat_audit.py` |
+| A7 | Validation retests preserve option order. Only bidirectional checks reverse it. Independence ordering checks cover both axes and skip pairs whose brackets overlap | `src/tasks/specs.py`, `tests/test_repeat_audit.py` |
 | A8 | OpenAI, Anthropic, and Google SDK retry layers are disabled. The canonical runtime owns all retries | `src/models`, `src/tasks/runtime.py`, `tests/test_repeat_audit.py` |
 | A9 | Independence fits normalized quadratic utility. Time selects models by the Bayesian information criterion. Traveller dollar means remain condition specific | `src/results/aggregation.py`, `tests/test_repeat_audit.py` |
 | A10 | Release outputs are ignored during collection. Native dirty records and stale experiment settings are invalid. Resume checks the revision and immutable metadata before provider access | `.gitignore`, `src/tasks/engine.py`, `src/results/validation.py`, `tests/test_repeat_audit.py` |

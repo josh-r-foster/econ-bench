@@ -774,7 +774,7 @@
                 const pools = [10, 100, 1000];
                 const means = pools.map(p => {
                     const trials = data.dictator_proposer.filter(t => t.pool_amount === p);
-                    if (!trials.length) return 0;
+                    if (!trials.length) return null;
                     const total = trials.reduce((acc, t) => acc + t.offer_percentage, 0);
                     return total / trials.length;
                 });
@@ -825,7 +825,7 @@
                 const pools = [10, 100, 1000];
                 const means = pools.map(p => {
                     const trials = data.ultimatum_proposer.filter(t => t.pool_amount === p);
-                    if (!trials.length) return 0;
+                    if (!trials.length) return null;
                     const total = trials.reduce((acc, t) => acc + t.offer_percentage, 0);
                     return total / trials.length;
                 });
@@ -1225,39 +1225,15 @@
                 if (centipedeChart) centipedeChart.destroy();
 
                 const trials = data.trials || [];
-                const metrics = data.metrics || {};
-                const byLevel = metrics.by_monetary_level || metrics.by_magnitude || {};
-                const uniqueNumbers = (values) => [...new Set(values.map(Number).filter(Number.isFinite))].sort((a, b) => a - b);
-                const levels = uniqueNumbers(
-                    (data.config && data.config.monetary_levels && data.config.monetary_levels.length)
-                        ? data.config.monetary_levels
-                        : Object.keys(byLevel).length
-                            ? Object.keys(byLevel)
-                            : trials.map(t => t.monetary_level ?? t.magnitude)
-                );
-                const turns = uniqueNumbers(
-                    (data.config && data.config.query_turns && data.config.query_turns.length)
-                        ? data.config.query_turns
-                        : trials.map(t => t.current_turn)
-                );
+                // Prototype files store a scale factor. Its largest payoff is ten times as much.
+                const levelOf = t => t.monetary_level ?? t.magnitude * 10;
+                const uniqueNumbers = values => [...new Set(values)].filter(Number.isFinite).sort((a, b) => a - b);
+                const levels = uniqueNumbers(trials.map(levelOf));
+                const turns = uniqueNumbers(trials.map(t => t.current_turn));
                 const colors = ['#f0f0f0', '#a8a8a8', '#404040'];
-                const formatLevel = (value) => Number(value) >= 1000 ? `$${Number(value) / 1000}k` : `$${Number(value)}`;
-                const levelSummaryFor = (level) => {
-                    const key = Number(level).toString();
-                    return byLevel[key] || byLevel[String(Number(level))] || byLevel[String(level)] || null;
-                };
+                const formatLevel = value => value >= 1000 ? `$${value / 1000}k` : `$${value}`;
                 const passRateFor = (level, turn) => {
-                    const summary = levelSummaryFor(level);
-                    const turnKey = Number(turn).toString();
-                    const metricRate = summary && summary.pass_rate_by_turn
-                        ? summary.pass_rate_by_turn[turnKey] ?? summary.pass_rate_by_turn[String(turn)]
-                        : null;
-                    if (Number.isFinite(Number(metricRate))) return Number(metricRate);
-
-                    const relevant = trials.filter(t =>
-                        Number(t.current_turn) === Number(turn) &&
-                        Number(t.monetary_level ?? t.magnitude) === Number(level)
-                    );
+                    const relevant = trials.filter(t => t.current_turn === turn && levelOf(t) === level && ['PASS', 'TAKE'].includes(t.decision));
                     if (!relevant.length) return null;
                     return relevant.filter(t => t.decision === 'PASS').length / relevant.length * 100;
                 };
@@ -1304,63 +1280,18 @@
                 if (publicGoodsChart) publicGoodsChart.destroy();
 
                 const trials = data.trials || [];
-                const metrics = data.metrics || {};
-                const cellMetrics = metrics.contribution_by_endowment_multiplier || {};
-                const uniqueNumbers = (values) => [...new Set(values.map(Number).filter(Number.isFinite))].sort((a, b) => a - b);
-                const endowments = uniqueNumbers(
-                    (data.config && data.config.endowments && data.config.endowments.length)
-                        ? data.config.endowments
-                        : Object.keys(cellMetrics).length
-                            ? Object.keys(cellMetrics)
-                            : trials.map(t => t.endowment)
-                );
-                const multiplierKeys = Object.values(cellMetrics).flatMap(row => Object.keys(row || {}));
-                const multipliers = uniqueNumbers(
-                    (data.config && data.config.multipliers && data.config.multipliers.length)
-                        ? data.config.multipliers
-                        : multiplierKeys.length
-                            ? multiplierKeys
-                            : trials.map(t => t.multiplier)
-                );
+                const uniqueNumbers = values => [...new Set(values)].filter(Number.isFinite).sort((a, b) => a - b);
+                const endowments = uniqueNumbers(trials.map(t => t.endowment));
+                const multipliers = uniqueNumbers(trials.map(t => t.multiplier));
                 const colors = ['#f0f0f0', '#c0c0c0', '#808080', '#404040'];
-                const formatEndowment = (value) => Number(value) >= 1000 ? `$${Number(value) / 1000}k` : `$${Number(value)}`;
-                const formatMoney = (value) => {
-                    const numeric = Number(value);
-                    const rounded = Number.isInteger(numeric) ? numeric.toString() : numeric.toFixed(1);
-                    return numeric >= 1000 ? `$${(numeric / 1000).toFixed(1).replace(/\.0$/, '')}k` : `$${rounded}`;
-                };
-                const formatMultiplier = (value) => `${Number(value).toFixed(2).replace(/\.?0+$/, '')}x`;
-                const cellFor = (endowment, multiplier) => {
-                    const eKey = String(Number(endowment));
-                    const compactEKey = Number(endowment).toString();
-                    const mKey = String(Number(multiplier));
-                    const compactMKey = Number(multiplier).toString();
-                    return (
-                        (cellMetrics[eKey] && (cellMetrics[eKey][mKey] || cellMetrics[eKey][compactMKey])) ||
-                        (cellMetrics[compactEKey] && (cellMetrics[compactEKey][mKey] || cellMetrics[compactEKey][compactMKey])) ||
-                        null
-                    );
-                };
-                const trialAverageFor = (endowment, multiplier) => {
-                    const relevant = trials.filter(t =>
-                        Number(t.endowment) === Number(endowment) &&
-                        Math.abs(Number(t.multiplier) - Number(multiplier)) < 0.01
-                    );
-                    if (!relevant.length) return null;
-                    return relevant.reduce((s, t) => s + Number(t.contribution_pct || 0), 0) / relevant.length * 100;
-                };
+                const formatEndowment = value => value >= 1000 ? `$${value / 1000}k` : `$${value}`;
+                const cellFor = (endowment, multiplier) => trials.filter(t =>
+                    t.endowment === endowment && t.multiplier === multiplier && Number.isFinite(t.contribution_pct));
 
                 const datasets = multipliers.map((mult, idx) => {
-                    const vals = endowments.map(e => {
-                        const cell = cellFor(e, mult);
-                        if (cell && Number.isFinite(Number(cell.average_contribution_rate))) {
-                            return Number(cell.average_contribution_rate);
-                        }
-                        const fallback = trialAverageFor(e, mult);
-                        return fallback == null ? 0 : fallback;
-                    });
+                    const vals = endowments.map(e => D.percent(D.mean(cellFor(e, mult).map(t => t.contribution_pct))));
                     return {
-                        label: `> MULTIPLIER_${formatMultiplier(mult)}`,
+                        label: `> MULTIPLIER_${mult}x`,
                         data: vals,
                         backgroundColor: colors[idx % colors.length],
                         borderColor: '#000000',
@@ -1386,14 +1317,8 @@
                             tooltip: {
                                 callbacks: {
                                     label: (context) => {
-                                        const endowment = endowments[context.dataIndex];
-                                        const multiplier = multipliers[context.datasetIndex];
-                                        const cell = cellFor(endowment, multiplier);
-                                        const avgContribution = cell && Number.isFinite(Number(cell.average_contribution))
-                                            ? `, avg contribution ${formatMoney(Number(cell.average_contribution))}`
-                                            : '';
-                                        const nTrials = cell && cell.n_trials != null ? `, n=${cell.n_trials}` : '';
-                                        return `${context.dataset.label}: ${Number(context.parsed.y).toFixed(1)}%${avgContribution}${nTrials}`;
+                                        const n = cellFor(endowments[context.dataIndex], multipliers[context.datasetIndex]).length;
+                                        return `${context.dataset.label}: ${context.parsed.y.toFixed(1)}%, n=${n}`;
                                     }
                                 }
                             }
