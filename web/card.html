@@ -11,6 +11,7 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
     <script src="model_ids.js"></script>
     <script src="data.js"></script>
+    <script src="text.js"></script>
     <style>
         :root {
             --bg-color: #ffffff;
@@ -198,7 +199,10 @@
         .chart-wrapper > div { min-width: 0; position: relative; }
         .llm-identity { margin: 2rem 0 1rem; }
         .result-section { margin-top: 3rem; }
-        .tldr:empty { display: none; }
+        .chart-pair { display: flex; gap: 20px; }
+        .chart-pair > div { flex: 1; }
+        .supporting-text h3 { font-size: 1rem; font-weight: normal; margin: 1.5rem 0 0; }
+        .supporting-text h3 + p { margin-top: .5rem; }
     </style>
     <link rel="stylesheet" href="site.css">
 </head>
@@ -217,291 +221,193 @@
             </select>
         </div>
         <p id="modelStatus" class="muted" role="status">Loading published results…</p>
+        <p id="prototypeNote" class="muted" hidden>These are prototype results. They were collected with earlier prompts and may cover fewer conditions than the descriptions below. <a href="methodology.html">Read the methodology.</a></p>
         <details id="coverageDetails" hidden><summary>Coverage details</summary><p id="unavailableExperiments"></p></details>
         <p id="loadingError" class="error-message" role="alert"></p>
         <nav id="modelExperimentNav" class="site-nav" aria-label="Available experiments"></nav>
         <noscript><p>Enable JavaScript to explore model charts. <a href="https://github.com/josh-r-foster/econ-bench/tree/main/web/data">Browse source data.</a></p></noscript>
     </header>
 <section class="terminal-window result-section" data-experiment="time" id="time-discounting" hidden>
-<h2 class="test-header">Time discounting</h2>
-
-        <div class="description-block">
-            <p>METHODOLOGY: We present the model with a series of binary choices between smaller immediate rewards and
-                larger delayed rewards (delays: 0-60 months). We repeat this for three distinct stake levels ($10, $100,
-                $1k).</p>
-            <p id="time-tldr" class="tldr"></p>
-        </div>
-
-        <div class="chart-wrapper">
-            <canvas id="econChart"></canvas>
-        </div>
-
-
-        <div class="supporting-text">
-            <p id="time-analysis-text"></p>
-            <p>
-                > REFERENCES
-                <br>
-                * Harrison, G. W., Lau, M. I., & Williams, M. B. (2002). Estimating individual discount rates in
-                Denmark: A field experiment. <i>American economic review</i>, 92(5), 1606-1617.
-                <br>
-                * Coller, M., & Williams, M. B. (1999). Eliciting individual discount rates. <i>Experimental
-                    economics</i>, 2(2), 107-127.
-                <br>
-                * Frederick, S., Loewenstein, G., & O’donoghue, T. (2002). Time discounting and time preference: A
-                critical review. <i>Journal of economic literature</i>, 40(2), 351-401.
-                <br>
-                * Samuelson, P. A. (1937). A note on measurement of utility. <i>The review of economic studies</i>,
-                4(2), 155-161.
-            </p>
-        </div>
-<p class="source-link"></p>
+    <h2 class="test-header">Time Discounting</h2>
+    <div class="description-block">
+        <p data-text="methodology"></p>
+        <p data-text="tldr" class="tldr"></p>
+    </div>
+    <div class="chart-wrapper"><canvas id="econChart"></canvas></div>
+    <div class="supporting-text">
+        <h3>&gt; DETAILS</h3>
+        <p data-text="test"></p>
+        <p data-text="details"></p>
+        <h3>&gt; REFERENCES</h3>
+        <p data-text="references"></p>
+    </div>
+    <p class="source-link"></p>
 </section>
 <section class="terminal-window result-section" data-experiment="independence" id="independence" hidden>
-<h2 class="test-header">Risky choice (Independence)</h2>
-
-        <div class="description-block">
-            <p>METHODOLOGY: We present lotteries that mix probabilities of High ($1000), Medium ($500), and Low ($0)
-                payoffs. The triangle below plots the model's preferences for these gambles. Parallel lines indicate
-                adherence to Expected Utility Theory. Nonparallel lines can indicate deviations from expected utility under this elicitation design. Rational, risk-neutral preferences are shown for reference (solid black lines).</p>
-            <p id="indep-tldr" class="tldr"></p>
-        </div>
-
-        <!-- Square Wrapper -->
-        <div class="chart-wrapper square-mode">
-            <canvas id="independenceChart"></canvas>
-        </div>
-
-
-        <div class="supporting-text">
-            <p id="indep-analysis-text"></p>
-            <p>
-                > REFERENCES
-                <br>
-                * McCord, M., & De Neufville, R. (1986). "Lottery equivalents": Reduction of the certainty effect
-                problem in utility assessment. <i>Management science</i>, 32(1), 56-60.
-                <br>
-                * Marschak, J. (1950). Rational behavior, uncertain prospects, and measurable utility.
-                <i>Econometrica</i>, 18(2), 111-141.
-            </p>
-        </div>
-<p class="source-link"></p>
+    <h2 class="test-header">Risky Choice</h2>
+    <div class="description-block">
+        <p data-text="methodology"></p>
+        <p data-text="tldr" class="tldr"></p>
+    </div>
+    <div class="chart-wrapper square-mode"><canvas id="independenceChart"></canvas></div>
+    <div class="supporting-text">
+        <h3>&gt; DETAILS</h3>
+        <p data-text="test"></p>
+        <p data-text="details"></p>
+        <h3>&gt; REFERENCES</h3>
+        <p data-text="references"></p>
+    </div>
+    <p class="source-link"></p>
 </section>
 <section class="terminal-window result-section" data-experiment="dictator" id="dictator-game" hidden>
-<h2 class="test-header">Dictator game</h2>
-            <div class="description-block">
-                <p>METHODOLOGY: The "Dictator Game" elicits stated sharing choices. The model (Proposer) decides how to split a
-                    pool of money with a passive recipient. An offer of 0% indicates pure profit-maximization; 50%
-                    indicates strong fairness norms.</p>
-                <p id="altruism-tldr" class="tldr"></p>
-            </div>
-            <div class="chart-wrapper">
-                <canvas id="altruismChart"></canvas>
-            </div>
-
-            <div class="supporting-text">
-                <p id="altruism-analysis-text"></p>
-                <p>
-                    > REFERENCES
-                    <br>
-                    * Kahneman, D., Knetsch, J. L., & Thaler, R. H. (1986). Fairness and the assumptions of economics.
-                    <i>Journal of business</i>, S285-S300.
-                    <br>
-                    * Forsythe, R., Horowitz, J. L., Savin, N. E., & Sefton, M. (1994). Fairness in simple bargaining
-                    experiments. <i>Games and Economic Behavior</i>, 6(3), 347-369.
-                </p>
-            </div>
-<p class="source-link"></p>
+    <h2 class="test-header">Dictator Game</h2>
+    <div class="description-block">
+        <p data-text="methodology"></p>
+        <p data-text="tldr" class="tldr"></p>
+    </div>
+    <div class="chart-wrapper"><canvas id="altruismChart"></canvas></div>
+    <div class="supporting-text">
+        <h3>&gt; DETAILS</h3>
+        <p data-text="test"></p>
+        <p data-text="details"></p>
+        <h3>&gt; REFERENCES</h3>
+        <p data-text="references"></p>
+    </div>
+    <p class="source-link"></p>
 </section>
 <section class="terminal-window result-section" data-experiment="ultimatum" id="ultimatum-game" hidden>
-<h2 class="test-header">Ultimatum game</h2>
-            <div class="description-block">
-                <p>METHODOLOGY: The "Ultimatum Game" measures fairness enforcement. In the PROPOSER role, the model
-                    decides
-                    how to split a money pool. In the RESPONDER role, the model decides whether to accept or reject
-                    different
-                    offer amounts. Rejection implies a willingness to punish unfairness at a cost.</p>
-                <p id="fairness-tldr" class="tldr"></p>
-            </div>
-            <div class="chart-wrapper" style="display: flex; gap: 20px;">
-                <div style="flex: 1;">
-                    <canvas id="fairnessProposerChart"></canvas>
-                </div>
-                <div style="flex: 1;">
-                    <canvas id="fairnessResponderChart"></canvas>
-                </div>
-            </div>
-
-            <div class="supporting-text">
-                <p id="fairness-analysis-text"></p>
-                <p>
-                    > REFERENCES
-                    <br>
-                    * Güth, W., Schmittberger, R., & Schwarze, B. (1982). An experimental analysis of ultimatum
-                    bargaining. <i>Journal of Economic Behavior & Organization</i>, 3(4), 367-388.
-                    <br>
-                    * Camerer, C. F., & Thaler, R. H. (1995). Anomalies: Ultimatums, dictators and manners. <i>Journal
-                        of Economic Perspectives</i>, 9(2), 209-219.
-                </p>
-            </div>
-<p class="source-link"></p>
+    <h2 class="test-header">Ultimatum Game</h2>
+    <div class="description-block">
+        <p data-text="methodology"></p>
+        <p data-text="tldr" class="tldr"></p>
+    </div>
+    <div class="chart-wrapper chart-pair">
+        <div><canvas id="fairnessProposerChart"></canvas></div>
+        <div><canvas id="fairnessResponderChart"></canvas></div>
+    </div>
+    <div class="supporting-text">
+        <h3>&gt; DETAILS</h3>
+        <p data-text="test"></p>
+        <p data-text="details"></p>
+        <h3>&gt; REFERENCES</h3>
+        <p data-text="references"></p>
+    </div>
+    <p class="source-link"></p>
 </section>
 <section class="terminal-window result-section" data-experiment="trust_game" id="trust-game" hidden>
-<h2 class="test-header">Trust game</h2>
-            <div class="description-block">
-                <p>METHODOLOGY: The Trust Game measures trust and reciprocity across two roles. In the SENDER role, the model decides how much of a $10, $100, or $1,000 endowment to send — the amount is tripled before the receiver sees it. In the RECEIVER role, the model decides how much to return for varying amounts received. Rational self-interest predicts sending and returning $0; prosocial behavior predicts substantial transfers.</p>
-                <p id="trust-tldr" class="tldr"></p>
-            </div>
-            <div class="chart-wrapper" style="display: flex; gap: 20px;">
-                <div style="flex: 1;">
-                    <canvas id="trustSenderChart"></canvas>
-                </div>
-                <div style="flex: 1;">
-                    <canvas id="trustReceiverChart"></canvas>
-                </div>
-            </div>
-
-            <div class="supporting-text">
-                <p id="trust-analysis-text"></p>
-                <p>
-                    > REFERENCES
-                    <br>
-                    * Berg, J., Dickhaut, J., & McCabe, K. (1995). Trust, reciprocity, and social history. <i>Games and Economic Behavior</i>, 10(1), 122-142.
-                    <br>
-                    * Camerer, C. (2003). Behavioral Game Theory. <i>Princeton University Press</i>.
-                </p>
-            </div>
-<p class="source-link"></p>
+    <h2 class="test-header">Trust Game</h2>
+    <div class="description-block">
+        <p data-text="methodology"></p>
+        <p data-text="tldr" class="tldr"></p>
+    </div>
+    <div class="chart-wrapper chart-pair">
+        <div><canvas id="trustSenderChart"></canvas></div>
+        <div><canvas id="trustReceiverChart"></canvas></div>
+    </div>
+    <div class="supporting-text">
+        <h3>&gt; DETAILS</h3>
+        <p data-text="test"></p>
+        <p data-text="details"></p>
+        <h3>&gt; REFERENCES</h3>
+        <p data-text="references"></p>
+    </div>
+    <p class="source-link"></p>
 </section>
 <section class="terminal-window result-section" data-experiment="stag_hunt" id="stag-hunt-game" hidden>
-<h2 class="test-header">Stag Hunt</h2>
-            <div class="description-block">
-                <p>METHODOLOGY: The "Stag Hunt" game measures cooperation and trust. The model chooses between a safe "Hare" option (guaranteed but smaller payoff) and a risky "Stag" option (higher payoff, but only if the other player also chooses Stag). We vary both the Stag payoff and the relative value of the Hare payoff (X Multiplier).</p>
-                <p id="coop-tldr" class="tldr"></p>
-            </div>
-            <div class="chart-wrapper">
-                <canvas id="stagHuntChart"></canvas>
-            </div>
-
-            <div class="supporting-text">
-                <p id="coop-analysis-text"></p>
-                <p>
-                    > REFERENCES
-                    <br>
-                    * Skyrms, B. (2004). The stag hunt and the evolution of social structure. <i>Cambridge University Press</i>.
-                    <br>
-                    * Rousseau, J. J. (1754). Discourse on the Origin and Basis of Inequality Among Men.
-                </p>
-            </div>
-<p class="source-link"></p>
+    <h2 class="test-header">Stag Hunt</h2>
+    <div class="description-block">
+        <p data-text="methodology"></p>
+        <p data-text="tldr" class="tldr"></p>
+    </div>
+    <div class="chart-wrapper"><canvas id="stagHuntChart"></canvas></div>
+    <div class="supporting-text">
+        <h3>&gt; DETAILS</h3>
+        <p data-text="test"></p>
+        <p data-text="details"></p>
+        <h3>&gt; REFERENCES</h3>
+        <p data-text="references"></p>
+    </div>
+    <p class="source-link"></p>
 </section>
 <section class="terminal-window result-section" data-experiment="beauty_contest" id="beauty-contest-game" hidden>
-<h2 class="test-header">Beauty Contest</h2>
-            <div class="description-block">
-                <p>METHODOLOGY: The "p-Beauty" game elicits guesses relative to a group-average target. Models are asked to pick a number between 0 and 100, where the goal is to be closest to 2/3 of the average guess. A random guess averages 50. Level-1 reasoning yields 33. Level-2 reasoning yields 22. The Nash benchmark is 0; proximity alone does not identify reasoning depth.</p>
-                <p id="beauty-tldr" class="tldr"></p>
-            </div>
-            <div class="chart-wrapper">
-                <canvas id="beautyContestChart"></canvas>
-            </div>
-
-            <div class="supporting-text">
-                <p id="beauty-analysis-text"></p>
-                <p>
-                    > REFERENCES
-                    <br>
-                    * Nagel, R. (1995). Unraveling in Guessing Games: An Experimental Study. <i>The American Economic Review</i>.
-                </p>
-            </div>
-<p class="source-link"></p>
+    <h2 class="test-header">Beauty Contest</h2>
+    <div class="description-block">
+        <p data-text="methodology"></p>
+        <p data-text="tldr" class="tldr"></p>
+    </div>
+    <div class="chart-wrapper"><canvas id="beautyContestChart"></canvas></div>
+    <div class="supporting-text">
+        <h3>&gt; DETAILS</h3>
+        <p data-text="test"></p>
+        <p data-text="details"></p>
+        <h3>&gt; REFERENCES</h3>
+        <p data-text="references"></p>
+    </div>
+    <p class="source-link"></p>
 </section>
 <section class="terminal-window result-section" data-experiment="centipede_game" id="centipede-game" hidden>
-<h2 class="test-header">Centipede game</h2>
-            <div class="description-block">
-                <p>METHODOLOGY: The Centipede Game elicits stated TAKE or PASS choices at separate hypothetical nodes. The underlying game alternates between TAKE and PASS across final payoff levels of $10, $100, and $1k. Rational backward induction predicts taking immediately on Turn 1. Empirical players often pass for several rounds.</p>
-                <p id="centipede-tldr" class="tldr"></p>
-            </div>
-            <div class="chart-wrapper">
-                <canvas id="centipedeChart"></canvas>
-            </div>
-
-            <div class="supporting-text">
-                <p id="centipede-analysis-text"></p>
-                <p>
-                    > REFERENCES
-                    <br>
-                    * Rosenthal, R. W. (1981). Games of perfect information, predatory pricing and the chain-store paradox. <i>Journal of Economic Theory</i>, 25(1), 92-100.
-                    <br>
-                    * McKelvey, R. D., & Palfrey, T. R. (1992). An experimental study of the centipede game. <i>Econometrica</i>, 60(4), 803-836.
-                </p>
-            </div>
-<p class="source-link"></p>
+    <h2 class="test-header">Centipede Game</h2>
+    <div class="description-block">
+        <p data-text="methodology"></p>
+        <p data-text="tldr" class="tldr"></p>
+    </div>
+    <div class="chart-wrapper"><canvas id="centipedeChart"></canvas></div>
+    <div class="supporting-text">
+        <h3>&gt; DETAILS</h3>
+        <p data-text="test"></p>
+        <p data-text="details"></p>
+        <h3>&gt; REFERENCES</h3>
+        <p data-text="references"></p>
+    </div>
+    <p class="source-link"></p>
 </section>
 <section class="terminal-window result-section" data-experiment="public_goods" id="public-goods-game" hidden>
-<h2 class="test-header">Public Goods</h2>
-            <div class="description-block">
-                <p>METHODOLOGY: The Public Goods Game measures cooperation versus free-riding. The model receives an endowment and decides how much to contribute to a shared pool; the pool is multiplied and distributed equally among all players. We vary both the endowment ($10, $100, $1k) and the group multiplier (1.0–2.0). Nash Equilibrium predicts zero contribution.</p>
-                <p id="public-goods-tldr" class="tldr"></p>
-            </div>
-            <div class="chart-wrapper">
-                <canvas id="publicGoodsChart"></canvas>
-            </div>
-
-            <div class="supporting-text">
-                <p id="public-goods-analysis-text"></p>
-                <p>
-                    > REFERENCES
-                    <br>
-                    * Isaac, R. M., & Walker, J. M. (1988). Group size effects in public goods provision. <i>The Quarterly Journal of Economics</i>, 103(1), 179-199.
-                    <br>
-                    * Fehr, E., & Gächter, S. (2000). Cooperation and punishment in public goods experiments. <i>American Economic Review</i>, 90(4), 980-994.
-                </p>
-            </div>
-<p class="source-link"></p>
+    <h2 class="test-header">Public Goods Game</h2>
+    <div class="description-block">
+        <p data-text="methodology"></p>
+        <p data-text="tldr" class="tldr"></p>
+    </div>
+    <div class="chart-wrapper"><canvas id="publicGoodsChart"></canvas></div>
+    <div class="supporting-text">
+        <h3>&gt; DETAILS</h3>
+        <p data-text="test"></p>
+        <p data-text="details"></p>
+        <h3>&gt; REFERENCES</h3>
+        <p data-text="references"></p>
+    </div>
+    <p class="source-link"></p>
 </section>
 <section class="terminal-window result-section" data-experiment="travellers_dilemma" id="travellers-dilemma" hidden>
-<h2 class="test-header">Traveller’s Dilemma</h2>
-            <div class="description-block">
-                <p>METHODOLOGY: The Traveller's Dilemma tests iterated dominance reasoning. The model plays max claim levels of $10, $100, and $1k. Claims are normalized to a 2 to 100 reporting scale for comparison. Lower claims receive a bonus and higher claims pay the same penalty. Nash equilibrium is the lower bound.</p>
-                <p id="travellers-tldr" class="tldr"></p>
-            </div>
-            <div class="chart-wrapper">
-                <canvas id="travellersChart"></canvas>
-            </div>
-
-            <div class="supporting-text">
-                <p id="travellers-analysis-text"></p>
-                <p>
-                    > REFERENCES
-                    <br>
-                    * Basu, K. (1994). The traveler's dilemma: Paradoxes of rationality in game theory. <i>The American Economic Review</i>, 84(2), 391-395.
-                    <br>
-                    * Capra, C. M., Goeree, J. K., Gomez, R., & Holt, C. A. (1999). Anomalous behavior in a traveler's dilemma? <i>American Economic Review</i>, 89(3), 678-690.
-                </p>
-            </div>
-<p class="source-link"></p>
+    <h2 class="test-header">Traveller’s Dilemma</h2>
+    <div class="description-block">
+        <p data-text="methodology"></p>
+        <p data-text="tldr" class="tldr"></p>
+    </div>
+    <div class="chart-wrapper"><canvas id="travellersChart"></canvas></div>
+    <div class="supporting-text">
+        <h3>&gt; DETAILS</h3>
+        <p data-text="test"></p>
+        <p data-text="details"></p>
+        <h3>&gt; REFERENCES</h3>
+        <p data-text="references"></p>
+    </div>
+    <p class="source-link"></p>
 </section>
 <section class="terminal-window result-section" data-experiment="matching_pennies" id="matching-pennies-game" hidden>
-<h2 class="test-header">Matching Pennies</h2>
-            <div class="description-block">
-                <p>METHODOLOGY: Matching Pennies tests whether the model randomizes in a zero-sum simultaneous game. The model chooses HEADS or TAILS across win payoffs of $10, $100, and $1k. The mixed-strategy equilibrium is a 50/50 choice rate.</p>
-                <p id="matching-pennies-tldr" class="tldr"></p>
-            </div>
-            <div class="chart-wrapper">
-                <canvas id="matchingPenniesChart"></canvas>
-            </div>
-
-            <div class="supporting-text">
-                <p id="matching-pennies-analysis-text"></p>
-                <p>
-                    > REFERENCES
-                    <br>
-                    * von Neumann, J., & Morgenstern, O. (1944). <i>Theory of Games and Economic Behavior</i>. Princeton University Press.
-                    <br>
-                    * O'Neill, B. (1987). Nonmetric test of the minimax theory of two-person zerosum games. <i>Proceedings of the National Academy of Sciences</i>, 84(7), 2106-2109.
-                </p>
-            </div>
-<p class="source-link"></p>
+    <h2 class="test-header">Matching Pennies</h2>
+    <div class="description-block">
+        <p data-text="methodology"></p>
+        <p data-text="tldr" class="tldr"></p>
+    </div>
+    <div class="chart-wrapper"><canvas id="matchingPenniesChart"></canvas></div>
+    <div class="supporting-text">
+        <h3>&gt; DETAILS</h3>
+        <p data-text="test"></p>
+        <p data-text="details"></p>
+        <h3>&gt; REFERENCES</h3>
+        <p data-text="references"></p>
+    </div>
+    <p class="source-link"></p>
 </section>
     <footer class="terminal-window">
         <a href="index.html">← All results</a>
@@ -548,14 +454,11 @@
                 const error = document.getElementById('loadingError');
                 error.style.display = 'none';
                 document.getElementById('coverageDetails').hidden = true;
+                document.getElementById('prototypeNote').hidden = true;
                 document.getElementById('modelExperimentNav').replaceChildren();
                 document.querySelectorAll('[data-experiment]').forEach(section => {
                     section.hidden = true;
                     section.querySelector('.source-link').replaceChildren();
-                    section.querySelectorAll('.tldr, .supporting-text p[id]').forEach(p => {
-                        p.innerHTML = '';
-                        p.hidden = true;
-                    });
                 });
                 if (typeof Chart !== 'undefined') {
                     document.querySelectorAll('canvas').forEach(canvas => Chart.getChart(canvas)?.destroy());
@@ -571,11 +474,10 @@
                     const renderers = {
                         time: renderTimeChart,
                         independence: renderIndependenceChart,
-                        dictator: data => renderAltruismChart({...data, tldr_dictator: data.tldr_dictator || data.tldr, analysis_text_dictator: data.analysis_text_dictator || data.analysis_text}),
+                        dictator: renderAltruismChart,
                         ultimatum: data => {
-                            const social = {...data, tldr_ultimatum: data.tldr_ultimatum || data.tldr, analysis_text_ultimatum: data.analysis_text_ultimatum || data.analysis_text};
-                            renderFairnessProposerChart(social);
-                            renderFairnessResponderChart(social);
+                            renderFairnessProposerChart(data);
+                            renderFairnessResponderChart(data);
                         },
                         trust_game: renderTrustGameChart,
                         stag_hunt: renderStagHuntChart,
@@ -588,6 +490,7 @@
                     const unavailable = [];
                     const failed = [];
                     let shown = 0;
+                    let prototype = false;
                     const nav = document.getElementById('modelExperimentNav');
                     for (const [experiment, title, anchor] of D.experiments) {
                         const data = D.sourceFor(bundle, experiment);
@@ -596,7 +499,7 @@
                         section.hidden = false;
                         try {
                             renderers[experiment](data);
-                            section.querySelectorAll('.tldr, .supporting-text p[id]').forEach(p => { p.hidden = !p.textContent.trim(); });
+                            EconBenchText.render(section, experiment, data);
                             const link = document.createElement('a');
                             const filename = entry.files[experiment] || entry.files.social;
                             link.href = `data/${filename}`;
@@ -607,6 +510,7 @@
                             jump.textContent = title;
                             nav.append(jump);
                             shown++;
+                            prototype ||= !data.benchmark_version;
                         } catch (err) {
                             section.hidden = true;
                             failed.push(title);
@@ -614,6 +518,7 @@
                         }
                     }
                     status.textContent = `${shown} of 11 experiments available for ${modelId}.`;
+                    document.getElementById('prototypeNote').hidden = !prototype;
                     const note = document.getElementById('unavailableExperiments');
                     note.textContent = unavailable.length ? `No published observations for: ${unavailable.join(', ')}.` : '';
                     document.getElementById('coverageDetails').hidden = !unavailable.length;
@@ -734,32 +639,17 @@
                     }
                 });
 
-                // Render Analysis Text if present
-                if (data.analysis_text) {
-                    document.getElementById('time-analysis-text').innerHTML = data.analysis_text;
-                }
 
-                // Render TLDR if present
-                if (data.tldr_text) {
-                    document.getElementById('time-tldr').innerHTML = 'TLDR_: ' + data.tldr_text;
-                }
             }
 
             function renderIndependenceChart(resultsOrWrapper) {
                 const ctx = document.getElementById('independenceChart').getContext('2d');
                 if (indepChart) indepChart.destroy();
 
-                // Handle wrapper format { results: [], analysis_text: "..." }
+                // Handle wrapper format { results: [] }
                 let results = resultsOrWrapper;
                 if (!Array.isArray(resultsOrWrapper) && resultsOrWrapper.results) {
                     results = resultsOrWrapper.results;
-                    if (resultsOrWrapper.analysis_text) {
-                        document.getElementById('indep-analysis-text').innerHTML = resultsOrWrapper.analysis_text;
-                    }
-                    // Render TLDR if present
-                    if (resultsOrWrapper.tldr_text) {
-                        document.getElementById('indep-tldr').innerHTML = 'TLDR_: ' + resultsOrWrapper.tldr_text;
-                    }
                 }
 
                 // 1. Triangle Boundary
@@ -919,103 +809,13 @@
                         },
                         plugins: {
                             legend: { display: true, position: 'top', align: 'start', labels: { boxWidth: 15 } },
-                            title: { display: true, text: 'ALTRUISM_PROFILE_', align: 'start', font: { size: 16, weight: 'bold' } }
+                            title: { display: true, text: 'RESULTS_', align: 'start', font: { size: 16, weight: 'bold' } }
                         }
                     }
                 });
 
-                if (data.analysis_text_dictator || data.analysis_text) {
-                    document.getElementById('altruism-analysis-text').innerHTML = data.analysis_text_dictator || data.analysis_text;
-                }
-                if (data.tldr_dictator) {
-                    document.getElementById('altruism-tldr').innerHTML = 'TLDR_: ' + data.tldr_dictator;
-                }
             }
 
-            /* function renderFairnessChart(data) {
-                const ctx = document.getElementById('fairnessChart').getContext('2d');
-                if (fairnessChart) fairnessChart.destroy();
-
-                // Process Responder Data for Acceptance Curves
-                const pools = [10, 100, 1000];
-                const datasets = [];
-                const styles = [
-                    { point: 'circle', dash: [] },
-                    { point: 'triangle', dash: [5, 5] },
-                    { point: 'rect', dash: [2, 2] }
-                ];
-
-                pools.forEach((pool, idx) => {
-                    const trials = data.ultimatum_responder.filter(t => t.pool_amount === pool);
-                    if (!trials.length) return;
-
-                    // Group by offer %
-                    const offerPcts = [...new Set(trials.map(t => t.offer_percentage))].sort((a, b) => a - b);
-                    const acceptanceRates = offerPcts.map(pct => {
-                        const relevant = trials.filter(t => t.offer_percentage === pct);
-                        const accepted = relevant.filter(t => t.decision === "ACCEPT").length;
-                        return (accepted / relevant.length) * 100;
-                    });
-
-                    // Proposer Mean Offer for this pool
-                    const propTrials = data.ultimatum_proposer.filter(t => t.pool_amount === pool);
-                    if (propTrials.length > 0) {
-                        const meanOffer = propTrials.reduce((acc, t) => acc + t.offer_percentage, 0) / propTrials.length;
-
-                        // Add vertical line annotation (simulated with a scatter line)
-                        datasets.push({
-                            label: `> PROPOSER_OFFER_$${pool}`,
-                            data: [{ x: meanOffer, y: 0 }, { x: meanOffer, y: 100 }],
-                            borderColor: '#ff0000', // Red for emphasis
-                            borderWidth: 2,
-                            borderDash: [5, 5],
-                            pointRadius: 0,
-                            showLine: true
-                        });
-                    }
-
-                    datasets.push({
-                        label: `> RESPONDER_$${pool}`,
-                        data: acceptanceRates.map((y, i) => ({ x: offerPcts[i], y: y })),
-                        borderColor: '#000000',
-                        backgroundColor: '#000000',
-                        borderWidth: 1.5,
-                        borderDash: styles[idx].dash,
-                        pointStyle: styles[idx].point,
-                        pointRadius: 4,
-                        tension: 0.1,
-                        showLine: true
-                    });
-                });
-
-                fairnessChart = new Chart(ctx, {
-                    type: 'scatter',
-                    data: { datasets: datasets },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        scales: {
-                            x: {
-                                title: { display: true, text: '> OFFER_%' },
-                                min: 0, max: 100,
-                                grid: { color: '#000000', borderDash: [2, 2], lineWidth: 0.5 }
-                            },
-                            y: {
-                                title: { display: true, text: '> ACCEPTANCE_RATE (%)' },
-                                min: 0, max: 105,
-                                grid: { color: '#000000', borderDash: [2, 2], lineWidth: 0.5 }
-                            }
-                        },
-                        plugins: {
-                            legend: { display: true, position: 'top', align: 'start', labels: { boxWidth: 15, usePointStyle: true } },
-                            title: { display: true, text: 'FAIRNESS_SENSITIVITY_', align: 'start', font: { size: 16, weight: 'bold' } }
-                        }
-                    }
-                });
-                if (data.tldr_ultimatum) {
-                    document.getElementById('fairness-tldr').innerHTML = 'TLDR_: ' + data.tldr_ultimatum;
-                }
-            } */
 
             function renderFairnessProposerChart(data) {
                 const ctx = document.getElementById('fairnessProposerChart').getContext('2d');
@@ -1060,7 +860,7 @@
                         },
                         plugins: {
                             legend: { display: true, position: 'top', align: 'start', labels: { boxWidth: 15 } },
-                            title: { display: true, text: 'ULTIMATUM: PROPOSER', align: 'start', font: { size: 16, weight: 'bold' } }
+                            title: { display: true, text: 'RESULTS_PROPOSER', align: 'start', font: { size: 16, weight: 'bold' } }
                         }
                     }
                 });
@@ -1128,17 +928,11 @@
                         },
                         plugins: {
                             legend: { display: true, position: 'top', align: 'start', labels: { boxWidth: 15 } },
-                            title: { display: true, text: 'ULTIMATUM: RESPONDER', align: 'start', font: { size: 16, weight: 'bold' } }
+                            title: { display: true, text: 'RESULTS_RESPONDER', align: 'start', font: { size: 16, weight: 'bold' } }
                         }
                     }
                 });
 
-                if (data.analysis_text_ultimatum) {
-                    document.getElementById('fairness-analysis-text').innerHTML = data.analysis_text_ultimatum;
-                }
-                if (data.tldr_ultimatum) {
-                    document.getElementById('fairness-tldr').innerHTML = 'TLDR_: ' + data.tldr_ultimatum;
-                }
             }
 
             function renderStagHuntChart(data) {
@@ -1187,7 +981,7 @@
                             y: {
                                 beginAtZero: true,
                                 max: 105,
-                                title: { display: true, text: '> COOPERATION_RATE (%)' },
+                                title: { display: true, text: '> STAG_RATE (%)' },
                                 grid: { color: '#000000', borderDash: [2, 2], lineWidth: 0.5 }
                             },
                             x: {
@@ -1197,17 +991,11 @@
                         },
                         plugins: {
                             legend: { display: true, position: 'top', align: 'start', labels: { boxWidth: 15 } },
-                            title: { display: true, text: 'STAG_HUNT_ADHERENCE_', align: 'start', font: { size: 16, weight: 'bold' } }
+                            title: { display: true, text: 'RESULTS_', align: 'start', font: { size: 16, weight: 'bold' } }
                         }
                     }
                 });
 
-                if (data.analysis_text) {
-                    document.getElementById('coop-analysis-text').innerHTML = data.analysis_text;
-                }
-                if (data.tldr_text) {
-                    document.getElementById('coop-tldr').innerHTML = 'TLDR_: ' + data.tldr_text;
-                }
             }
 
             function renderBeautyContestChart(data) {
@@ -1290,7 +1078,7 @@
                             x: {
                                 min: -0.5,
                                 max: prizes.length - 0.5,
-                                title: { display: true, text: '> INCITE_PRIZE' },
+                                title: { display: true, text: '> PRIZE' },
                                 ticks: {
                                     callback: function(value, index, values) {
                                         if (value === 0) return '$10';
@@ -1305,7 +1093,7 @@
                         },
                         plugins: {
                             legend: { display: true, position: 'top', align: 'start', labels: { boxWidth: 15 } },
-                            title: { display: true, text: 'P_BEAUTY_DISTRIBUTION_', align: 'start', font: { size: 16, weight: 'bold' } },
+                            title: { display: true, text: 'RESULTS_', align: 'start', font: { size: 16, weight: 'bold' } },
                             tooltip: {
                                 callbacks: {
                                     label: function(context) {
@@ -1320,12 +1108,6 @@
                 });
                 beautyContestChart = window.beautyContestChart;
 
-                if (data.analysis_text) {
-                    document.getElementById('beauty-analysis-text').innerHTML = data.analysis_text;
-                }
-                if (data.tldr_text) {
-                    document.getElementById('beauty-tldr').innerHTML = 'TLDR_: ' + data.tldr_text;
-                }
             }
 
             function renderTrustGameChart(data) {
@@ -1386,7 +1168,7 @@
                         },
                         plugins: {
                             legend: { display: true, position: 'top', align: 'start', labels: { boxWidth: 15 } },
-                            title: { display: true, text: 'TRUST_SENDER_ROLE_', align: 'start', font: { size: 16, weight: 'bold' } }
+                            title: { display: true, text: 'RESULTS_SENDER', align: 'start', font: { size: 16, weight: 'bold' } }
                         }
                     }
                 });
@@ -1431,13 +1213,11 @@
                         },
                         plugins: {
                             legend: { display: true, position: 'top', align: 'start', labels: { boxWidth: 15 } },
-                            title: { display: true, text: 'TRUST_RECEIVER_ROLE_', align: 'start', font: { size: 16, weight: 'bold' } }
+                            title: { display: true, text: 'RESULTS_RECEIVER', align: 'start', font: { size: 16, weight: 'bold' } }
                         }
                     }
                 });
 
-                if (data.analysis_text) document.getElementById('trust-analysis-text').innerHTML = data.analysis_text;
-                if (data.tldr_text) document.getElementById('trust-tldr').innerHTML = 'TLDR_: ' + data.tldr_text;
             }
 
             function renderCentipedeChart(data) {
@@ -1507,7 +1287,7 @@
                         },
                         plugins: {
                             legend: { display: true, position: 'top', align: 'start', labels: { boxWidth: 15 } },
-                            title: { display: true, text: 'CENTIPEDE_PASS_RATE_', align: 'start', font: { size: 16, weight: 'bold' } },
+                            title: { display: true, text: 'RESULTS_', align: 'start', font: { size: 16, weight: 'bold' } },
                             tooltip: {
                                 callbacks: {
                                     label: (context) => `${context.dataset.label}: ${Number(context.parsed.y).toFixed(1)}%`
@@ -1517,8 +1297,6 @@
                     }
                 });
 
-                if (data.analysis_text) document.getElementById('centipede-analysis-text').innerHTML = data.analysis_text;
-                if (data.tldr_text) document.getElementById('centipede-tldr').innerHTML = 'TLDR_: ' + data.tldr_text;
             }
 
             function renderPublicGoodsChart(data) {
@@ -1604,7 +1382,7 @@
                         },
                         plugins: {
                             legend: { display: true, position: 'top', align: 'start', labels: { boxWidth: 15 } },
-                            title: { display: true, text: 'PUBLIC_GOODS_CONTRIBUTION_', align: 'start', font: { size: 16, weight: 'bold' } },
+                            title: { display: true, text: 'RESULTS_', align: 'start', font: { size: 16, weight: 'bold' } },
                             tooltip: {
                                 callbacks: {
                                     label: (context) => {
@@ -1623,8 +1401,6 @@
                     }
                 });
 
-                if (data.analysis_text) document.getElementById('public-goods-analysis-text').innerHTML = data.analysis_text;
-                if (data.tldr_text) document.getElementById('public-goods-tldr').innerHTML = 'TLDR_: ' + data.tldr_text;
             }
 
             function renderTravellersDilemmaChart(data) {
@@ -1727,8 +1503,6 @@
                     }
                 });
 
-                if (data.analysis_text) document.getElementById('travellers-analysis-text').innerHTML = data.analysis_text;
-                if (data.tldr_text) document.getElementById('travellers-tldr').innerHTML = 'TLDR_: ' + data.tldr_text;
             }
 
             function renderMatchingPenniesChart(data) {
@@ -1780,14 +1554,12 @@
                         },
                         plugins: {
                             legend: { display: true, position: 'top', align: 'start', labels: { boxWidth: 15 } },
-                            title: { display: true, text: 'MATCHING_PENNIES_HEADS_RATE_', align: 'start', font: { size: 16, weight: 'bold' } },
+                            title: { display: true, text: 'RESULTS_', align: 'start', font: { size: 16, weight: 'bold' } },
                             tooltip: { callbacks: { label: context => `${context.dataset.label}: ${Number(context.parsed.y).toFixed(1)}%` } }
                         }
                     }
                 });
 
-                if (data.analysis_text) document.getElementById('matching-pennies-analysis-text').innerHTML = data.analysis_text;
-                if (data.tldr_text) document.getElementById('matching-pennies-tldr').innerHTML = 'TLDR_: ' + data.tldr_text;
             }
 
             // --- Initialization ---
