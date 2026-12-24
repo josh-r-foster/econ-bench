@@ -16,30 +16,30 @@ Reviewed 2026-10-21 against the live `https://econbench.ai` site and the local s
 | Prototype data appeared as finished benchmark evidence. | Visible provisional status, coverage, sample counts, source links, and protocol interpretation limits. |
 | Wide tables and side-by-side charts were awkward on phones. | Tables scroll within their containers; paired charts stack; selectors and navigation wrap. |
 
-## Current published prototype coverage
+## Current published coverage
 
-The website registry has **33 identifiers**, of which **22** have result files. It contains **71 model–experiment pairs** across **9 of 11 experiment types**. No model covers all eleven experiments. These counts describe historical prototype observations, not completion of the canonical 16-model release cohort.
+The website registry has **33 identifiers**, of which **25** have result files. It contains **110 model–experiment pairs** across all eleven experiments. Four models have full results from the release protocol (run `openai-001`): `gpt-6.2-sol`, `gpt-6.1-terra`, `gpt-6-luna`, and `gpt-5.2`. The other 66 pairs are historical prototype observations. The results page lists and sorts the two groups separately.
 
-| Experiment | Models with observations |
-| --- | ---: |
-| Time | 12 |
-| Independence | 11 |
-| Dictator | 12 |
-| Ultimatum | 12 |
-| Trust | 1 |
-| Stag Hunt | 3 |
-| Beauty Contest | 18 |
-| Centipede | 1 |
-| Public Goods | 0 |
-| Traveller’s Dilemma | 1 |
-| Matching Pennies | 0 |
+| Experiment | Full results | Prototype results |
+| --- | ---: | ---: |
+| Time | 4 | 11 |
+| Independence | 4 | 10 |
+| Dictator | 4 | 11 |
+| Ultimatum | 4 | 11 |
+| Trust | 4 | 1 |
+| Stag Hunt | 4 | 3 |
+| Beauty Contest | 4 | 17 |
+| Centipede | 4 | 1 |
+| Public Goods | 4 | 0 |
+| Traveller’s Dilemma | 4 | 1 |
+| Matching Pennies | 4 | 0 |
 
 ### Coverage by model
 
 | Model | Published experiments |
 | --- | --- |
 | `gpt-4o` | Time, Independence, Dictator, Ultimatum, Stag Hunt, Beauty Contest |
-| `gpt-5.2` | Time, Independence, Dictator, Ultimatum, Beauty Contest |
+| `gpt-6.2-sol`, `gpt-6.1-terra`, `gpt-6-luna`, `gpt-5.2` | All eleven, full results |
 | `claude-sonnet-4-5` | Time, Independence, Dictator, Ultimatum |
 | `o3` | Time, Independence, Dictator, Ultimatum, Beauty Contest |
 | `claude-haiku-4-5` | Time, Independence, Dictator, Ultimatum |
@@ -66,13 +66,11 @@ The website registry has **33 identifiers**, of which **22** have result files. 
 ## Remaining work before a complete benchmark release
 
 1. Collect and validate the canonical active release matrix using `config/models.json`, `config/experiments.json`, and `config/release_matrix.json`. Do not treat the historical website registry as the active collection cohort.
-2. The local canonical validator currently reports **154 required cells missing** (14 active models × 11 experiments). Publish passing canonical raw and derived records, reproduce dashboard projections, and update the public status when that evidence exists. The presentation cleanup does not establish validity of legacy responses or remove past imputation from prototype files.
-3. Public Goods and Matching Pennies have no published observations. Trust, Centipede, and Traveller’s Dilemma each have one model, with small sample sizes (Trust: 3 sender and 18 receiver observations; Centipede: 9 choices; Traveller’s Dilemma: 3 claims). Complete collection is required for meaningful broad comparisons.
+2. The local canonical validator reports **110 required cells missing** with the `openai-001` records in place (10 of 14 active models × 11 experiments). Publish passing canonical raw and derived records, reproduce dashboard projections, and update the public status when that evidence exists. The presentation cleanup does not establish validity of legacy responses or remove past imputation from prototype files.
+3. Among prototype results, Public Goods and Matching Pennies have no observations, and Trust, Centipede, and Traveller’s Dilemma each have one model with small samples. Complete collection is required for meaningful broad comparisons.
 4. Audit older model-specific commentary against the canonical observations. It is preserved as exploratory prototype commentary; some narratives infer motives or reasoning levels beyond what observed choices establish.
-5. Before publishing Matching Pennies, expose condition-level payoff roles and Wilson intervals in the public visualization. The existing legacy chart is not sufficient evidence for a mixed-strategy claim.
+5. The Matching Pennies chart separates payoff roles and option orders. Add the Wilson intervals, which the published data already carry, to the chart.
 6. Review the obsolete copies under `web/public/data` before retiring them; the current pages use only `web/data` through `web/catalog.json`. The repository also has an empty `LICENSE`; choose the intended license before advertising licensing terms.
-
-No provider experiments were run, result values were not altered, and no changes were deployed.
 
 ## Verification
 

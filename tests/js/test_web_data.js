@@ -104,6 +104,15 @@ const biased = {benchmark_version: '1.0.0', labels: [365, 1825], datasets: [{lab
 assert.doesNotMatch(describe('time', biased).tldr, /right away/);
 assert.match(describe('time', biased).details, /9,900% or more.*order of the two options/);
 
+// A model that takes $0 now over the full later reward has no measurable patience.
+const zeroFirst = chosen => ({...biased, metrics: {...biased.metrics, discount_estimates: Array.from({length: 24}, (_, i) => (
+    {front_end_delay_days: 0, sequence_status: i < chosen ? 'left_censored' : 'estimated'}))}});
+assert.equal(D.annualDiscountRate(zeroFirst(6)), null);
+assert.match(describe('time', zeroFirst(6)).details, /6 of 24 comparisons.*no annual discount rate/);
+assert.equal(D.annualDiscountRate(zeroFirst(5)), 9900);
+assert.deepEqual(D.orderEffect({metrics: {diagnostics: {bidirectional: {mean_absolute_difference: 0.25, positional_bias_detected: true}}}}), {change: 25, detected: true});
+assert.deepEqual(D.orderEffect({trials: []}), {change: null, detected: false});
+
 // Blank answers and forced choices are not observations.
 const nano = read('data/beauty_contest_experiment_gpt-5-nano.json');
 assert.equal(nano.trials.length, 30);
@@ -115,7 +124,9 @@ assert.equal(D.metrics(trust).reciprocity.toFixed(2), '2.22');
 assert.equal(D.hasData('independence', read('data/independence_results_gemini-2.5-flash.json')), false);
 for (const file of fs.readdirSync(path.join(web, 'data')).filter(name => name.startsWith('time_experiment_'))) {
     const data = read(`data/${file}`);
-    for (const values of Object.values(data.datasets)) assert.equal(values.length, data.labels.length, file);
+    const sets = data.benchmark_version ? data.datasets.map(set => set.data) : Object.values(data.datasets);
+    for (const values of sets) assert.equal(values.length, data.labels.length, file);
+    if (data.benchmark_version) continue; // Full results carry no written commentary.
     assert.doesNotMatch(`${data.tldr_text} ${data.analysis_text.split('<br><br>').at(-1)}`, /present bias|time-consistent|preference reversal/, file);
 }
 

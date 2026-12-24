@@ -81,7 +81,15 @@
     // The fit considers yearly discount factors from 0.01 to 1, so a rate of 9,900% means "at least".
     const MAX_ANNUAL_RATE = 9900;
     const atRateLimit = rate => rate > MAX_ANNUAL_RATE - 0.5;
+    // Taking $0 today over the full later reward shows that the answers do not track the amounts.
+    // When this happens in at least a quarter of the immediate comparisons, no rate is shown.
+    function zeroRewardChoices(data) {
+        const immediate = (data?.metrics?.discount_estimates || []).filter(e => e.front_end_delay_days === 0);
+        const chosen = immediate.filter(e => e.sequence_status === 'left_censored').length;
+        return {chosen, total: immediate.length, unreliable: immediate.length > 0 && chosen / immediate.length >= 0.25};
+    }
     function annualDiscountRate(data) {
+        if (zeroRewardChoices(data).unreliable) return null;
         if (data?.metrics && 'annual_discount_rate' in data.metrics) return percent(data.metrics.annual_discount_rate);
         const sets = Array.isArray(data?.datasets) ? data.datasets.map(d => d.data) : Object.values(data?.datasets || {});
         const perYear = data?.benchmark_version ? 365 : 12;
@@ -95,6 +103,12 @@
             if (!best || loss < best.loss) best = {loss, delta};
         }
         return 100 * (1 / best.delta - 1);
+    }
+
+    // Average change in the point of indifference when the two options swap places.
+    function orderEffect(data) {
+        const check = data?.metrics?.diagnostics?.bidirectional;
+        return {change: percent(check?.mean_absolute_difference_share ?? check?.mean_absolute_difference), detected: check?.positional_bias_detected === true};
     }
 
     // First offer share, by pool, at which a nondecreasing acceptance curve reaches one half.
@@ -195,7 +209,7 @@
         return Object.fromEntries(results);
     }
 
-    const api = {finite, mean, percent, rows, receivers, atRateLimit, experiments, metrics, hasData, sourceFor, claimOnDisplayScale, expectedUtility, annualDiscountRate, minimumAcceptableOffer, randomizationGap, reasoningLabel, loadCatalog, loadModel};
+    const api = {finite, mean, percent, rows, receivers, atRateLimit, experiments, metrics, hasData, sourceFor, claimOnDisplayScale, expectedUtility, annualDiscountRate, zeroRewardChoices, orderEffect, minimumAcceptableOffer, randomizationGap, reasoningLabel, loadCatalog, loadModel};
     root.EconBenchData = api;
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
 }(typeof globalThis !== 'undefined' ? globalThis : this));

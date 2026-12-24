@@ -31,6 +31,23 @@ def _load_json(path: Path) -> dict[str, Any]:
         return json.load(handle)
 
 
+def _same_metrics(left: Any, right: Any) -> bool:
+    """Compare aggregates, allowing the rounding that differs between computers.
+
+    Curve fits run through numeric libraries that round differently on macOS and
+    Linux. Everything other than a decimal number must match exactly.
+    """
+    if isinstance(left, dict) and isinstance(right, dict):
+        return left.keys() == right.keys() and all(
+            _same_metrics(left[key], right[key]) for key in left
+        )
+    if isinstance(left, list) and isinstance(right, list):
+        return len(left) == len(right) and all(map(_same_metrics, left, right))
+    if isinstance(left, float) and isinstance(right, float):
+        return math.isclose(left, right, rel_tol=1e-6, abs_tol=1e-9)
+    return type(left) is type(right) and left == right
+
+
 @lru_cache(maxsize=1)
 def _validators() -> tuple[Draft202012Validator, Draft202012Validator]:
     schema_dir = PROJECT_ROOT / "schemas"
@@ -723,7 +740,7 @@ def validate_result_pair(
             )
         )
     else:
-        if reproduced != derived_record["aggregate_metrics"]:
+        if not _same_metrics(reproduced, derived_record["aggregate_metrics"]):
             findings.append(
                 ValidationFinding(
                     "aggregate_reproduction",

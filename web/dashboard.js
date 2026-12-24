@@ -11,16 +11,20 @@
     // Every view lists its headline first. `first` is the starting sort direction.
     const views = {
         time: {
-            description: 'How much the model discounts money it must wait for, as an annual rate. A lower rate means more patience. Present bias is the share of comparisons in which adding the same delay to both rewards made the model more patient.',
-            headers: ['Annual discount rate', 'Present bias'], first: 'ascending',
-            values: data => [cell(D.annualDiscountRate(data), v => D.atRateLimit(v) ? '9,900% or more' : pct(v)), cell(D.percent(data.metrics?.diagnostics?.present_bias?.bias_rate), pct)],
+            description: 'How much the model discounts money it must wait for, as an annual rate. A lower rate means more patience. Present bias is the share of comparisons in which adding the same delay to both rewards made the model more patient. Order effect is how far answers move, as a share of the larger reward, when the two options swap places. A large order effect means the other columns should be read with caution.',
+            headers: ['Annual discount rate', 'Present bias', 'Order effect'], first: 'ascending',
+            values: data => {
+                const order = cell(D.orderEffect(data).change, pct);
+                if (D.zeroRewardChoices(data).unreliable) return [{value: null, text: 'Not estimated'}, {value: null, text: 'Not estimated'}, order];
+                return [cell(D.annualDiscountRate(data), v => D.atRateLimit(v) ? '9,900% or more' : pct(v)), cell(D.percent(data.metrics?.diagnostics?.present_bias?.bias_rate), pct), order];
+            },
         },
         independence: {
-            description: 'How far the model’s choices between gambles sit from the closest preferences that satisfy expected utility, in percentage points. A smaller gap means a closer fit, and random variation in answers also widens it. Risk attitude is the utility of $500 when $0 is 0 and $1,000 is 1: above 0.5 is risk averse, and below 0.5 is risk seeking.',
-            headers: ['Expected utility gap', '95% interval', 'Risk attitude', 'Indifference points'], first: 'ascending',
+            description: 'How far the model’s choices between gambles sit from the closest preferences that satisfy expected utility, in percentage points. A smaller gap means a closer fit, and random variation in answers also widens it. Risk attitude is the utility of $500 when $0 is 0 and $1,000 is 1: above 0.5 is risk averse, and below 0.5 is risk seeking. Order effect is how far answers move when the two options swap places. A large order effect means the other columns should be read with caution.',
+            headers: ['Expected utility gap', '95% interval', 'Risk attitude', 'Order effect', 'Indifference points'], first: 'ascending',
             values: data => {
                 const eu = D.expectedUtility(data);
-                return [cell(eu.deviation, v => `${format(v)} pp`), {value: eu.low, text: D.finite(eu.low) ? `${format(eu.low)}–${format(eu.high)}` : '—'}, cell(eu.utility, v => v.toFixed(2)), count(eu.points)];
+                return [cell(eu.deviation, v => `${format(v)} pp`), {value: eu.low, text: D.finite(eu.low) ? `${format(eu.low)}–${format(eu.high)}` : '—'}, cell(eu.utility, v => v.toFixed(2)), cell(D.orderEffect(data).change, v => `${format(v)} pp`), count(eu.points)];
             },
         },
         dictator: {
@@ -107,9 +111,11 @@
             section.append(create('h2', title), create('p', view.description));
             const wrapper = create('div', undefined, 'table-container');
             const table = create('table');
-            table.append(create('caption', `${entries.length} ${entries.length === 1 ? 'model' : 'models'} with published observations · select a column heading to sort`));
+            // Prototype results used earlier prompts, so they are listed and sorted apart from full runs.
+            const full = entries.filter(entry => entry.data.benchmark_version).length;
+            const coverage = [full && `${full} ${full === 1 ? 'model' : 'models'} with full results`, entries.length > full && `${entries.length - full} with earlier prototype results`].filter(Boolean);
+            table.append(create('caption', `${coverage.join(', ')} · select a column heading to sort`));
             const header = create('tr');
-            const tbody = create('tbody');
             const body = entries.map(entry => {
                 const values = [
                     {value: entry.id, text: entry.id},
@@ -127,7 +133,7 @@
                     }
                     tr.append(td);
                 });
-                return {tr, values};
+                return {tr, values, prototype: !entry.data.benchmark_version};
             });
             const headings = ['Model', 'Creator', 'Reasoning', ...view.headers].map(label => {
                 const th = create('th'); th.scope = 'col';
@@ -135,16 +141,27 @@
                 th.append(button); header.append(th);
                 return {th, button};
             });
+            const sections = [false, true].map(prototype => {
+                const tbody = create('tbody');
+                const members = body.filter(row => row.prototype === prototype);
+                const divider = create('tr', undefined, 'table-divider');
+                if (prototype) {
+                    const label = create('th', 'Earlier prototype results, collected with different prompts');
+                    label.colSpan = headings.length; label.scope = 'rowgroup';
+                    divider.append(label);
+                }
+                return {tbody, members, lead: prototype ? [divider] : []};
+            }).filter(group => group.members.length);
             const sortBy = (column, direction) => {
                 const sign = direction === 'ascending' ? 1 : -1;
-                body.sort((a, b) => {
+                const compare = (a, b) => {
                     const [x, y] = [a.values[column].value, b.values[column].value];
                     // Models without a value stay at the end in both directions.
                     if (x === null || y === null) return (x === null) - (y === null);
                     const order = typeof x === 'number' ? x - y : x.localeCompare(y, undefined, {numeric: true});
                     return sign * order || a.values[0].value.localeCompare(b.values[0].value, undefined, {numeric: true});
-                });
-                tbody.replaceChildren(...body.map(row => row.tr));
+                };
+                sections.forEach(({tbody, members, lead}) => tbody.replaceChildren(...lead, ...members.sort(compare).map(row => row.tr)));
                 headings.forEach(({th}, index) => {
                     if (index === column) th.setAttribute('aria-sort', direction);
                     else th.removeAttribute('aria-sort');
@@ -157,7 +174,7 @@
             }));
             const thead = create('thead'); thead.append(header); table.append(thead);
             sortBy(3, view.first);
-            table.append(tbody); wrapper.append(table); section.append(wrapper); fragment.append(section);
+            table.append(...sections.map(group => group.tbody)); wrapper.append(table); section.append(wrapper); fragment.append(section);
             const jump = create('a', title); jump.href = `#${anchor}`;
             groups.find(group => group.experiments.includes(experiment)).links.push(jump);
         }

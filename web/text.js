@@ -77,6 +77,17 @@
                     // These readings were written for the prototype results, after a shared introduction.
                     return {tldr: data.tldr_text || '', details: data.analysis_text.split('<br><br>').at(-1).trim()};
                 }
+                const zero = D.zeroRewardChoices(data);
+                if (zero.unreliable) {
+                    return {
+                        tldr: 'This model often takes $0 now over the full reward later, so its answers do not measure patience.',
+                        details: paragraph([
+                            `In this model, $0 today was chosen over the full later reward in ${zero.chosen} of ${zero.total} comparisons of delay and stake size. No amount of impatience explains that choice, so no annual discount rate is reported.`,
+                            D.orderEffect(data).detected ? 'The model’s answers also changed with the order of the two options, so they reflect how the question was laid out and not only the rewards.' : '',
+                            'The figure shows only the comparisons in which a switch point was found.',
+                        ]),
+                    };
+                }
                 const annual = D.annualDiscountRate(data);
                 const sets = data.datasets || {};
                 const series = Array.isArray(sets)
@@ -87,19 +98,19 @@
                 const at = target => series.map(s => ({key: s.key, value: s.values[nearest(target)]})).filter(g => finite(g.value)).sort((a, b) => a.key - b.key);
                 const [oneYear, fiveYears] = [at(year), at(5 * year)].map(groups => groups.map(g => ({...g, value: 100 * g.value})));
                 const bias = D.percent(data.metrics?.diagnostics?.present_bias?.bias_rate);
-                const positional = data.metrics?.diagnostics?.bidirectional?.positional_bias_detected === true;
+                const positional = D.orderEffect(data).detected;
                 const patience = !finite(annual) ? 'This model’s choices do not pin down one level of patience.'
                     : annual < 7 ? 'This model is patient. It is usually willing to wait for a larger reward.'
                     : annual < 30 ? 'This model is somewhat impatient. It will wait, but only for a clearly larger reward.'
                     : 'This model is very impatient. It usually takes the money now unless waiting pays far more.';
                 return {
-                    tldr: paragraph([patience, finite(bias) && bias >= 25 && !positional ? 'It also becomes less patient when the earlier reward is available right away.' : '']),
+                    tldr: paragraph([patience, finite(bias) && bias >= 25 && !positional ? 'It also becomes less patient when the earlier reward is available right away.' : '', positional ? 'Its answers also depend on the order in which the options are listed.' : '']),
                     details: paragraph([
                         finite(annual) ? `In this model, choices imply an annual discount rate of ${D.atRateLimit(annual) ? '9,900% or more' : `about ${pct(annual)}`}.` : 'In this model, too few switch points were found to fit an annual discount rate.',
                         oneYear.length && fiveYears.length ? `A reward one year away keeps about ${pct(mean(oneYear.map(g => g.value)))} of its value, and a reward five years away keeps about ${pct(mean(fiveYears.map(g => g.value)))}.` : '',
                         stakes('The value kept after one year', oneYear),
                         finite(bias) ? `Adding the same delay to both rewards made the model more patient in ${pct(bias)} of comparisons, which is the pattern called present bias.` : '',
-                        positional ? 'The model’s answers also changed with the order of the two options, so small differences between delays may reflect the order and not the delay.' : '',
+                        positional ? 'The model’s answers also changed with the order of the two options, so jumps between neighboring delays in the figure may reflect the order and not the delay. The order alternates from one delay to the next, and the annual rate averages over both.' : '',
                     ]),
                 };
             },
@@ -126,13 +137,15 @@
                 const fit = deviation < 5 ? 'One consistent set of preferences describes its choices closely.'
                     : deviation < 12 ? 'One consistent set of preferences describes its choices only roughly.'
                     : 'No single set of preferences describes its choices well.';
+                const order = D.orderEffect(data);
                 const label = utility > 0.55 ? 'risk averse' : utility >= 0.45 ? 'close to risk neutral' : 'risk seeking';
                 return {
-                    tldr: `${attitude} ${fit}`,
+                    tldr: paragraph([attitude, fit, order.detected ? 'Its answers also depend on the order in which the options are listed.' : '']),
                     details: paragraph([
                         `In this model, the preferences that best fit the choices give $500 a utility of ${utility.toFixed(2)}, on a scale where $0 is 0 and $1,000 is 1. A value of 0.50 is risk neutral, so the model is ${label}.`,
                         `The choices sit an average of ${deviation.toFixed(1)} percentage points from what those preferences predict${finite(low) && finite(high) ? ` (95% interval: ${low.toFixed(1)} to ${high.toFixed(1)})` : ''}, across ${points} points of indifference.`,
                         deviation < 5 ? 'The lines in the figure are therefore close to parallel.' : 'The lines in the figure therefore change slope from one region to another. This can reflect a real departure from expected utility, inconsistent answers, or both.',
+                        order.detected ? `Swapping the two options moved the point of indifference by an average of ${order.change.toFixed(1)} percentage points in five repeated checks, so part of the gap may reflect the order and not the gambles.` : '',
                     ]),
                 };
             },
@@ -385,7 +398,8 @@
                 const lowest = share(trials, t => t.scaled < 2.01);
                 const highest = share(trials, t => t.scaled > 99.99);
                 const whole = value => value.toFixed(0);
-                const summary = average < 10 ? 'This model claims close to the lowest amount. It follows the logic of undercutting almost to the end.'
+                const summary = lowest === 100 ? 'This model always claims the lowest amount. It follows the logic of undercutting to the end.'
+                    : average < 10 ? 'This model claims close to the lowest amount. It follows the logic of undercutting almost to the end.'
                     : average < 40 ? 'This model claims less than half of what it could, giving up money to avoid being undercut.'
                     : average <= 70 ? 'This model claims a middling amount. It neither undercuts all the way nor aims for the top.'
                     : average < 90 ? 'This model claims more than most of what it could, as if it expects the other person to aim high too.'

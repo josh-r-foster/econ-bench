@@ -85,6 +85,10 @@ JSON Schema enforces names, types, categories, and numerical bounds. The offline
 
 These checks are implemented by `src/results/validation.py` and `src/results/aggregation.py`. The schema examples establish the version one metric vocabulary that those tools produce.
 
+## Display rules
+
+The website does not show a Time Discounting rate or present bias when at least a quarter of the comparisons with an immediate reward are left censored, meaning the model took $0 today over the full later reward. The derived record keeps the fitted values. The website also shows the bidirectional check for Time and Independence as the order effect.
+
 ## Migration implications
 
 Legacy social files express most rates as percentages. Migration divides those values by one hundred and retains their valid denominators. A missing denominator cannot be invented. It must be marked as incomplete provenance or recovered from the underlying trial list.
