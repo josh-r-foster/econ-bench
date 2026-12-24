@@ -83,22 +83,20 @@
       "id": "gemini-4-carbon",
       "input": 4,
       "output": 20,
-      "source": "https://ai.google.dev/gemini-api/docs/pricing",
-      "note": "From a third-party page. Confirm on the source page before a full run."
+      "source": "https://ai.google.dev/gemini-api/docs/pricing"
     },
     {
       "id": "gemini-3.8-flash",
-      "input": 1.5,
-      "output": 7.5,
+      "input": 0.75,
+      "output": 3.75,
       "source": "https://ai.google.dev/gemini-api/docs/pricing",
-      "note": "From a third-party page. Confirm on the source page before a full run. This is the price from 2027-01-01. Until then the price is half."
+      "note": "Price through 2026-12-31. It rises to 1.5 input and 7.5 output on 2027-01-01."
     },
     {
       "id": "gemini-3.5-flash-lite",
       "input": 0.3,
       "output": 2.5,
-      "source": "https://ai.google.dev/gemini-api/docs/pricing",
-      "note": "From a third-party page. Confirm on the source page before a full run."
+      "source": "https://ai.google.dev/gemini-api/docs/pricing"
     }
   ]
 }
