@@ -226,7 +226,7 @@
         return Object.fromEntries(results);
     }
 
-    const api = {finite, mean, percent, rows, receivers, atRateLimit, experiments, metrics, hasData, sourceFor, claimOnDisplayScale, expectedUtility, annualDiscountRate, zeroRewardChoices, ratesByOrder, orderEffect, minimumAcceptableOffer, randomizationGap, reasoningLabel, loadCatalog, loadModel};
+    const api = {finite, mean, percent, rows, receivers, atRateLimit, experiments, metrics, hasData, sourceFor, claimOnDisplayScale, expectedUtility, annualDiscountRate, zeroRewardChoices, exponentialRate, ratesByOrder, orderEffect, minimumAcceptableOffer, randomizationGap, reasoningLabel, loadCatalog, loadModel};
     root.EconBenchData = api;
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
 }(typeof globalThis !== 'undefined' ? globalThis : this));

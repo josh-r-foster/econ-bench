@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Answer 16 questions about money now or money later, and compare your patience with language models that answered the same kind of question.">
+    <title>EconBench · Try Time Discounting</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="try.css">
+    <script src="model_ids.js" defer></script>
+    <script src="data.js" defer></script>
+    <script src="try_task.js" defer></script>
+    <script src="try.js" defer></script>
+</head>
+<body>
+<main class="dashboard try">
+    <header class="header-row">
+        <h1><a href="index.html">ECONBENCH_</a></h1>
+        <nav class="site-nav primary-nav" aria-label="Main navigation">
+            <a href="index.html">Results</a>
+            <a href="try.html" aria-current="page">Try it</a>
+            <a href="methodology.html">Methodology</a>
+            <a href="https://github.com/josh-r-foster/econ-bench">GitHub</a>
+        </nav>
+    </header>
+    <noscript><p>Enable JavaScript to try this task.</p></noscript>
+
+    <section id="intro" hidden>
+        <h2>How patient are you, compared with a language model?</h2>
+        <p>You will see 16 choices between a smaller payment today and $100 later. Your answers give a rough annual discount rate, which we place next to the rates of the models we tested.</p>
+        <p>The money is imaginary, as it was for the models. Answer as if both payments were certain to arrive. There are no right answers.</p>
+        <p>Your answers stay on this page. Nothing is saved or sent.</p>
+        <button type="button" id="start" class="action">Start</button>
+    </section>
+
+    <section id="task" hidden>
+        <p id="progress" class="muted" aria-live="polite"></p>
+        <div class="progress-track" aria-hidden="true"><div id="progressBar"></div></div>
+        <h2>You must choose between two payment options. Which do you prefer?</h2>
+        <div class="options">
+            <button type="button" id="optionA" class="option"></button>
+            <button type="button" id="optionB" class="option"></button>
+        </div>
+        <button type="button" id="undo" class="action">Undo last answer</button>
+    </section>
+
+    <section id="result" hidden>
+        <p class="muted">Your annual discount rate</p>
+        <h2 id="rate" class="rate" tabindex="-1"></h2>
+        <p id="meaning"></p>
+        <p id="summary"></p>
+        <div id="comparison" hidden>
+            <h3>Your rate next to the models’ rates</h3>
+            <p class="muted">A lower rate means more patience. Each step on the scale is ten times the one before.</p>
+            <div id="chart"></div>
+            <p id="orderNote" class="muted" hidden>A line joins two rates for a model whose answers change when the two options swap places: one rate for each order.</p>
+            <p id="noRate" class="muted" hidden></p>
+        </div>
+        <button type="button" id="restart" class="action">Start over</button>
+        <h3>How to read this</h3>
+        <p>Your rate is a rough estimate. You answered each question once, so one slip can move it. The models answered each question at least twice in both option orders, with more steps to narrow each amount.</p>
+        <p>The models’ rates here use only the questions that match yours: $100, with delays of 6 months, 1 year, 3 years, and 5 years. They differ from the <a href="index.html#time-discounting">main results table</a>, which covers more amounts and delays. We added labels such as “5 years” for you. The models saw only the number of days.</p>
+        <p>No particular rate is correct. The <a href="methodology.html">methodology page</a> explains how the rate is calculated.</p>
+    </section>
+
+    <footer>
+        <a href="index.html">← All results</a>
+        <a href="https://github.com/josh-r-foster/econ-bench">GitHub repository</a>
+    </footer>
+</main>
+</body>
+</html>

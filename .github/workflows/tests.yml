@@ -36,7 +36,7 @@ jobs:
         run: python scripts/build_web_catalog.py --check
 
       - name: Test website missing-data handling
-        run: node tests/js/test_web_data.js && node tests/js/test_charts.js
+        run: node tests/js/test_web_data.js && node tests/js/test_charts.js && node tests/js/test_try_task.js
 
       - name: Validate canonical release structure
         run: python scripts/validate_results.py --allow-incomplete
