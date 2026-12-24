@@ -28,7 +28,11 @@ env/
 # Data
 data/raw/
 data/results/
-data/releases/
+# Raw answers are large, and spending ledgers are private. Calculated results
+# in data/releases/*/derived are kept in the repository.
+data/releases/*/raw/
+data/releases/*/batches/
+data/releases/spending/
 *.pkl
 *.pickle
 
