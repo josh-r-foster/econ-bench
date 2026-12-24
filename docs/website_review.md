@@ -18,7 +18,7 @@ Reviewed 2026-10-21 against the live `https://econbench.ai` site and the local s
 
 ## Current published coverage
 
-The website registry has **33 identifiers**, of which **25** have result files. It contains **110 model–experiment pairs** across all eleven experiments. Four models have full results from the release protocol (run `openai-001`): `gpt-6.2-sol`, `gpt-6.1-terra`, `gpt-6-luna`, and `gpt-5.2`. The other 66 pairs are historical prototype observations. The results page lists and sorts the two groups separately.
+The website registry has **33 identifiers**, of which **25** have result files. It contains **110 model–experiment pairs** across all eleven experiments. Four models have full results from the release protocol (run `openai-001`, with the opposite option orders for Time and Independence from `openai-002`): `gpt-6.2-sol`, `gpt-6.1-terra`, `gpt-6-luna`, and `gpt-5.2`. The other 66 pairs are historical prototype observations. The results page lists and sorts the two groups separately.
 
 | Experiment | Full results | Prototype results |
 | --- | ---: | ---: |
@@ -66,7 +66,7 @@ The website registry has **33 identifiers**, of which **25** have result files. 
 ## Remaining work before a complete benchmark release
 
 1. Collect and validate the canonical active release matrix using `config/models.json`, `config/experiments.json`, and `config/release_matrix.json`. Do not treat the historical website registry as the active collection cohort.
-2. The local canonical validator reports **110 required cells missing** with the `openai-001` records in place (10 of 14 active models × 11 experiments). Publish passing canonical raw and derived records, reproduce dashboard projections, and update the public status when that evidence exists. The presentation cleanup does not establish validity of legacy responses or remove past imputation from prototype files.
+2. The local canonical validator reports **110 required cells missing** with these records in place (10 of 14 active models × 11 experiments). Publish passing canonical raw and derived records, reproduce dashboard projections, and update the public status when that evidence exists. The presentation cleanup does not establish validity of legacy responses or remove past imputation from prototype files.
 3. Among prototype results, Public Goods and Matching Pennies have no observations, and Trust, Centipede, and Traveller’s Dilemma each have one model with small samples. Complete collection is required for meaningful broad comparisons.
 4. Audit older model-specific commentary against the canonical observations. It is preserved as exploratory prototype commentary; some narratives infer motives or reasoning levels beyond what observed choices establish.
 5. The Matching Pennies chart separates payoff roles and option orders. Add the Wilson intervals, which the published data already carry, to the chart.

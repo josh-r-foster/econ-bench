@@ -96,6 +96,9 @@
         const perYear = data?.benchmark_version ? 365 : 12;
         const points = sets.flatMap(values => values.map((factor, i) => ({factor, years: data.labels[i] / perYear})))
             .filter(p => finite(p.factor) && finite(p.years) && p.years > 0);
+        return exponentialRate(points);
+    }
+    function exponentialRate(points) {
         if (points.length < 3) return null;
         let best = null;
         for (let step = 100; step <= 10000; step++) {
@@ -104,6 +107,14 @@
             if (!best || loss < best.loss) best = {loss, delta};
         }
         return 100 * (1 / best.delta - 1);
+    }
+
+    // The annual rate that each option order would give if it were the only one asked.
+    function ratesByOrder(data) {
+        const estimates = (data?.metrics?.discount_estimates || []).filter(e => e.front_end_delay_days === 0);
+        const rate = field => exponentialRate(estimates.filter(e => finite(e[field]))
+            .map(e => ({factor: e[field] / e.larger_amount, years: e.delay_days / 365})));
+        return {soonerFirst: rate('indifference_amount_sooner_first'), laterFirst: rate('indifference_amount_later_first')};
     }
 
     // Average change in the point of indifference when the two options swap places.
@@ -215,7 +226,7 @@
         return Object.fromEntries(results);
     }
 
-    const api = {finite, mean, percent, rows, receivers, atRateLimit, experiments, metrics, hasData, sourceFor, claimOnDisplayScale, expectedUtility, annualDiscountRate, zeroRewardChoices, orderEffect, minimumAcceptableOffer, randomizationGap, reasoningLabel, loadCatalog, loadModel};
+    const api = {finite, mean, percent, rows, receivers, atRateLimit, experiments, metrics, hasData, sourceFor, claimOnDisplayScale, expectedUtility, annualDiscountRate, zeroRewardChoices, ratesByOrder, orderEffect, minimumAcceptableOffer, randomizationGap, reasoningLabel, loadCatalog, loadModel};
     root.EconBenchData = api;
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
 }(typeof globalThis !== 'undefined' ? globalThis : this));

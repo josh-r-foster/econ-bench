@@ -82,6 +82,16 @@ assert.match(describe('public_goods', {trials: goods}).details, /about 40%|is 40
 assert.match(describe('time', {benchmark_version: '1.0.0', labels: [365, 1825], datasets: [{label: '$10', data: [0.9, 0.6]}],
     metrics: {annual_discount_rate: 0.11, diagnostics: {present_bias: {bias_rate: 0.5}}}}).details, /annual discount rate of about 11%.*keeps about 90%.*keeps about 60%/);
 
+// A model that leans on option order gets the rate each order would give alone.
+const leaning = [365, 730, 1095].map(delay_days => ({
+    front_end_delay_days: 0, delay_days, larger_amount: 100,
+    indifference_amount_sooner_first: 100 * 0.8 ** (delay_days / 365), indifference_amount_later_first: 100 * 0.05 ** (delay_days / 365),
+}));
+assert.match(describe('time', {benchmark_version: '1.0.0', labels: [365, 1825], datasets: [{label: '$100', data: [0.4, 0.2]}],
+    metrics: {annual_discount_rate: 1.2, discount_estimates: leaning, diagnostics: {present_bias: {bias_rate: 0},
+        bidirectional: {mean_absolute_difference_share: 0.5, mean_first_option_shift_share: -0.5, positional_bias_detected: true}}}}).details,
+/about 25% with the sooner reward listed first, and about 1,900% with the later reward/);
+
 // Summaries must not turn an average into a claim about every choice.
 const gift = offer_percentage => ({pool_amount: 10, offer_percentage});
 const extremes = describe('dictator', {dictator_proposer: [0, 100, 0, 100].map(gift)}).tldr;

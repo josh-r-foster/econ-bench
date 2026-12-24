@@ -94,6 +94,8 @@
                     };
                 }
                 const annual = D.annualDiscountRate(data);
+                const byOrder = D.ratesByOrder(data);
+                const rateText = rate => D.atRateLimit(rate) ? '9,900% or more' : `about ${rate >= 1000 ? `${(Math.round(rate / 100) * 100).toLocaleString('en-US')}%` : pct(rate)}`;
                 const sets = data.datasets || {};
                 const series = Array.isArray(sets)
                     ? sets.map(d => ({key: Number(String(d.label).replace(/\D/g, '')), values: d.data}))
@@ -110,11 +112,13 @@
                 return {
                     tldr: paragraph([patience, finite(bias) && bias >= 25 ? 'It also becomes less patient when the earlier reward is available right away.' : '', orderSummary(D.orderEffect(data))]),
                     details: paragraph([
-                        finite(annual) ? `In this model, choices imply an annual discount rate of ${D.atRateLimit(annual) ? '9,900% or more' : `about ${pct(annual)}`}.` : 'In this model, too few switch points were found to fit an annual discount rate.',
+                        finite(annual) ? `In this model, choices imply an annual discount rate of ${rateText(annual)}.` : 'In this model, too few switch points were found to fit an annual discount rate.',
                         oneYear.length && fiveYears.length ? `A reward one year away keeps about ${pct(mean(oneYear.map(g => g.value)))} of its value, and a reward five years away keeps about ${pct(mean(fiveYears.map(g => g.value)))}.` : '',
                         stakes('The value kept after one year', oneYear),
                         finite(bias) ? `Adding the same delay to both rewards made the model more patient in ${pct(bias)} of comparisons, which is the pattern called present bias.` : '',
                         orderDetails(D.orderEffect(data), 'of the later reward'),
+                        D.orderEffect(data).detected && finite(byOrder.soonerFirst) && finite(byOrder.laterFirst)
+                            ? `The annual rate therefore depends heavily on the order: it is ${rateText(byOrder.soonerFirst)} with the sooner reward listed first, and ${rateText(byOrder.laterFirst)} with the later reward listed first.` : '',
                     ]),
                 };
             },
