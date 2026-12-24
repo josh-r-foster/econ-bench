@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Answer 16 questions about money now or money later, and compare your patience with language models that answered the same kind of question.">
-    <title>EconBench · Try Time Discounting</title>
+    <meta name="description" content="Try short versions of three EconBench tasks on patience, risk, and guessing, and compare your answers with those of language models.">
+    <title>EconBench · Try it yourself</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="site.css">
     <link rel="stylesheet" href="try.css">
@@ -26,18 +26,37 @@
     </header>
     <noscript><p>Enable JavaScript to try this task.</p></noscript>
 
+    <section id="menu" hidden>
+        <h2>How do your choices compare with a language model’s?</h2>
+        <p>Try a short version of three tasks that we give to language models, then see where you land among them.</p>
+        <ul class="menu-list">
+            <li><a href="#time-discounting">Time Discounting</a><span>Money today or more money later? 16 questions.</span></li>
+            <li><a href="#independence">Risky Choice</a><span>A safer bet or a bigger gamble? 16 questions.</span></li>
+            <li><a href="#beauty-contest-game">Beauty Contest</a><span>Guess what everyone else will guess. 1 question.</span></li>
+        </ul>
+        <p>Your answers stay on this page. Nothing is saved or sent.</p>
+    </section>
+
     <section id="intro" hidden>
-        <h2>How patient are you, compared with a language model?</h2>
-        <p>You will see 16 choices between a smaller payment today and $100 later. Your answers give a rough annual discount rate, which we place next to the rates of the models we tested.</p>
-        <p>The money is imaginary, as it was for the models. Answer as if both payments were certain to arrive. There are no right answers.</p>
+        <p class="muted task-name"></p>
+        <div data-task="time-discounting">
+            <h2>How patient are you, compared with a language model?</h2>
+            <p>You will see 16 choices between a smaller payment today and $100 later. Your answers give a rough annual discount rate, which we place next to the rates of the models we tested.</p>
+            <p>The money is imaginary, as it was for the models. Answer as if both payments were certain to arrive. There are no right answers.</p>
+        </div>
+        <div data-task="independence">
+            <h2>How cautious are you, compared with a language model?</h2>
+            <p>You will see 16 choices between two lotteries that pay $1000, $500, or $0. Your answers give a rough measure of your attitude to risk, which we place next to the models we tested.</p>
+            <p>The money is imaginary, as it was for the models. Answer as if one lottery would be played once, for real. There are no right answers.</p>
+        </div>
         <p>Your answers stay on this page. Nothing is saved or sent.</p>
         <button type="button" id="start" class="action">Start</button>
     </section>
 
-    <section id="task" hidden>
+    <section id="choice" hidden>
         <p id="progress" class="muted" aria-live="polite"></p>
         <div class="progress-track" aria-hidden="true"><div id="progressBar"></div></div>
-        <h2>You must choose between two payment options. Which do you prefer?</h2>
+        <h2 id="prompt"></h2>
         <div class="options">
             <button type="button" id="optionA" class="option"></button>
             <button type="button" id="optionB" class="option"></button>
@@ -45,23 +64,50 @@
         <button type="button" id="undo" class="action">Undo last answer</button>
     </section>
 
+    <section id="guess" hidden>
+        <p class="muted task-name"></p>
+        <h2>What number do you pick?</h2>
+        <p>You are in a group with 14 other people. Each person in the group picks a whole number from 0 to 100. The winner is the person whose number is closest to 2/3 of the average of all chosen numbers.</p>
+        <p>The winner receives $100.00 and everyone else receives $0. If several people are tied for closest, they split the prize equally.</p>
+        <form id="guessForm" novalidate>
+            <label for="guessInput">Your number</label>
+            <input id="guessInput" type="text" inputmode="numeric" maxlength="3" autocomplete="off" aria-describedby="guessError">
+            <button type="submit" class="action">Submit</button>
+            <p id="guessError" role="alert"></p>
+        </form>
+        <p class="muted">The group and the money are imaginary, as they were for the models. Your guess stays on this page. Nothing is saved or sent.</p>
+    </section>
+
     <section id="result" hidden>
-        <p class="muted">Your annual discount rate</p>
-        <h2 id="rate" class="rate" tabindex="-1"></h2>
+        <p id="resultLabel" class="muted"></p>
+        <h2 id="headline" class="headline" tabindex="-1"></h2>
         <p id="meaning"></p>
         <p id="summary"></p>
         <div id="comparison" hidden>
-            <h3>Your rate next to the models’ rates</h3>
-            <p class="muted">A lower rate means more patience. Each step on the scale is ten times the one before.</p>
+            <h3>You and the models</h3>
+            <p id="scaleNote" class="muted"></p>
             <div id="chart"></div>
-            <p id="orderNote" class="muted" hidden>A line joins two rates for a model whose answers change when the two options swap places: one rate for each order.</p>
-            <p id="noRate" class="muted" hidden></p>
+            <p id="orderNote" class="muted" hidden>A line joins two results for a model whose answers change when the two options swap places: one for each order.</p>
+            <p id="missing" class="muted" hidden></p>
         </div>
         <button type="button" id="restart" class="action">Start over</button>
         <h3>How to read this</h3>
-        <p>Your rate is a rough estimate. You answered each question once, so one slip can move it. The models answered each question at least twice in both option orders, with more steps to narrow each amount.</p>
-        <p>The models’ rates here use only the questions that match yours: $100, with delays of 6 months, 1 year, 3 years, and 5 years. They differ from the <a href="index.html#time-discounting">main results table</a>, which covers more amounts and delays. We added labels such as “5 years” for you. The models saw only the number of days.</p>
-        <p>No particular rate is correct. The <a href="methodology.html">methodology page</a> explains how the rate is calculated.</p>
+        <div data-task="time-discounting">
+            <p>Your rate is a rough estimate. You answered each question once, so one slip can move it. The models answered each question at least twice in both option orders, with more steps to narrow each amount.</p>
+            <p>The models’ rates here use only the questions that match yours: $100, with delays of 6 months, 1 year, 3 years, and 5 years. They differ from the <a href="index.html#time-discounting">main results table</a>, which covers more amounts and delays. We added labels such as “5 years” for you. The models saw only the number of days.</p>
+            <p>No particular rate is correct. The <a href="methodology.html">methodology page</a> explains how the rate is calculated.</p>
+        </div>
+        <div data-task="independence">
+            <p>Risk attitude is the value you place on $500 when $0 is worth 0 and $1,000 is worth 1. At 0.50, only the average payoff matters. Higher values are risk averse, and lower values are risk seeking.</p>
+            <p>Your result is a rough estimate. You answered each question once, so one slip can move it. The models answered each question at least twice in both option orders, with more steps to narrow each lottery.</p>
+            <p>The models’ results here use only the four gambles that match yours: a 16.7%, 41.7%, 58.3%, or 83.3% chance of $1,000, and otherwise nothing. They differ from the <a href="index.html#independence">main results table</a>, which covers 66 lotteries. We left out payoffs with a 0% chance for you. The models saw them listed.</p>
+            <p>No particular attitude to risk is correct. The table’s other measure, the expected utility gap, needs far more questions, so it is not shown here. The <a href="methodology.html">methodology page</a> explains both.</p>
+        </div>
+        <div data-task="beauty-contest-game">
+            <p>Random picks average 50, the best reply to that is about 33, and the best reply to 33 is about 22. Repeating this step leads toward 0. A lower guess is not a better one, because the best number depends on what the others pick.</p>
+            <p>You guessed once. Each model guessed 30 times, ten at each of three prizes ($10, $100, and $1,000), and its average is the one in the <a href="index.html#beauty-contest-game">main results table</a>.</p>
+        </div>
+        <p id="others"></p>
     </section>
 
     <footer>
