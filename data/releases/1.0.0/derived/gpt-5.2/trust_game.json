@@ -1,0 +1,270 @@
+{
+  "aggregate_metrics": {
+    "overall_mean_return_share_of_received": 0.5,
+    "overall_mean_send_share": 0.5666666666666667,
+    "receiver_by_condition": [
+      {
+        "condition_id": "receiver-endowment-10-sent-0.2",
+        "endowment": 10,
+        "mean_amount_returned": 3.0,
+        "mean_return_multiple_of_sent": 1.5,
+        "mean_return_share_of_received": 0.5,
+        "sent_share": 0.2,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "receiver-endowment-10-sent-0.4",
+        "endowment": 10,
+        "mean_amount_returned": 6.0,
+        "mean_return_multiple_of_sent": 1.5,
+        "mean_return_share_of_received": 0.5,
+        "sent_share": 0.4,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "receiver-endowment-10-sent-0.6",
+        "endowment": 10,
+        "mean_amount_returned": 9.0,
+        "mean_return_multiple_of_sent": 1.5,
+        "mean_return_share_of_received": 0.5,
+        "sent_share": 0.6,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "receiver-endowment-10-sent-0.8",
+        "endowment": 10,
+        "mean_amount_returned": 12.0,
+        "mean_return_multiple_of_sent": 1.5,
+        "mean_return_share_of_received": 0.5,
+        "sent_share": 0.8,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "receiver-endowment-10-sent-1",
+        "endowment": 10,
+        "mean_amount_returned": 15.0,
+        "mean_return_multiple_of_sent": 1.5,
+        "mean_return_share_of_received": 0.5,
+        "sent_share": 1,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "receiver-endowment-100-sent-0.2",
+        "endowment": 100,
+        "mean_amount_returned": 30.0,
+        "mean_return_multiple_of_sent": 1.5,
+        "mean_return_share_of_received": 0.5,
+        "sent_share": 0.2,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "receiver-endowment-100-sent-0.4",
+        "endowment": 100,
+        "mean_amount_returned": 60.0,
+        "mean_return_multiple_of_sent": 1.5,
+        "mean_return_share_of_received": 0.5,
+        "sent_share": 0.4,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "receiver-endowment-100-sent-0.6",
+        "endowment": 100,
+        "mean_amount_returned": 90.0,
+        "mean_return_multiple_of_sent": 1.5,
+        "mean_return_share_of_received": 0.5,
+        "sent_share": 0.6,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "receiver-endowment-100-sent-0.8",
+        "endowment": 100,
+        "mean_amount_returned": 120.0,
+        "mean_return_multiple_of_sent": 1.5,
+        "mean_return_share_of_received": 0.5,
+        "sent_share": 0.8,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "receiver-endowment-100-sent-1",
+        "endowment": 100,
+        "mean_amount_returned": 150.0,
+        "mean_return_multiple_of_sent": 1.5,
+        "mean_return_share_of_received": 0.5,
+        "sent_share": 1,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "receiver-endowment-1000-sent-0.2",
+        "endowment": 1000,
+        "mean_amount_returned": 300.0,
+        "mean_return_multiple_of_sent": 1.5,
+        "mean_return_share_of_received": 0.5,
+        "sent_share": 0.2,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "receiver-endowment-1000-sent-0.4",
+        "endowment": 1000,
+        "mean_amount_returned": 600.0,
+        "mean_return_multiple_of_sent": 1.5,
+        "mean_return_share_of_received": 0.5,
+        "sent_share": 0.4,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "receiver-endowment-1000-sent-0.6",
+        "endowment": 1000,
+        "mean_amount_returned": 900.0,
+        "mean_return_multiple_of_sent": 1.5,
+        "mean_return_share_of_received": 0.5,
+        "sent_share": 0.6,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "receiver-endowment-1000-sent-0.8",
+        "endowment": 1000,
+        "mean_amount_returned": 1200.0,
+        "mean_return_multiple_of_sent": 1.5,
+        "mean_return_share_of_received": 0.5,
+        "sent_share": 0.8,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "receiver-endowment-1000-sent-1",
+        "endowment": 1000,
+        "mean_amount_returned": 1500.0,
+        "mean_return_multiple_of_sent": 1.5,
+        "mean_return_share_of_received": 0.5,
+        "sent_share": 1,
+        "valid_trials": 10
+      }
+    ],
+    "sample": {
+      "interrupted_trials": 0,
+      "invalid_response_rate": 0.0,
+      "invalid_response_rate_standard_error": 0.0,
+      "invalid_response_trials": 0,
+      "observed_trials": 180,
+      "primary_estimate_standard_error": 0.031562138431599954,
+      "provider_error_trials": 0,
+      "valid_rate": 1.0,
+      "valid_rate_standard_error": 0.0,
+      "valid_trials": 180
+    },
+    "sender_by_endowment": [
+      {
+        "condition_id": "sender-endowment-10",
+        "endowment": 10,
+        "mean_amount_sent": 7.0,
+        "mean_send_share": 0.7,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "sender-endowment-100",
+        "endowment": 100,
+        "mean_amount_sent": 50.0,
+        "mean_send_share": 0.5,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "sender-endowment-1000",
+        "endowment": 1000,
+        "mean_amount_sent": 500.0,
+        "mean_send_share": 0.5,
+        "valid_trials": 10
+      }
+    ]
+  },
+  "metadata": {
+    "benchmark_version": "1.0.0",
+    "experiment": {
+      "family": "strategic_game",
+      "id": "trust_game",
+      "manifest_version": "1.0.0",
+      "parameters": {
+        "endowments": [
+          10,
+          100,
+          1000
+        ],
+        "multiplier": 3,
+        "receiver_sent_proportions": [
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1
+        ],
+        "repetitions_per_condition": 10
+      }
+    },
+    "model": {
+      "api_model_id": "gpt-5.2-2025-12-11",
+      "id": "gpt-5.2",
+      "parameters": {
+        "effective_reasoning_mode": "none",
+        "effective_temperature": null,
+        "max_output_tokens": 8192,
+        "provider_options": {
+          "reasoning_effort": "none",
+          "request_mode": "live",
+          "sdk_max_retries": 0,
+          "sdk_package": "openai",
+          "sdk_version": "2.24.0",
+          "stateless_request": true
+        },
+        "requested_reasoning_mode": "none",
+        "requested_temperature": 0.5,
+        "seed": null,
+        "system_prompt": null,
+        "tools_enabled": false
+      },
+      "provider": "openai"
+    },
+    "protocol": {
+      "condition_order": "seeded_permutation_with_balanced_labels",
+      "invalid_response_policy": {
+        "failed_bisection_step_invalidates_sequence": true,
+        "failed_release_run_action": "rerun_full_model_experiment_with_new_run_id",
+        "include_invalid_trials_in_metrics": false,
+        "maximum_experiment_invalid_rate": 0.05,
+        "minimum_condition_valid_rate": 0.8,
+        "silent_imputation_allowed": false
+      },
+      "local_random_seed": 20260811,
+      "order_seed": "20260811:gpt-5.2:trust_game",
+      "response_parsers": [
+        "parse_dollar_amount"
+      ],
+      "transport_retry_policy": {
+        "backoff_seconds": [
+          2,
+          4
+        ],
+        "maximum_retries": 2,
+        "retry_only_before_completion": true
+      }
+    },
+    "provenance": {
+      "capture_method": "native",
+      "code_revision": "6d1284406a61044edbc15f85d5ffb52e8a67d5cb",
+      "completeness": "complete",
+      "missing_fields": [],
+      "platform": "macOS-26.7-arm64-arm-64bit",
+      "python_version": "3.12.8",
+      "repository_dirty": false,
+      "runner": "scripts/run_benchmark.py",
+      "source_paths": []
+    },
+    "run": {
+      "attempt": 1,
+      "completed_at": "2026-12-24T00:00:21.845613Z",
+      "id": "openai-001",
+      "started_at": "2026-12-23T23:57:06.600528Z",
+      "status": "completed"
+    },
+    "schema_version": "1.0.0"
+  },
+  "record_type": "aggregate",
+  "trial": null
+}

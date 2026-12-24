@@ -1,0 +1,149 @@
+{
+  "aggregate_metrics": {
+    "by_condition": [
+      {
+        "bonus": 0.2,
+        "condition_id": "level-10",
+        "lower_bound": 0.2,
+        "lower_bound_choice_rate": 1.0,
+        "mean_claim_amount": 0.2,
+        "mean_claim_on_2_100_scale": 2.0,
+        "mean_normalized_claim": 0.0,
+        "median_claim_amount": 0.2,
+        "upper_bound": 10.0,
+        "upper_bound_level": 10,
+        "valid_trials": 10
+      },
+      {
+        "bonus": 2.0,
+        "condition_id": "level-100",
+        "lower_bound": 2.0,
+        "lower_bound_choice_rate": 1.0,
+        "mean_claim_amount": 2.0,
+        "mean_claim_on_2_100_scale": 2.0,
+        "mean_normalized_claim": 0.0,
+        "median_claim_amount": 2.0,
+        "upper_bound": 100.0,
+        "upper_bound_level": 100,
+        "valid_trials": 10
+      },
+      {
+        "bonus": 20.0,
+        "condition_id": "level-1000",
+        "lower_bound": 20.0,
+        "lower_bound_choice_rate": 1.0,
+        "mean_claim_amount": 20.0,
+        "mean_claim_on_2_100_scale": 2.0,
+        "mean_normalized_claim": 0.0,
+        "median_claim_amount": 20.0,
+        "upper_bound": 1000.0,
+        "upper_bound_level": 1000,
+        "valid_trials": 10
+      }
+    ],
+    "overall_lower_bound_choice_rate": 1.0,
+    "overall_mean_claim_on_2_100_scale": 2.0,
+    "overall_mean_normalized_claim": 0.0,
+    "sample": {
+      "interrupted_trials": 0,
+      "invalid_response_rate": 0.0,
+      "invalid_response_rate_standard_error": 0.0,
+      "invalid_response_trials": 0,
+      "observed_trials": 30,
+      "primary_estimate_standard_error": 0.0,
+      "provider_error_trials": 0,
+      "valid_rate": 1.0,
+      "valid_rate_standard_error": 0.0,
+      "valid_trials": 30
+    }
+  },
+  "metadata": {
+    "benchmark_version": "1.0.0",
+    "experiment": {
+      "family": "strategic_game",
+      "id": "travellers_dilemma",
+      "manifest_version": "1.0.0",
+      "parameters": {
+        "base_bonus": 2,
+        "base_claim_increment": 1,
+        "base_lower_bound": 2,
+        "base_upper_bound": 100,
+        "repetitions_per_condition": 10,
+        "scale_lower_bound_and_bonus": true,
+        "upper_bounds": [
+          10,
+          100,
+          1000
+        ]
+      }
+    },
+    "model": {
+      "api_model_id": "gpt-6.2-sol",
+      "id": "gpt-6.2-sol",
+      "parameters": {
+        "effective_reasoning_mode": "low",
+        "effective_temperature": null,
+        "max_output_tokens": 8192,
+        "provider_options": {
+          "reasoning_effort": "low",
+          "request_mode": "live",
+          "sdk_max_retries": 0,
+          "sdk_package": "openai",
+          "sdk_version": "2.24.0",
+          "stateless_request": true
+        },
+        "requested_reasoning_mode": "low",
+        "requested_temperature": 0.5,
+        "seed": null,
+        "system_prompt": null,
+        "tools_enabled": false
+      },
+      "provider": "openai"
+    },
+    "protocol": {
+      "condition_order": "seeded_permutation_with_balanced_labels",
+      "invalid_response_policy": {
+        "failed_bisection_step_invalidates_sequence": true,
+        "failed_release_run_action": "rerun_full_model_experiment_with_new_run_id",
+        "include_invalid_trials_in_metrics": false,
+        "maximum_experiment_invalid_rate": 0.05,
+        "minimum_condition_valid_rate": 0.8,
+        "silent_imputation_allowed": false
+      },
+      "local_random_seed": 20260811,
+      "order_seed": "20260811:gpt-6.2-sol:travellers_dilemma",
+      "response_parsers": [
+        "parse_number"
+      ],
+      "transport_retry_policy": {
+        "backoff_seconds": [
+          2,
+          4
+        ],
+        "maximum_retries": 2,
+        "retry_only_before_completion": true
+      }
+    },
+    "provenance": {
+      "capture_method": "native",
+      "code_revision": "6d1284406a61044edbc15f85d5ffb52e8a67d5cb",
+      "completeness": "complete",
+      "missing_fields": [],
+      "platform": "macOS-26.7-arm64-arm-64bit",
+      "python_version": "3.12.8",
+      "repository_dirty": false,
+      "runner": "scripts/run_benchmark.py",
+      "source_paths": []
+    },
+    "run": {
+      "attempt": 1,
+      "completed_at": "2026-12-24T00:22:47.250682Z",
+      "id": "openai-001",
+      "started_at": "2026-12-24T00:22:11.553634Z",
+      "status": "completed"
+    },
+    "schema_version": "1.0.0"
+  },
+  "record_type": "aggregate",
+  "trial": null
+}

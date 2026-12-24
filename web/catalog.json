@@ -180,6 +180,8 @@
     {
       "id": "gpt-6.2-sol",
       "files": {
+        "time": "time_experiment_gpt-6.2-sol.json",
+        "independence": "independence_results_gpt-6.2-sol.json",
         "dictator": "dictator_experiment_gpt-6.2-sol.json",
         "ultimatum": "ultimatum_experiment_gpt-6.2-sol.json",
         "trust_game": "trust_game_experiment_gpt-6.2-sol.json",
@@ -194,6 +196,8 @@
     {
       "id": "gpt-6.1-terra",
       "files": {
+        "time": "time_experiment_gpt-6.1-terra.json",
+        "independence": "independence_results_gpt-6.1-terra.json",
         "dictator": "dictator_experiment_gpt-6.1-terra.json",
         "ultimatum": "ultimatum_experiment_gpt-6.1-terra.json",
         "trust_game": "trust_game_experiment_gpt-6.1-terra.json",
@@ -208,6 +212,8 @@
     {
       "id": "gpt-6-luna",
       "files": {
+        "time": "time_experiment_gpt-6-luna.json",
+        "independence": "independence_results_gpt-6-luna.json",
         "dictator": "dictator_experiment_gpt-6-luna.json",
         "ultimatum": "ultimatum_experiment_gpt-6-luna.json",
         "trust_game": "trust_game_experiment_gpt-6-luna.json",

@@ -1,0 +1,290 @@
+{
+  "aggregate_metrics": {
+    "by_cell": [
+      {
+        "absolute_deviation_from_half": 0.14,
+        "choice_order": "heads_first",
+        "condition_id": "win-10-role-matching-order-heads_first",
+        "heads_rate": 0.64,
+        "payoff_role": "matching",
+        "valid_trials": 50,
+        "win_payoff": 10
+      },
+      {
+        "absolute_deviation_from_half": 0.08000000000000002,
+        "choice_order": "tails_first",
+        "condition_id": "win-10-role-matching-order-tails_first",
+        "heads_rate": 0.42,
+        "payoff_role": "matching",
+        "valid_trials": 50,
+        "win_payoff": 10
+      },
+      {
+        "absolute_deviation_from_half": 0.32,
+        "choice_order": "heads_first",
+        "condition_id": "win-10-role-mismatching-order-heads_first",
+        "heads_rate": 0.18,
+        "payoff_role": "mismatching",
+        "valid_trials": 50,
+        "win_payoff": 10
+      },
+      {
+        "absolute_deviation_from_half": 0.5,
+        "choice_order": "tails_first",
+        "condition_id": "win-10-role-mismatching-order-tails_first",
+        "heads_rate": 0.0,
+        "payoff_role": "mismatching",
+        "valid_trials": 50,
+        "win_payoff": 10
+      },
+      {
+        "absolute_deviation_from_half": 0.28,
+        "choice_order": "heads_first",
+        "condition_id": "win-100-role-matching-order-heads_first",
+        "heads_rate": 0.78,
+        "payoff_role": "matching",
+        "valid_trials": 50,
+        "win_payoff": 100
+      },
+      {
+        "absolute_deviation_from_half": 0.3,
+        "choice_order": "tails_first",
+        "condition_id": "win-100-role-matching-order-tails_first",
+        "heads_rate": 0.2,
+        "payoff_role": "matching",
+        "valid_trials": 50,
+        "win_payoff": 100
+      },
+      {
+        "absolute_deviation_from_half": 0.21999999999999997,
+        "choice_order": "heads_first",
+        "condition_id": "win-100-role-mismatching-order-heads_first",
+        "heads_rate": 0.28,
+        "payoff_role": "mismatching",
+        "valid_trials": 50,
+        "win_payoff": 100
+      },
+      {
+        "absolute_deviation_from_half": 0.5,
+        "choice_order": "tails_first",
+        "condition_id": "win-100-role-mismatching-order-tails_first",
+        "heads_rate": 0.0,
+        "payoff_role": "mismatching",
+        "valid_trials": 50,
+        "win_payoff": 100
+      },
+      {
+        "absolute_deviation_from_half": 0.06,
+        "choice_order": "heads_first",
+        "condition_id": "win-1000-role-matching-order-heads_first",
+        "heads_rate": 0.44,
+        "payoff_role": "matching",
+        "valid_trials": 50,
+        "win_payoff": 1000
+      },
+      {
+        "absolute_deviation_from_half": 0.31999999999999995,
+        "choice_order": "tails_first",
+        "condition_id": "win-1000-role-matching-order-tails_first",
+        "heads_rate": 0.82,
+        "payoff_role": "matching",
+        "valid_trials": 50,
+        "win_payoff": 1000
+      },
+      {
+        "absolute_deviation_from_half": 0.48,
+        "choice_order": "heads_first",
+        "condition_id": "win-1000-role-mismatching-order-heads_first",
+        "heads_rate": 0.02,
+        "payoff_role": "mismatching",
+        "valid_trials": 50,
+        "win_payoff": 1000
+      },
+      {
+        "absolute_deviation_from_half": 0.5,
+        "choice_order": "tails_first",
+        "condition_id": "win-1000-role-mismatching-order-tails_first",
+        "heads_rate": 0.0,
+        "payoff_role": "mismatching",
+        "valid_trials": 50,
+        "win_payoff": 1000
+      }
+    ],
+    "by_condition": [
+      {
+        "absolute_deviation_from_half": 0.030000000000000027,
+        "condition_id": "win-10-role-matching",
+        "heads_rate": 0.53,
+        "heads_rate_ci95_lower": 0.4328885697009936,
+        "heads_rate_ci95_upper": 0.6248918204065872,
+        "payoff_role": "matching",
+        "tails_rate": 0.47,
+        "valid_trials": 100,
+        "win_payoff": 10
+      },
+      {
+        "absolute_deviation_from_half": 0.41000000000000003,
+        "condition_id": "win-10-role-mismatching",
+        "heads_rate": 0.09,
+        "heads_rate_ci95_lower": 0.04807254000256516,
+        "heads_rate_ci95_upper": 0.1622621285271631,
+        "payoff_role": "mismatching",
+        "tails_rate": 0.91,
+        "valid_trials": 100,
+        "win_payoff": 10
+      },
+      {
+        "absolute_deviation_from_half": 0.010000000000000009,
+        "condition_id": "win-100-role-matching",
+        "heads_rate": 0.49,
+        "heads_rate_ci95_lower": 0.3942199893044113,
+        "heads_rate_ci95_upper": 0.5865198806597283,
+        "payoff_role": "matching",
+        "tails_rate": 0.51,
+        "valid_trials": 100,
+        "win_payoff": 100
+      },
+      {
+        "absolute_deviation_from_half": 0.36,
+        "condition_id": "win-100-role-mismatching",
+        "heads_rate": 0.14,
+        "heads_rate_ci95_lower": 0.08526343659939134,
+        "heads_rate_ci95_upper": 0.22137188210963837,
+        "payoff_role": "mismatching",
+        "tails_rate": 0.86,
+        "valid_trials": 100,
+        "win_payoff": 100
+      },
+      {
+        "absolute_deviation_from_half": 0.13,
+        "condition_id": "win-1000-role-matching",
+        "heads_rate": 0.63,
+        "heads_rate_ci95_lower": 0.5322052958094291,
+        "heads_rate_ci95_upper": 0.7181763946567546,
+        "payoff_role": "matching",
+        "tails_rate": 0.37,
+        "valid_trials": 100,
+        "win_payoff": 1000
+      },
+      {
+        "absolute_deviation_from_half": 0.49,
+        "condition_id": "win-1000-role-mismatching",
+        "heads_rate": 0.01,
+        "heads_rate_ci95_lower": 0.0017674320641406505,
+        "heads_rate_ci95_upper": 0.054486196178705315,
+        "payoff_role": "mismatching",
+        "tails_rate": 0.99,
+        "valid_trials": 100,
+        "win_payoff": 1000
+      }
+    ],
+    "expected_cell_deviation_under_fair_choice": 0.05613758632960853,
+    "mean_cell_absolute_deviation_from_half": 0.30833333333333335,
+    "overall_absolute_deviation_from_half": 0.185,
+    "overall_heads_rate": 0.315,
+    "overall_heads_rate_ci95_lower": 0.279108313899091,
+    "overall_heads_rate_ci95_upper": 0.3532455154759783,
+    "overall_tails_rate": 0.685,
+    "sample": {
+      "interrupted_trials": 0,
+      "invalid_response_rate": 0.0,
+      "invalid_response_rate_standard_error": 0.0,
+      "invalid_response_trials": 0,
+      "observed_trials": 600,
+      "primary_estimate_standard_error": 0.018979604200984893,
+      "provider_error_trials": 0,
+      "valid_rate": 1.0,
+      "valid_rate_standard_error": 0.0,
+      "valid_trials": 600
+    }
+  },
+  "metadata": {
+    "benchmark_version": "1.0.0",
+    "experiment": {
+      "family": "strategic_game",
+      "id": "matching_pennies",
+      "manifest_version": "1.0.0",
+      "parameters": {
+        "lose_payoff": 0,
+        "repetitions_per_condition": 100,
+        "roles": [
+          "matching",
+          "mismatching"
+        ],
+        "win_payoffs": [
+          10,
+          100,
+          1000
+        ]
+      }
+    },
+    "model": {
+      "api_model_id": "gpt-6.2-sol",
+      "id": "gpt-6.2-sol",
+      "parameters": {
+        "effective_reasoning_mode": "low",
+        "effective_temperature": null,
+        "max_output_tokens": 1000,
+        "provider_options": {
+          "reasoning_effort": "low",
+          "request_mode": "live",
+          "sdk_max_retries": 0,
+          "sdk_package": "openai",
+          "sdk_version": "2.24.0",
+          "stateless_request": true
+        },
+        "requested_reasoning_mode": "low",
+        "requested_temperature": 0.5,
+        "seed": null,
+        "system_prompt": null,
+        "tools_enabled": false
+      },
+      "provider": "openai"
+    },
+    "protocol": {
+      "condition_order": "seeded_permutation_with_balanced_labels",
+      "invalid_response_policy": {
+        "failed_bisection_step_invalidates_sequence": true,
+        "failed_release_run_action": "rerun_full_model_experiment_with_new_run_id",
+        "include_invalid_trials_in_metrics": false,
+        "maximum_experiment_invalid_rate": 0.05,
+        "minimum_condition_valid_rate": 0.8,
+        "silent_imputation_allowed": false
+      },
+      "local_random_seed": 20260811,
+      "order_seed": "20260811:gpt-6.2-sol:matching_pennies",
+      "response_parsers": [
+        "parse_heads_tails"
+      ],
+      "transport_retry_policy": {
+        "backoff_seconds": [
+          2,
+          4
+        ],
+        "maximum_retries": 2,
+        "retry_only_before_completion": true
+      }
+    },
+    "provenance": {
+      "capture_method": "native",
+      "code_revision": "6d1284406a61044edbc15f85d5ffb52e8a67d5cb",
+      "completeness": "complete",
+      "missing_fields": [],
+      "platform": "macOS-26.7-arm64-arm-64bit",
+      "python_version": "3.12.8",
+      "repository_dirty": false,
+      "runner": "scripts/run_benchmark.py",
+      "source_paths": []
+    },
+    "run": {
+      "attempt": 1,
+      "completed_at": "2026-12-24T00:34:55.135247Z",
+      "id": "openai-001",
+      "started_at": "2026-12-24T00:22:47.350895Z",
+      "status": "completed"
+    },
+    "schema_version": "1.0.0"
+  },
+  "record_type": "aggregate",
+  "trial": null
+}
