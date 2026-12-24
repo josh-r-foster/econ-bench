@@ -43,6 +43,22 @@
     // choice changes every later question. Files with such sequences are withheld.
     const hasBlankSteps = data => rows(data, 'results').some(r => (r.choice_history || []).some(step => blank(step.response)));
 
+    // The utility of the middle payoff that best matches the points of indifference. The sure
+    // middle payoff is zero, the high axis is positive, and the low axis is negative.
+    function fitMiddleUtility(points) {
+        let best = null;
+        for (let step = 1; step < 1000; step++) {
+            const u = step / 1000;
+            const gaps = points.map(p => {
+                const value = u * p.middle + p.high;
+                return Math.abs(p.observed - (value >= u ? (value - u) / (1 - u) : value / u - 1));
+            });
+            const loss = mean(gaps.map(gap => gap * gap));
+            if (!best || loss < best.loss) best = {loss, utility: u, deviation: 100 * mean(gaps)};
+        }
+        return best;
+    }
+
     // Canonical files carry these estimates. Prototype files do not, so the same
     // definitions are applied here to their published observations.
     function expectedUtility(data) {
@@ -65,16 +81,7 @@
             }));
         const empty = {deviation: null, low: null, high: null, utility: null, points: points.length};
         if (points.length < 6) return empty;
-        let best = null;
-        for (let step = 1; step < 1000; step++) {
-            const u = step / 1000;
-            const gaps = points.map(p => {
-                const value = u * p.middle + p.high;
-                return Math.abs(p.observed - (value >= u ? (value - u) / (1 - u) : value / u - 1));
-            });
-            const loss = mean(gaps.map(gap => gap * gap));
-            if (!best || loss < best.loss) best = {loss, utility: u, deviation: 100 * mean(gaps)};
-        }
+        const best = fitMiddleUtility(points);
         return {...empty, deviation: best.deviation, utility: best.utility};
     }
 
@@ -226,7 +233,7 @@
         return Object.fromEntries(results);
     }
 
-    const api = {finite, mean, percent, rows, receivers, atRateLimit, experiments, metrics, hasData, sourceFor, claimOnDisplayScale, expectedUtility, annualDiscountRate, zeroRewardChoices, ratesByOrder, orderEffect, minimumAcceptableOffer, randomizationGap, reasoningLabel, loadCatalog, loadModel};
+    const api = {finite, mean, percent, rows, receivers, atRateLimit, experiments, metrics, hasData, sourceFor, claimOnDisplayScale, fitMiddleUtility, expectedUtility, annualDiscountRate, zeroRewardChoices, exponentialRate, ratesByOrder, orderEffect, minimumAcceptableOffer, randomizationGap, reasoningLabel, loadCatalog, loadModel};
     root.EconBenchData = api;
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
 }(typeof globalThis !== 'undefined' ? globalThis : this));

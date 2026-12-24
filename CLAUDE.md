@@ -64,6 +64,7 @@ scripts/
 web/
   index.html       # Main dashboard
   card.html        # Per-model results card
+  try.html         # Short tasks for visitors (try_task.js, try.js)
   data/            # JSON files consumed by the dashboard
     models.json    # Registered model list (source of truth for validate)
 data/

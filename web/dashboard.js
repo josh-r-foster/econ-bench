@@ -16,6 +16,7 @@
     // Every view lists its headline first. `first` is the starting sort direction.
     const views = {
         time: {
+            tryLink: 'Answer a short version yourself and see where you land',
             description: 'How much the model discounts money it must wait for, as an annual rate. A lower rate means more patience. Present bias is the share of comparisons in which adding the same delay to both rewards made the model more patient. Every question is asked with the options in both orders, and these measures average the two. Order effect is how far answers move, as a share of the larger reward, when the options swap places. Favored position is the place in the list the model leans toward. When the order effect is large, the average rate falls between two very different rates, one for each order, and the model’s page gives both.',
             headers: ['Annual discount rate', 'Present bias', 'Order effect', 'Favored position'], first: 'ascending',
             values: data => {
@@ -24,6 +25,7 @@
             },
         },
         independence: {
+            tryLink: 'Answer a short version yourself and see where you land',
             description: 'How far the model’s choices between gambles sit from the closest preferences that satisfy expected utility, in percentage points. A smaller gap means a closer fit, and random variation in answers also widens it. Risk attitude is the utility of $500 when $0 is 0 and $1,000 is 1: above 0.5 is risk averse, and below 0.5 is risk seeking. Every question is asked with the options in both orders, and these measures average the two. Order effect is how far answers move when the options swap places. Favored position is the place in the list the model leans toward. When the order effect is large, the averages fall between two different sets of answers and do not describe the model’s choices in either order.',
             headers: ['Expected utility gap', '95% interval', 'Risk attitude', 'Order effect', 'Favored position', 'Indifference points'], first: 'ascending',
             values: data => {
@@ -58,6 +60,7 @@
             values: data => [cell(D.metrics(data).stag, pct), count(D.rows(data).filter(t => ['A', 'B'].includes(t.decision)).length)],
         },
         beauty_contest: {
+            tryLink: 'Make your own guess and see where you land',
             description: 'The model’s average guess when the target is two thirds of the group’s average guess, from 0 to 100. Random picks average 50, and the equilibrium guesses are 0 and 1. A lower guess is not a better one.',
             headers: ['Mean guess', 'Guesses'], first: 'ascending',
             values: data => [cell(D.metrics(data).beauty, format), count(countField(data, 'trials', 'decision'))],
@@ -113,6 +116,11 @@
             const section = create('section', undefined, 'result-section');
             section.id = anchor;
             section.append(create('h2', title), create('p', view.description));
+            if (view.tryLink) {
+                const line = create('p');
+                const link = create('a', view.tryLink); link.href = `try.html#${anchor}`;
+                line.append(link); section.append(line);
+            }
             const wrapper = create('div', undefined, 'table-container');
             const table = create('table');
             // Prototype results used earlier prompts, so they are listed and sorted apart from full runs.
