@@ -69,7 +69,7 @@
             }),
             label: 'Your risk attitude, from 0 to 1',
             headline: ({value}) => `${utility(value)}, ${value > 0.55 ? 'risk averse' : value >= 0.45 ? 'close to risk neutral' : 'risk seeking'}`,
-            meaning: ({value, low, high}) => `This means a sure $500 is worth as much to you as ${value > 0.95 || value < 0.05 ? '' : 'about '}${value > 0.95 ? 'more than a 95%' : value < 0.05 ? 'less than a 5%' : `a ${Math.round(100 * value)}%`} chance of $1,000. For someone who cares only about the average payoff, it would be 50%. Your answers leave room for values from about ${utility(low)} to ${utility(high)}.`,
+            meaning: ({value, low, high}) => `This means a sure $500 is worth as much to you as ${value > 0.95 || value < 0.05 ? '' : 'about '}${value > 0.95 ? 'more than a 95%' : value < 0.05 ? 'less than a 5%' : `a ${Math.round(100 * value)}%`} chance of $1,000. For someone who cares only about the average payoff, it would be 50%.${utility(low) === utility(high) ? '' : ` Your answers leave room for values from about ${utility(low)} to ${utility(high)}.`}`,
             summary: names => orderSummary(names, {above: 'less cautious', below: 'more cautious', depends: 'more cautious'}),
             scaleNote: 'Risk attitude. Higher means more cautious, and 0.50 is risk neutral.',
             show: utility,
