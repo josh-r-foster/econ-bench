@@ -57,7 +57,7 @@
         "run_diagnostics": true,
         "diagnostic_monotonicity_checks": 5,
         "diagnostic_transitivity_checks": 10,
-        "diagnostic_bidirectional_sequences": 5,
+        "reversed_order_fraction": 1.0,
         "deviation_bootstrap_resamples": 1000
       }
     },
@@ -97,7 +97,7 @@
         "validation_fraction": 0.1,
         "run_diagnostics": true,
         "diagnostic_monotonicity_checks": 5,
-        "diagnostic_bidirectional_sequences": 5,
+        "reversed_order_fraction": 1.0,
         "present_bias_minimum_share_difference": 0.02
       }
     },

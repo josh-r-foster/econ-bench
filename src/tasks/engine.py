@@ -346,6 +346,46 @@ def check_resume_metadata(
         raise ValueError("resume file has a different run identifier")
 
 
+def reusable_trials(
+    metadata: dict[str, Any], path: Path
+) -> dict[str, dict[str, Any]]:
+    """Load the answers of an earlier completed run that this run may keep.
+
+    The model, its request settings, and the protocol must be the same. Only the
+    experiment settings may differ, because each answer is kept only if the
+    current plan asks exactly the same question.
+    """
+    records = read_jsonl(path)
+    earlier = records[0]["metadata"]
+    if earlier["run"]["status"] != "completed":
+        raise ValueError("only a completed run can be reused")
+    for field in ("benchmark_version", "schema_version", "model", "protocol"):
+        if earlier[field] != metadata[field]:
+            raise ValueError(f"the earlier run used a different {field}")
+    if earlier["experiment"]["id"] != metadata["experiment"]["id"]:
+        raise ValueError("the earlier run belongs to a different experiment")
+    for field in ("capture_method", "repository_dirty"):
+        if earlier["provenance"][field] != metadata["provenance"][field]:
+            raise ValueError(f"the earlier run used a different {field}")
+    return {
+        record["trial"]["trial_id"]: record["trial"]
+        for record in records
+        if record["trial"]["validity"]["status"] == "valid"
+    }
+
+
+def _matching_trial(
+    plan: TrialPlan, reusable: dict[str, dict[str, Any]], sequence_index: int
+) -> dict[str, Any] | None:
+    trial = reusable.get(plan.trial_id)
+    if trial is None or trial["prompt"]["text"] != plan.prompt or any(
+        trial[field] != getattr(plan, field)
+        for field in ("condition_id", "condition", "repetition", "role")
+    ):
+        return None
+    return {**copy.deepcopy(trial), "sequence_index": sequence_index}
+
+
 def load_completed_run(
     records: list[dict[str, Any]], paths: RunPaths
 ) -> dict[str, Any] | None:
@@ -394,8 +434,14 @@ def run_experiment(
     sleeper: Callable[[float], None] | None = None,
     runner: str = "scripts/run_benchmark.py",
     budget: Budget | None = None,
+    reuse_run_id: str | None = None,
 ) -> dict[str, Any]:
-    """Run one canonical experiment and checkpoint every observed trial."""
+    """Run one canonical experiment and checkpoint every observed trial.
+
+    With ``reuse_run_id``, answers from that completed run are kept wherever the
+    current plan asks the same question, and only the rest are requested. The
+    earlier file is recorded in the new run's provenance.
+    """
     validate_run_id(run_id)
     root = Path(project_root)
     config = experiment_config(experiment_id)
@@ -437,6 +483,27 @@ def run_experiment(
             capture_method=capture_method,
         )
 
+    reusable: dict[str, dict[str, Any]] = {}
+    if reuse_run_id is not None:
+        if reuse_run_id == run_id:
+            raise ValueError("a run cannot reuse itself")
+        earlier_path = canonical_run_paths(
+            model_id, experiment_id, reuse_run_id,
+            project_root=root, release_root=release_root,
+        ).raw
+        reusable = reusable_trials(metadata, earlier_path)
+        source = "/".join(("raw", *earlier_path.parts[-3:]))
+        saved = metadata["provenance"]["source_paths"]
+        if records and saved != [source]:
+            raise ValueError("resume must reuse the same earlier run as before")
+        metadata["provenance"]["source_paths"] = [source]
+        if not records:
+            metadata["run"]["started_at"] = min(
+                trial["started_at"] for trial in reusable.values()
+            )
+    elif metadata["provenance"]["source_paths"]:
+        raise ValueError("this run reuses an earlier run, so name it when resuming")
+
     _replace_metadata(records, metadata)
     if records:
         write_jsonl(paths.raw, records)
@@ -468,7 +535,16 @@ def run_experiment(
         _replace_metadata(records, metadata)
         write_jsonl(paths.raw, records)
 
+    unsaved = False
     for plan in trial_plan_sequence(config, records, fixed, order_seed):
+        kept = _matching_trial(plan, reusable, len(records))
+        if kept is not None:
+            records.append(build_trial_result(metadata, kept))
+            unsaved = True
+            continue
+        if unsaved:
+            write_jsonl(paths.raw, records)
+            unsaved = False
         started_at = utc_now()
         try:
             completion = request_model_completion(
@@ -543,6 +619,7 @@ def run_batch(
     release_root: str | Path | None = None,
     sleeper: Callable[[float], None] | None = None,
     budget: Budget | None = None,
+    reuse_run_id: str | None = None,
 ) -> list[dict[str, Any]]:
     if not fixture:
         require_clean_repository(PROJECT_ROOT)
@@ -554,6 +631,6 @@ def run_batch(
             model_id, experiment_id, run_id=run_id, interface=interface,
             resume=resume, release_root=release_root, sleeper=sleeper,
             runner="fixture" if fixture else "scripts/run_benchmark.py",
-            budget=budget,
+            budget=budget, reuse_run_id=reuse_run_id,
         ))
     return results

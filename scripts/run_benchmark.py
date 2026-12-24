@@ -41,6 +41,10 @@ def main(argv: list[str] | None = None) -> int:
         "--fixture", action="store_true",
         help="Use the deterministic offline provider",
     )
+    parser.add_argument(
+        "--reuse-run", metavar="RUN_ID",
+        help="Keep matching answers from this completed run and request only the rest",
+    )
     parser.add_argument("--release-root", type=Path)
     parser.add_argument(
         "--batch", action="store_true",
@@ -56,6 +60,8 @@ def main(argv: list[str] | None = None) -> int:
     )
     add_budget_arguments(parser)
     args = parser.parse_args(argv)
+    if args.reuse_run and args.batch:
+        parser.error("--reuse-run works with regular calls, not with --batch")
     budget = budget_from_arguments(parser, args, required=not args.fixture)
 
     run_id = args.run_id or new_run_id()
@@ -73,6 +79,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.model, run_id=run_id, experiment_ids=args.experiments,
                 fixture=args.fixture, resume=args.resume,
                 release_root=args.release_root, budget=budget,
+                reuse_run_id=args.reuse_run,
             )
     except ProviderOutageError as exc:
         report_provider_outage(exc, run_id)

@@ -343,7 +343,7 @@ def test_canonical_planner_matches_the_frozen_release_call_count():
                     "prompt": {"text": plan.prompt},
                 }
             })
-            assert len(records) <= 8276
+            assert len(records) <= 12884
         by_experiment[experiment["id"]] = len(records)
         if experiment["id"] == "independence":
             primary_prompts = {
@@ -368,9 +368,9 @@ def test_canonical_planner_matches_the_frozen_release_call_count():
             assert transitivity_axes.count("y") == 5
         total += len(records)
 
-    assert by_experiment["independence"] == 2787
-    assert by_experiment["time"] == 3029
-    assert total == 8276
+    assert by_experiment["independence"] == 4983
+    assert by_experiment["time"] == 5441
+    assert total == 12884
 
 
 def test_placeholders_are_removed_and_scripts_are_implemented():

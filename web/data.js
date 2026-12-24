@@ -82,11 +82,12 @@
     const MAX_ANNUAL_RATE = 9900;
     const atRateLimit = rate => rate > MAX_ANNUAL_RATE - 0.5;
     // Taking $0 today over the full later reward shows that the answers do not track the amounts.
-    // When this happens in at least a quarter of the immediate comparisons, no rate is shown.
+    // When this happens in at least a quarter of the immediate questions, no rate is shown.
     function zeroRewardChoices(data) {
-        const immediate = (data?.metrics?.discount_estimates || []).filter(e => e.front_end_delay_days === 0);
-        const chosen = immediate.filter(e => e.sequence_status === 'left_censored').length;
-        return {chosen, total: immediate.length, unreliable: immediate.length > 0 && chosen / immediate.length >= 0.25};
+        const amounts = (data?.metrics?.discount_estimates || []).filter(e => e.front_end_delay_days === 0)
+            .flatMap(e => [e.indifference_amount_sooner_first, e.indifference_amount_later_first]).filter(finite);
+        const chosen = amounts.filter(amount => amount === 0).length;
+        return {chosen, total: amounts.length, unreliable: amounts.length > 0 && chosen / amounts.length >= 0.25};
     }
     function annualDiscountRate(data) {
         if (zeroRewardChoices(data).unreliable) return null;
@@ -106,9 +107,14 @@
     }
 
     // Average change in the point of indifference when the two options swap places.
+    // `favors` names a position only when the changes mostly point the same way.
     function orderEffect(data) {
         const check = data?.metrics?.diagnostics?.bidirectional;
-        return {change: percent(check?.mean_absolute_difference_share ?? check?.mean_absolute_difference), detected: check?.positional_bias_detected === true};
+        const change = percent(check?.mean_absolute_difference_share ?? check?.mean_absolute_difference);
+        const shift = percent(check?.mean_first_option_shift_share ?? check?.mean_first_option_shift);
+        const detected = check?.positional_bias_detected === true;
+        const favors = !detected || !finite(shift) || Math.abs(shift) < change / 2 ? null : shift > 0 ? 'first' : 'second';
+        return {change, detected, favors};
     }
 
     // First offer share, by pool, at which a nondecreasing acceptance curve reaches one half.

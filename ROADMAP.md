@@ -18,7 +18,7 @@ post-run review remain mandatory.
 
 ## Expected workload
 
-- Maximum provider calls: 8,276, excluding retries and replacement runs
+- Maximum provider calls: 12,884, excluding retries and replacement runs
 - Repository cost estimate: 0.24 to 1.73 US dollars
 - Approximate serial runtime at 2 to 10 seconds per call: 4.6 to 23.1 hours
 - Canonical output root: `data/releases/1.0.0`

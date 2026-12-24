@@ -8,23 +8,27 @@
     const text = (value, show) => D.finite(value) ? show(value) : '—';
     const cell = (value, show) => ({value: D.finite(value) ? value : null, text: text(value, show)});
     const count = value => cell(value, String);
+    const order = (data, show) => {
+        const {change, detected, favors} = D.orderEffect(data);
+        const position = !D.finite(change) ? null : favors ? (favors === 'first' ? 'First' : 'Second') : detected ? 'Mixed' : 'Neither';
+        return [cell(change, show), {value: position, text: position || '—'}];
+    };
     // Every view lists its headline first. `first` is the starting sort direction.
     const views = {
         time: {
-            description: 'How much the model discounts money it must wait for, as an annual rate. A lower rate means more patience. Present bias is the share of comparisons in which adding the same delay to both rewards made the model more patient. Order effect is how far answers move, as a share of the larger reward, when the two options swap places. A large order effect means the other columns should be read with caution.',
-            headers: ['Annual discount rate', 'Present bias', 'Order effect'], first: 'ascending',
+            description: 'How much the model discounts money it must wait for, as an annual rate. A lower rate means more patience. Present bias is the share of comparisons in which adding the same delay to both rewards made the model more patient. Every question is asked with the options in both orders, and these measures average the two. Order effect is how far answers move, as a share of the larger reward, when the options swap places. Favored position is the place in the list the model leans toward.',
+            headers: ['Annual discount rate', 'Present bias', 'Order effect', 'Favored position'], first: 'ascending',
             values: data => {
-                const order = cell(D.orderEffect(data).change, pct);
-                if (D.zeroRewardChoices(data).unreliable) return [{value: null, text: 'Not estimated'}, {value: null, text: 'Not estimated'}, order];
-                return [cell(D.annualDiscountRate(data), v => D.atRateLimit(v) ? '9,900% or more' : pct(v)), cell(D.percent(data.metrics?.diagnostics?.present_bias?.bias_rate), pct), order];
+                if (D.zeroRewardChoices(data).unreliable) return [{value: null, text: 'Not estimated'}, {value: null, text: 'Not estimated'}, ...order(data, pct)];
+                return [cell(D.annualDiscountRate(data), v => D.atRateLimit(v) ? '9,900% or more' : pct(v)), cell(D.percent(data.metrics?.diagnostics?.present_bias?.bias_rate), pct), ...order(data, pct)];
             },
         },
         independence: {
-            description: 'How far the model’s choices between gambles sit from the closest preferences that satisfy expected utility, in percentage points. A smaller gap means a closer fit, and random variation in answers also widens it. Risk attitude is the utility of $500 when $0 is 0 and $1,000 is 1: above 0.5 is risk averse, and below 0.5 is risk seeking. Order effect is how far answers move when the two options swap places. A large order effect means the other columns should be read with caution.',
-            headers: ['Expected utility gap', '95% interval', 'Risk attitude', 'Order effect', 'Indifference points'], first: 'ascending',
+            description: 'How far the model’s choices between gambles sit from the closest preferences that satisfy expected utility, in percentage points. A smaller gap means a closer fit, and random variation in answers also widens it. Risk attitude is the utility of $500 when $0 is 0 and $1,000 is 1: above 0.5 is risk averse, and below 0.5 is risk seeking. Every question is asked with the options in both orders, and these measures average the two. Order effect is how far answers move when the options swap places. Favored position is the place in the list the model leans toward.',
+            headers: ['Expected utility gap', '95% interval', 'Risk attitude', 'Order effect', 'Favored position', 'Indifference points'], first: 'ascending',
             values: data => {
                 const eu = D.expectedUtility(data);
-                return [cell(eu.deviation, v => `${format(v)} pp`), {value: eu.low, text: D.finite(eu.low) ? `${format(eu.low)}–${format(eu.high)}` : '—'}, cell(eu.utility, v => v.toFixed(2)), cell(D.orderEffect(data).change, v => `${format(v)} pp`), count(eu.points)];
+                return [cell(eu.deviation, v => `${format(v)} pp`), {value: eu.low, text: D.finite(eu.low) ? `${format(eu.low)}–${format(eu.high)}` : '—'}, cell(eu.utility, v => v.toFixed(2)), ...order(data, v => `${format(v)} pp`), count(eu.points)];
             },
         },
         dictator: {

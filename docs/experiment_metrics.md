@@ -87,7 +87,7 @@ These checks are implemented by `src/results/validation.py` and `src/results/agg
 
 ## Display rules
 
-The website does not show a Time Discounting rate or present bias when at least a quarter of the comparisons with an immediate reward are left censored, meaning the model took $0 today over the full later reward. The derived record keeps the fitted values. The website also shows the bidirectional check for Time and Independence as the order effect.
+The website does not show a Time Discounting rate or present bias when the model took $0 today over the full later reward in at least a quarter of the questions with an immediate reward, counting each option order separately. The derived record keeps the fitted values. The website shows the bidirectional measures for Time and Independence as the order effect and the favored position.
 
 ## Migration implications
 

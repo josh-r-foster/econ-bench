@@ -98,7 +98,7 @@ def test_switches_on_opposite_axes_are_measured_from_the_shared_corner(monkeypat
     original = [{"trial": {"name": "source", "condition": {}}}]
     retest = [{"trial": {"name": "retest", "condition": {"source_condition_id": "s"}}}]
     assert _sequence_differences(
-        {"s": original}, {"r": retest}, "independence", count_status_changes=True
+        {"s": original}, {"r": retest}, "independence"
     ) == pytest.approx([0.002])
 
 

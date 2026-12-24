@@ -492,13 +492,8 @@ def _selected_conditions(
         ]
         count = int(len(eligible) * settings["validation_fraction"])
     elif phase == "diagnostic_bidirectional":
-        count = settings["diagnostic_bidirectional_sequences"]
-        if config["id"] == "independence":
-            eligible = conditions
-        else:
-            eligible = [
-                item for item in conditions if item["front_end_delay_days"] == 0
-            ]
+        eligible = conditions
+        count = int(len(eligible) * settings["reversed_order_fraction"])
     else:
         raise ValueError(f"unknown supplemental bisection phase {phase!r}")
 

@@ -28,6 +28,10 @@ When every elicitation sequence brackets and completes, the planner schedules 2,
 
 A later review removed 30 Trust receiver calls whose only feasible answer was zero. The planner now schedules 2,460 strategic game calls, 8,276 calls per model, and 132,416 calls for the 16 model cohort. The review also revised scoring and run acceptance. `docs/protocol.md` describes the operative rules. Earlier entries in this record that mention a beta norm tolerance or 8,306 calls are historical.
 
+## Option order review of 2026-12-24
+
+The first full results showed that some models favor one position in Time and Independence. Every primary condition in those two experiments is now asked in both option orders. The planner schedules 4,983 Independence calls, 5,441 Time calls, and 12,884 calls per model. Earlier call counts in this record are historical.
+
 ## Final audit corrections
 
 | Finding | Correction | Evidence |

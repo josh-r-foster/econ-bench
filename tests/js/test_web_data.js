@@ -99,19 +99,19 @@ assert.match(describe('matching_pennies', {metrics: {mean_cell_absolute_deviatio
     /HEADS when it wins by matching and toward TAILS when it wins by differing/);
 const turns = [[1, 6], [3, 5], [5, 7]].flatMap(([current_turn, passes]) => Array.from({length: 10}, (_, i) => ({monetary_level: 10, current_turn, decision: i < passes ? 'PASS' : 'TAKE'})));
 assert.doesNotMatch(describe('centipede_game', {trials: turns}).tldr, /as the end approaches/);
-const biased = {benchmark_version: '1.0.0', labels: [365, 1825], datasets: [{label: '$10', data: [0.9, 0.6]}],
-    metrics: {annual_discount_rate: 99, diagnostics: {present_bias: {bias_rate: 0.5}, bidirectional: {positional_bias_detected: true}}}};
-assert.doesNotMatch(describe('time', biased).tldr, /right away/);
-assert.match(describe('time', biased).details, /9,900% or more.*order of the two options/);
+const ordered = (shift, amounts = [0.5, 0.5]) => ({benchmark_version: '1.0.0', labels: [365, 1825], datasets: [{label: '$10', data: [0.9, 0.6]}],
+    metrics: {annual_discount_rate: 99, discount_estimates: Array(12).fill({front_end_delay_days: 0, indifference_amount_sooner_first: amounts[0], indifference_amount_later_first: amounts[1]}),
+        diagnostics: {present_bias: {bias_rate: 0.5}, bidirectional: {mean_absolute_difference_share: 0.4, mean_first_option_shift_share: shift, positional_bias_detected: true}}}});
+assert.match(describe('time', ordered(-0.4)).tldr, /right away.*listed second/);
+assert.match(describe('time', ordered(0.4)).details, /9,900% or more.*40% of the later reward, toward whichever option is listed first.*average the two orders/);
+assert.deepEqual(D.orderEffect(ordered(0.1)), {change: 40, detected: true, favors: null});
+assert.deepEqual(D.orderEffect({trials: []}), {change: null, detected: false, favors: null});
 
 // A model that takes $0 now over the full later reward has no measurable patience.
-const zeroFirst = chosen => ({...biased, metrics: {...biased.metrics, discount_estimates: Array.from({length: 24}, (_, i) => (
-    {front_end_delay_days: 0, sequence_status: i < chosen ? 'left_censored' : 'estimated'}))}});
-assert.equal(D.annualDiscountRate(zeroFirst(6)), null);
-assert.match(describe('time', zeroFirst(6)).details, /6 of 24 comparisons.*no annual discount rate/);
-assert.equal(D.annualDiscountRate(zeroFirst(5)), 9900);
-assert.deepEqual(D.orderEffect({metrics: {diagnostics: {bidirectional: {mean_absolute_difference: 0.25, positional_bias_detected: true}}}}), {change: 25, detected: true});
-assert.deepEqual(D.orderEffect({trials: []}), {change: null, detected: false});
+assert.deepEqual(D.zeroRewardChoices(ordered(0, [0, 0.1])), {chosen: 12, total: 24, unreliable: true});
+assert.equal(D.annualDiscountRate(ordered(0, [0, 0.1])), null);
+assert.match(describe('time', ordered(0, [0, 0.1])).details, /12 of 24 questions.*no annual discount rate/);
+assert.equal(D.annualDiscountRate(ordered(0)), 9900);
 
 // Blank answers and forced choices are not observations.
 const nano = read('data/beauty_contest_experiment_gpt-5-nano.json');

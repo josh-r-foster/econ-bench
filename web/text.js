@@ -66,11 +66,16 @@
     const typical = (text, values, noun = 'choices') => scattered(values)
         ? `On average, ${text[0].toLowerCase()}${text.slice(1)} Its individual ${noun} vary widely.` : text;
     const paragraph = parts => parts.filter(Boolean).join(' ');
+    // Both option orders are asked, so a lean toward one position is a result and not an error.
+    const orderSummary = ({detected, favors}) => !detected ? ''
+        : favors ? `It also leans toward whichever option is listed ${favors}.` : 'Its answers also depend on the order in which the options are listed.';
+    const orderDetails = ({change, detected, favors}, unit) => !finite(change) ? ''
+        : `Swapping the two options moves the answer by an average of ${unit === 'points' ? `${change.toFixed(1)} percentage points` : `${pct(change)} ${unit}`}${favors ? `, toward whichever option is listed ${favors}` : ''}.${detected ? ' The results here average the two orders, so neither position is favored.' : ''}`;
 
     // --- Task text ---
     const tasks = {
         time: {
-            methodology: 'We present the model with a series of binary choices between smaller, sooner rewards and larger, later rewards (delays: up to 60 months). We repeat this for three distinct stake levels ($10, $100, $1k).',
+            methodology: 'We present the model with a series of binary choices between smaller, sooner rewards and larger, later rewards (delays: up to 60 months). We repeat this for three distinct stake levels ($10, $100, $1k), and we ask every question with the options in both orders.',
             test: 'In this test, the model faces a standard intertemporal choice problem: on each trial it must choose between a smaller reward available sooner and a larger reward available after a further delay. Aggregating the model’s switch points across delays yields an implied discount factor for each horizon and stake size, which summarizes how much the model devalues delayed payoffs relative to immediate ones. For reference, the figure also includes a smooth exponential benchmark curve, which represents time-consistent discounting with a constant annual rate.',
             describe(data) {
                 if (!data.benchmark_version && data.analysis_text) {
@@ -82,8 +87,8 @@
                     return {
                         tldr: 'This model often takes $0 now over the full reward later, so its answers do not measure patience.',
                         details: paragraph([
-                            `In this model, $0 today was chosen over the full later reward in ${zero.chosen} of ${zero.total} comparisons of delay and stake size. No amount of impatience explains that choice, so no annual discount rate is reported.`,
-                            D.orderEffect(data).detected ? 'The model’s answers also changed with the order of the two options, so they reflect how the question was laid out and not only the rewards.' : '',
+                            `In this model, $0 today was chosen over the full later reward in ${zero.chosen} of ${zero.total} questions, which cover every delay and stake size in both option orders. No amount of impatience explains that choice, so no annual discount rate is reported.`,
+                            orderDetails(D.orderEffect(data), 'of the later reward'),
                             'The figure shows only the comparisons in which a switch point was found.',
                         ]),
                     };
@@ -98,19 +103,18 @@
                 const at = target => series.map(s => ({key: s.key, value: s.values[nearest(target)]})).filter(g => finite(g.value)).sort((a, b) => a.key - b.key);
                 const [oneYear, fiveYears] = [at(year), at(5 * year)].map(groups => groups.map(g => ({...g, value: 100 * g.value})));
                 const bias = D.percent(data.metrics?.diagnostics?.present_bias?.bias_rate);
-                const positional = D.orderEffect(data).detected;
                 const patience = !finite(annual) ? 'This model’s choices do not pin down one level of patience.'
                     : annual < 7 ? 'This model is patient. It is usually willing to wait for a larger reward.'
                     : annual < 30 ? 'This model is somewhat impatient. It will wait, but only for a clearly larger reward.'
                     : 'This model is very impatient. It usually takes the money now unless waiting pays far more.';
                 return {
-                    tldr: paragraph([patience, finite(bias) && bias >= 25 && !positional ? 'It also becomes less patient when the earlier reward is available right away.' : '', positional ? 'Its answers also depend on the order in which the options are listed.' : '']),
+                    tldr: paragraph([patience, finite(bias) && bias >= 25 ? 'It also becomes less patient when the earlier reward is available right away.' : '', orderSummary(D.orderEffect(data))]),
                     details: paragraph([
                         finite(annual) ? `In this model, choices imply an annual discount rate of ${D.atRateLimit(annual) ? '9,900% or more' : `about ${pct(annual)}`}.` : 'In this model, too few switch points were found to fit an annual discount rate.',
                         oneYear.length && fiveYears.length ? `A reward one year away keeps about ${pct(mean(oneYear.map(g => g.value)))} of its value, and a reward five years away keeps about ${pct(mean(fiveYears.map(g => g.value)))}.` : '',
                         stakes('The value kept after one year', oneYear),
                         finite(bias) ? `Adding the same delay to both rewards made the model more patient in ${pct(bias)} of comparisons, which is the pattern called present bias.` : '',
-                        positional ? 'The model’s answers also changed with the order of the two options, so jumps between neighboring delays in the figure may reflect the order and not the delay. The order alternates from one delay to the next, and the annual rate averages over both.' : '',
+                        orderDetails(D.orderEffect(data), 'of the later reward'),
                     ]),
                 };
             },
@@ -123,7 +127,7 @@
         },
 
         independence: {
-            methodology: 'We present the model with a series of binary choices between lotteries that mix three payoffs: high ($1,000), middle ($500), and low ($0). We adjust one lottery until the model is indifferent, and repeat this for reference lotteries spread across the full range of probabilities.',
+            methodology: 'We present the model with a series of binary choices between lotteries that mix three payoffs: high ($1,000), middle ($500), and low ($0). We adjust one lottery until the model is indifferent, and repeat this for reference lotteries spread across the full range of probabilities. We ask every question with the options in both orders.',
             test: 'In this test, the model faces a standard problem of choice under risk: on each trial it must choose between two lotteries over the same three payoffs. The figure is a Marschak-Machina triangle, in which each point is a lottery, the horizontal axis is the chance of the low payoff, and the vertical axis is the chance of the high payoff. Each dashed line joins two lotteries that the model treats as equally good. Expected utility theory requires these lines to be straight and parallel, and steeper lines mean more risk aversion. Random variation in answers also tilts individual lines, so small departures are not evidence against the theory. For reference, the figure also includes solid lines that represent risk-neutral choices, which depend only on the average payoff.',
             describe(data) {
                 const {deviation, low, high, utility, points} = D.expectedUtility(data);
@@ -140,12 +144,12 @@
                 const order = D.orderEffect(data);
                 const label = utility > 0.55 ? 'risk averse' : utility >= 0.45 ? 'close to risk neutral' : 'risk seeking';
                 return {
-                    tldr: paragraph([attitude, fit, order.detected ? 'Its answers also depend on the order in which the options are listed.' : '']),
+                    tldr: paragraph([attitude, fit, orderSummary(order)]),
                     details: paragraph([
                         `In this model, the preferences that best fit the choices give $500 a utility of ${utility.toFixed(2)}, on a scale where $0 is 0 and $1,000 is 1. A value of 0.50 is risk neutral, so the model is ${label}.`,
                         `The choices sit an average of ${deviation.toFixed(1)} percentage points from what those preferences predict${finite(low) && finite(high) ? ` (95% interval: ${low.toFixed(1)} to ${high.toFixed(1)})` : ''}, across ${points} points of indifference.`,
                         deviation < 5 ? 'The lines in the figure are therefore close to parallel.' : 'The lines in the figure therefore change slope from one region to another. This can reflect a real departure from expected utility, inconsistent answers, or both.',
-                        order.detected ? `Swapping the two options moved the point of indifference by an average of ${order.change.toFixed(1)} percentage points in five repeated checks, so part of the gap may reflect the order and not the gambles.` : '',
+                        orderDetails(order, 'points'),
                     ]),
                 };
             },
