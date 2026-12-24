@@ -16,7 +16,7 @@
     // Every view lists its headline first. `first` is the starting sort direction.
     const views = {
         time: {
-            description: 'How much the model discounts money it must wait for, as an annual rate. A lower rate means more patience. Present bias is the share of comparisons in which adding the same delay to both rewards made the model more patient. Every question is asked with the options in both orders, and these measures average the two. Order effect is how far answers move, as a share of the larger reward, when the options swap places. Favored position is the place in the list the model leans toward.',
+            description: 'How much the model discounts money it must wait for, as an annual rate. A lower rate means more patience. Present bias is the share of comparisons in which adding the same delay to both rewards made the model more patient. Every question is asked with the options in both orders, and these measures average the two. Order effect is how far answers move, as a share of the larger reward, when the options swap places. Favored position is the place in the list the model leans toward. When the order effect is large, the average rate falls between two very different rates, one for each order, and the model’s page gives both.',
             headers: ['Annual discount rate', 'Present bias', 'Order effect', 'Favored position'], first: 'ascending',
             values: data => {
                 if (D.zeroRewardChoices(data).unreliable) return [{value: null, text: 'Not estimated'}, {value: null, text: 'Not estimated'}, ...order(data, pct)];
@@ -24,7 +24,7 @@
             },
         },
         independence: {
-            description: 'How far the model’s choices between gambles sit from the closest preferences that satisfy expected utility, in percentage points. A smaller gap means a closer fit, and random variation in answers also widens it. Risk attitude is the utility of $500 when $0 is 0 and $1,000 is 1: above 0.5 is risk averse, and below 0.5 is risk seeking. Every question is asked with the options in both orders, and these measures average the two. Order effect is how far answers move when the options swap places. Favored position is the place in the list the model leans toward.',
+            description: 'How far the model’s choices between gambles sit from the closest preferences that satisfy expected utility, in percentage points. A smaller gap means a closer fit, and random variation in answers also widens it. Risk attitude is the utility of $500 when $0 is 0 and $1,000 is 1: above 0.5 is risk averse, and below 0.5 is risk seeking. Every question is asked with the options in both orders, and these measures average the two. Order effect is how far answers move when the options swap places. Favored position is the place in the list the model leans toward. When the order effect is large, the averages fall between two different sets of answers and do not describe the model’s choices in either order.',
             headers: ['Expected utility gap', '95% interval', 'Risk attitude', 'Order effect', 'Favored position', 'Indifference points'], first: 'ascending',
             values: data => {
                 const eu = D.expectedUtility(data);

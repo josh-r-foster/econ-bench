@@ -21,7 +21,7 @@ Every task on a model page uses the same parts, in the same order. Time Discount
 - Do not describe an average as if it were every choice. Say when individual choices vary widely, and use "always", "every", or "nothing" only when it is exact.
 - Describe a trend only when every step moves the same way.
 - Do not name present bias when the test never delayed the earlier payment.
-- When the order of the options matters, say which position the model leans toward. The estimates already average both orders. For Time Discounting, also give the annual rate that each order implies.
+- When the order of the options matters, say which position the model leans toward. The estimates already average both orders. For Time Discounting, also give the annual rate that each order implies. When the order effect is large, say that the average does not describe either order.
 - Say when a result rests on fewer than three choices per condition.
 
 ## Model summaries

@@ -90,7 +90,7 @@ const leaning = [365, 730, 1095].map(delay_days => ({
 assert.match(describe('time', {benchmark_version: '1.0.0', labels: [365, 1825], datasets: [{label: '$100', data: [0.4, 0.2]}],
     metrics: {annual_discount_rate: 1.2, discount_estimates: leaning, diagnostics: {present_bias: {bias_rate: 0},
         bidirectional: {mean_absolute_difference_share: 0.5, mean_first_option_shift_share: -0.5, positional_bias_detected: true}}}}).details,
-/about 25% with the sooner reward listed first, and about 1,900% with the later reward/);
+/about 25% from the questions that list the sooner reward first, and about 1,900% from those that list the later reward first.*either order/);
 
 // Summaries must not turn an average into a claim about every choice.
 const gift = offer_percentage => ({pool_amount: 10, offer_percentage});

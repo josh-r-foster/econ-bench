@@ -70,7 +70,7 @@
     const orderSummary = ({detected, favors}) => !detected ? ''
         : favors ? `It also leans toward whichever option is listed ${favors}.` : 'Its answers also depend on the order in which the options are listed.';
     const orderDetails = ({change, detected, favors}, unit) => !finite(change) ? ''
-        : `Swapping the two options moves the answer by an average of ${unit === 'points' ? `${change.toFixed(1)} percentage points` : `${pct(change)} ${unit}`}${favors ? `, toward whichever option is listed ${favors}` : ''}.${detected ? ' The results here average the two orders, so neither position is favored.' : ''}`;
+        : `Swapping the two options moves the answer by an average of ${unit === 'points' ? `${change.toFixed(1)} percentage points` : `${pct(change)} ${unit}`}${favors ? `, toward whichever option is listed ${favors}` : ''}.${detected ? ` The results here average the two orders, so neither position is favored.${unit === 'points' ? ' The average falls between two different sets of answers, so it does not describe the model’s choices in either order.' : ''}` : ''}`;
 
     // --- Task text ---
     const tasks = {
@@ -118,7 +118,7 @@
                         finite(bias) ? `Adding the same delay to both rewards made the model more patient in ${pct(bias)} of comparisons, which is the pattern called present bias.` : '',
                         orderDetails(D.orderEffect(data), 'of the later reward'),
                         D.orderEffect(data).detected && finite(byOrder.soonerFirst) && finite(byOrder.laterFirst)
-                            ? `The annual rate therefore depends heavily on the order: it is ${rateText(byOrder.soonerFirst)} with the sooner reward listed first, and ${rateText(byOrder.laterFirst)} with the later reward listed first.` : '',
+                            ? `The annual rate would be ${rateText(byOrder.soonerFirst)} from the questions that list the sooner reward first, and ${rateText(byOrder.laterFirst)} from those that list the later reward first. The rate reported here falls between them, so it does not describe the model’s choices in either order.` : '',
                     ]),
                 };
             },
