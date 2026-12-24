@@ -63,7 +63,11 @@ def text_sha256(value: str) -> str:
 
 
 def git_provenance(repository: str | Path) -> tuple[str, bool]:
-    """Return the current Git revision and dirty state for a repository."""
+    """Return the current Git revision and dirty state for a repository.
+
+    Calculated results are kept in the repository, so a run that writes
+    them does not count as a change to the code.
+    """
     root = Path(repository)
     revision = subprocess.run(
         ["git", "rev-parse", "HEAD"],
@@ -73,7 +77,7 @@ def git_provenance(repository: str | Path) -> tuple[str, bool]:
         text=True,
     ).stdout.strip()
     status = subprocess.run(
-        ["git", "status", "--porcelain"],
+        ["git", "status", "--porcelain", "--", ".", ":(exclude)data/releases"],
         cwd=root,
         check=True,
         capture_output=True,

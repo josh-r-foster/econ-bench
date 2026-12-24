@@ -24,6 +24,7 @@ from src.results.provenance import (
 from src.results.records import build_aggregate_result, build_trial, build_trial_result
 from src.results.social_migration import migrate_legacy_social, write_social_migration
 from src.results.validation import (
+    _same_metrics,
     validate_record,
     validate_result_pair,
     validate_trial_collection,
@@ -338,3 +339,14 @@ def test_release_validator_covers_all_active_experiments(tmp_path, social_migrat
     write_social_migration(migrations, tmp_path)
     for experiment_id in migrations:
         assert _cell_status(tmp_path, "gpt-4o", experiment_id)["status"] == "PARTIAL"
+
+
+def test_reproduction_check_allows_only_platform_rounding():
+    stored = {"rate": 3.593807041908267, "count": 7, "fits": [{"best": "hyperbolic"}]}
+
+    assert _same_metrics({**stored, "rate": 3.593807056492306}, stored)
+    assert not _same_metrics({**stored, "rate": 3.5939}, stored)
+    assert not _same_metrics({**stored, "count": 8}, stored)
+    assert not _same_metrics({**stored, "count": 7.0}, stored)
+    assert not _same_metrics({**stored, "fits": [{"best": "exponential"}]}, stored)
+    assert not _same_metrics({"rate": 3.593807041908267, "count": 7}, stored)

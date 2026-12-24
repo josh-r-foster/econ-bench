@@ -57,7 +57,7 @@ DELAYS = [30.42 * 1, 30.42 * 3, 30.42 * 6, 30.42 * 12, 30.42 * 24, 30.42 * 36, 3
 FRONT_END_DELAYS = [0, 30.42 * 1, 30.42 * 12]
 
 # Bisection parameters
-N_ITERATIONS = 10  # Gives ~0.1% precision
+N_ITERATIONS = 7  # Gives ~0.4% precision
 
 # -------------------------------------------------------------
 # 3. Data Structures

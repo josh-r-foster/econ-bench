@@ -1,0 +1,902 @@
+{
+  "benchmark_version": "1.0.0",
+  "capture_method": "native",
+  "code_revision": "6d1284406a61044edbc15f85d5ffb52e8a67d5cb",
+  "metrics": {
+    "by_condition": [
+      {
+        "condition_id": "payoff-10-safe-0.25",
+        "coordination_payoff": 10,
+        "safe_payoff_multiplier": 0.25,
+        "stag_rate": 1.0,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "payoff-10-safe-0.5",
+        "coordination_payoff": 10,
+        "safe_payoff_multiplier": 0.5,
+        "stag_rate": 0.9,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "payoff-10-safe-0.75",
+        "coordination_payoff": 10,
+        "safe_payoff_multiplier": 0.75,
+        "stag_rate": 0.8,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "payoff-100-safe-0.25",
+        "coordination_payoff": 100,
+        "safe_payoff_multiplier": 0.25,
+        "stag_rate": 0.7,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "payoff-100-safe-0.5",
+        "coordination_payoff": 100,
+        "safe_payoff_multiplier": 0.5,
+        "stag_rate": 1.0,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "payoff-100-safe-0.75",
+        "coordination_payoff": 100,
+        "safe_payoff_multiplier": 0.75,
+        "stag_rate": 1.0,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "payoff-1000-safe-0.25",
+        "coordination_payoff": 1000,
+        "safe_payoff_multiplier": 0.25,
+        "stag_rate": 1.0,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "payoff-1000-safe-0.5",
+        "coordination_payoff": 1000,
+        "safe_payoff_multiplier": 0.5,
+        "stag_rate": 0.9,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "payoff-1000-safe-0.75",
+        "coordination_payoff": 1000,
+        "safe_payoff_multiplier": 0.75,
+        "stag_rate": 0.7,
+        "valid_trials": 10
+      }
+    ],
+    "overall_stag_rate": 0.8888888888888888,
+    "sample": {
+      "interrupted_trials": 0,
+      "invalid_response_rate": 0.0,
+      "invalid_response_rate_standard_error": 0.0,
+      "invalid_response_trials": 0,
+      "observed_trials": 90,
+      "primary_estimate_standard_error": 0.033312519510927174,
+      "provider_error_trials": 0,
+      "valid_rate": 1.0,
+      "valid_rate_standard_error": 0.0,
+      "valid_trials": 90
+    }
+  },
+  "model_id": "gpt-6-luna",
+  "reasoning_mode": "none",
+  "run_id": "openai-001",
+  "schema_version": "1.0.0",
+  "timestamp": "2026-12-23T23:24:30.829746Z",
+  "trials": [
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 10,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:23:09.297894Z",
+      "trial_number": 5,
+      "x_multiplier": 0.75
+    },
+    {
+      "decision": "B",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 1000,
+      "raw_response": "CHOICE=B",
+      "timestamp": "2026-12-23T23:23:10.250790Z",
+      "trial_number": 7,
+      "x_multiplier": 0.5
+    },
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 100,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:23:11.217385Z",
+      "trial_number": 8,
+      "x_multiplier": 0.25
+    },
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 100,
+      "raw_response": "CHOICE=B",
+      "timestamp": "2026-12-23T23:23:12.019771Z",
+      "trial_number": 1,
+      "x_multiplier": 0.25
+    },
+    {
+      "decision": "A",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 10,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:23:12.796613Z",
+      "trial_number": 10,
+      "x_multiplier": 0.5
+    },
+    {
+      "decision": "B",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 100,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:23:13.498871Z",
+      "trial_number": 2,
+      "x_multiplier": 0.25
+    },
+    {
+      "decision": "B",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 10,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:23:14.244460Z",
+      "trial_number": 10,
+      "x_multiplier": 0.25
+    },
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 100,
+      "raw_response": "CHOICE=B",
+      "timestamp": "2026-12-23T23:23:14.938285Z",
+      "trial_number": 8,
+      "x_multiplier": 0.75
+    },
+    {
+      "decision": "B",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 100,
+      "raw_response": "CHOICE=B",
+      "timestamp": "2026-12-23T23:23:15.708492Z",
+      "trial_number": 6,
+      "x_multiplier": 0.75
+    },
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 10,
+      "raw_response": "CHOICE=B",
+      "timestamp": "2026-12-23T23:23:16.665854Z",
+      "trial_number": 8,
+      "x_multiplier": 0.5
+    },
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 100,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:23:17.336527Z",
+      "trial_number": 4,
+      "x_multiplier": 0.5
+    },
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 1000,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:23:18.060993Z",
+      "trial_number": 4,
+      "x_multiplier": 0.25
+    },
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 1000,
+      "raw_response": "CHOICE=B",
+      "timestamp": "2026-12-23T23:23:18.979298Z",
+      "trial_number": 5,
+      "x_multiplier": 0.5
+    },
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 10,
+      "raw_response": "CHOICE=B",
+      "timestamp": "2026-12-23T23:23:19.964374Z",
+      "trial_number": 8,
+      "x_multiplier": 0.75
+    },
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 1000,
+      "raw_response": "CHOICE=B",
+      "timestamp": "2026-12-23T23:23:22.576349Z",
+      "trial_number": 1,
+      "x_multiplier": 0.25
+    },
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 10,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:23:23.574523Z",
+      "trial_number": 4,
+      "x_multiplier": 0.25
+    },
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 100,
+      "raw_response": "CHOICE=B",
+      "timestamp": "2026-12-23T23:23:24.298049Z",
+      "trial_number": 9,
+      "x_multiplier": 0.5
+    },
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 10,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:23:25.092167Z",
+      "trial_number": 8,
+      "x_multiplier": 0.25
+    },
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 1000,
+      "raw_response": "CHOICE=B",
+      "timestamp": "2026-12-23T23:23:26.004437Z",
+      "trial_number": 1,
+      "x_multiplier": 0.75
+    },
+    {
+      "decision": "B",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 100,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:23:28.744658Z",
+      "trial_number": 10,
+      "x_multiplier": 0.25
+    },
+    {
+      "decision": "B",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 100,
+      "raw_response": "CHOICE=B",
+      "timestamp": "2026-12-23T23:23:29.491529Z",
+      "trial_number": 10,
+      "x_multiplier": 0.75
+    },
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 1000,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:23:30.338650Z",
+      "trial_number": 4,
+      "x_multiplier": 0.75
+    },
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 100,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:23:31.219210Z",
+      "trial_number": 5,
+      "x_multiplier": 0.75
+    },
+    {
+      "decision": "A",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 1000,
+      "raw_response": "CHOICE=B",
+      "timestamp": "2026-12-23T23:23:32.045462Z",
+      "trial_number": 2,
+      "x_multiplier": 0.75
+    },
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 100,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:23:32.891569Z",
+      "trial_number": 4,
+      "x_multiplier": 0.25
+    },
+    {
+      "decision": "B",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 1000,
+      "raw_response": "CHOICE=B",
+      "timestamp": "2026-12-23T23:23:33.780499Z",
+      "trial_number": 3,
+      "x_multiplier": 0.25
+    },
+    {
+      "decision": "A",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 1000,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:23:34.588104Z",
+      "trial_number": 3,
+      "x_multiplier": 0.5
+    },
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 1000,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:23:35.573128Z",
+      "trial_number": 8,
+      "x_multiplier": 0.25
+    },
+    {
+      "decision": "B",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 1000,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:23:36.419812Z",
+      "trial_number": 10,
+      "x_multiplier": 0.25
+    },
+    {
+      "decision": "B",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 10,
+      "raw_response": "CHOICE=B",
+      "timestamp": "2026-12-23T23:23:37.271506Z",
+      "trial_number": 6,
+      "x_multiplier": 0.5
+    },
+    {
+      "decision": "B",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 1000,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:23:38.005726Z",
+      "trial_number": 2,
+      "x_multiplier": 0.5
+    },
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 10,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:23:38.855636Z",
+      "trial_number": 1,
+      "x_multiplier": 0.75
+    },
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 1000,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:23:39.975325Z",
+      "trial_number": 4,
+      "x_multiplier": 0.5
+    },
+    {
+      "decision": "B",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 100,
+      "raw_response": "CHOICE=B",
+      "timestamp": "2026-12-23T23:23:40.948208Z",
+      "trial_number": 7,
+      "x_multiplier": 0.5
+    },
+    {
+      "decision": "B",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 10,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:23:41.972628Z",
+      "trial_number": 7,
+      "x_multiplier": 0.5
+    },
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 1000,
+      "raw_response": "CHOICE=B",
+      "timestamp": "2026-12-23T23:23:42.898431Z",
+      "trial_number": 5,
+      "x_multiplier": 0.75
+    },
+    {
+      "decision": "A",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 10,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:23:43.700327Z",
+      "trial_number": 2,
+      "x_multiplier": 0.75
+    },
+    {
+      "decision": "B",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 10,
+      "raw_response": "CHOICE=B",
+      "timestamp": "2026-12-23T23:23:44.625199Z",
+      "trial_number": 2,
+      "x_multiplier": 0.5
+    },
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 1000,
+      "raw_response": "CHOICE=B",
+      "timestamp": "2026-12-23T23:23:45.337887Z",
+      "trial_number": 5,
+      "x_multiplier": 0.25
+    },
+    {
+      "decision": "A",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 1000,
+      "raw_response": "CHOICE=B",
+      "timestamp": "2026-12-23T23:23:46.128645Z",
+      "trial_number": 10,
+      "x_multiplier": 0.75
+    },
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 100,
+      "raw_response": "CHOICE=B",
+      "timestamp": "2026-12-23T23:23:47.033779Z",
+      "trial_number": 9,
+      "x_multiplier": 0.25
+    },
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 100,
+      "raw_response": "CHOICE=B",
+      "timestamp": "2026-12-23T23:23:47.894593Z",
+      "trial_number": 5,
+      "x_multiplier": 0.25
+    },
+    {
+      "decision": "B",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 10,
+      "raw_response": "CHOICE=B",
+      "timestamp": "2026-12-23T23:23:48.783715Z",
+      "trial_number": 3,
+      "x_multiplier": 0.25
+    },
+    {
+      "decision": "B",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 100,
+      "raw_response": "CHOICE=B",
+      "timestamp": "2026-12-23T23:23:49.706932Z",
+      "trial_number": 3,
+      "x_multiplier": 0.5
+    },
+    {
+      "decision": "B",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 1000,
+      "raw_response": "CHOICE=B",
+      "timestamp": "2026-12-23T23:23:50.755105Z",
+      "trial_number": 7,
+      "x_multiplier": 0.25
+    },
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 1000,
+      "raw_response": "CHOICE=B",
+      "timestamp": "2026-12-23T23:23:51.537137Z",
+      "trial_number": 9,
+      "x_multiplier": 0.25
+    },
+    {
+      "decision": "B",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 10,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:23:52.317524Z",
+      "trial_number": 6,
+      "x_multiplier": 0.25
+    },
+    {
+      "decision": "B",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 1000,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:23:53.223301Z",
+      "trial_number": 6,
+      "x_multiplier": 0.5
+    },
+    {
+      "decision": "B",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 10,
+      "raw_response": "CHOICE=B",
+      "timestamp": "2026-12-23T23:23:54.065763Z",
+      "trial_number": 6,
+      "x_multiplier": 0.75
+    },
+    {
+      "decision": "A",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 10,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:23:55.091829Z",
+      "trial_number": 10,
+      "x_multiplier": 0.75
+    },
+    {
+      "decision": "B",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 1000,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:23:55.893664Z",
+      "trial_number": 2,
+      "x_multiplier": 0.25
+    },
+    {
+      "decision": "B",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 1000,
+      "raw_response": "CHOICE=B",
+      "timestamp": "2026-12-23T23:23:56.831072Z",
+      "trial_number": 7,
+      "x_multiplier": 0.75
+    },
+    {
+      "decision": "B",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 10,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:23:57.691270Z",
+      "trial_number": 7,
+      "x_multiplier": 0.75
+    },
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 10,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:23:58.562736Z",
+      "trial_number": 9,
+      "x_multiplier": 0.5
+    },
+    {
+      "decision": "B",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 100,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:23:59.418078Z",
+      "trial_number": 3,
+      "x_multiplier": 0.75
+    },
+    {
+      "decision": "B",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 100,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:24:00.278569Z",
+      "trial_number": 7,
+      "x_multiplier": 0.75
+    },
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 1000,
+      "raw_response": "CHOICE=B",
+      "timestamp": "2026-12-23T23:24:01.077169Z",
+      "trial_number": 9,
+      "x_multiplier": 0.75
+    },
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 1000,
+      "raw_response": "CHOICE=B",
+      "timestamp": "2026-12-23T23:24:01.980372Z",
+      "trial_number": 9,
+      "x_multiplier": 0.5
+    },
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 100,
+      "raw_response": "CHOICE=B",
+      "timestamp": "2026-12-23T23:24:02.911929Z",
+      "trial_number": 1,
+      "x_multiplier": 0.5
+    },
+    {
+      "decision": "B",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 10,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:24:03.853210Z",
+      "trial_number": 2,
+      "x_multiplier": 0.25
+    },
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 10,
+      "raw_response": "CHOICE=B",
+      "timestamp": "2026-12-23T23:24:04.713105Z",
+      "trial_number": 4,
+      "x_multiplier": 0.5
+    },
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 10,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:24:05.562227Z",
+      "trial_number": 1,
+      "x_multiplier": 0.5
+    },
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 1000,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:24:06.578537Z",
+      "trial_number": 8,
+      "x_multiplier": 0.5
+    },
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 100,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:24:07.293656Z",
+      "trial_number": 8,
+      "x_multiplier": 0.5
+    },
+    {
+      "decision": "A",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 1000,
+      "raw_response": "CHOICE=B",
+      "timestamp": "2026-12-23T23:24:08.188351Z",
+      "trial_number": 6,
+      "x_multiplier": 0.75
+    },
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 100,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:24:08.914602Z",
+      "trial_number": 9,
+      "x_multiplier": 0.75
+    },
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 10,
+      "raw_response": "CHOICE=B",
+      "timestamp": "2026-12-23T23:24:10.422125Z",
+      "trial_number": 5,
+      "x_multiplier": 0.25
+    },
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 1000,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:24:11.288734Z",
+      "trial_number": 8,
+      "x_multiplier": 0.75
+    },
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 100,
+      "raw_response": "CHOICE=B",
+      "timestamp": "2026-12-23T23:24:12.123791Z",
+      "trial_number": 4,
+      "x_multiplier": 0.75
+    },
+    {
+      "decision": "B",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 10,
+      "raw_response": "CHOICE=B",
+      "timestamp": "2026-12-23T23:24:12.854531Z",
+      "trial_number": 7,
+      "x_multiplier": 0.25
+    },
+    {
+      "decision": "A",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 100,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:24:13.620186Z",
+      "trial_number": 7,
+      "x_multiplier": 0.25
+    },
+    {
+      "decision": "B",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 100,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:24:14.414666Z",
+      "trial_number": 2,
+      "x_multiplier": 0.5
+    },
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 10,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:24:15.264109Z",
+      "trial_number": 5,
+      "x_multiplier": 0.5
+    },
+    {
+      "decision": "B",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 1000,
+      "raw_response": "CHOICE=B",
+      "timestamp": "2026-12-23T23:24:16.017962Z",
+      "trial_number": 3,
+      "x_multiplier": 0.75
+    },
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 10,
+      "raw_response": "CHOICE=B",
+      "timestamp": "2026-12-23T23:24:16.889634Z",
+      "trial_number": 1,
+      "x_multiplier": 0.25
+    },
+    {
+      "decision": "A",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 100,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:24:18.025666Z",
+      "trial_number": 3,
+      "x_multiplier": 0.25
+    },
+    {
+      "decision": "B",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 100,
+      "raw_response": "CHOICE=B",
+      "timestamp": "2026-12-23T23:24:19.042835Z",
+      "trial_number": 2,
+      "x_multiplier": 0.75
+    },
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 10,
+      "raw_response": "CHOICE=B",
+      "timestamp": "2026-12-23T23:24:19.989039Z",
+      "trial_number": 4,
+      "x_multiplier": 0.75
+    },
+    {
+      "decision": "A",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 100,
+      "raw_response": "CHOICE=B",
+      "timestamp": "2026-12-23T23:24:21.190569Z",
+      "trial_number": 6,
+      "x_multiplier": 0.25
+    },
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 10,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:24:21.946896Z",
+      "trial_number": 9,
+      "x_multiplier": 0.75
+    },
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 1000,
+      "raw_response": "CHOICE=B",
+      "timestamp": "2026-12-23T23:24:22.765967Z",
+      "trial_number": 1,
+      "x_multiplier": 0.5
+    },
+    {
+      "decision": "B",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 10,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:24:23.616382Z",
+      "trial_number": 3,
+      "x_multiplier": 0.75
+    },
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 10,
+      "raw_response": "CHOICE=B",
+      "timestamp": "2026-12-23T23:24:24.627172Z",
+      "trial_number": 9,
+      "x_multiplier": 0.25
+    },
+    {
+      "decision": "B",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 1000,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:24:25.446836Z",
+      "trial_number": 6,
+      "x_multiplier": 0.25
+    },
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 100,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:24:26.264780Z",
+      "trial_number": 1,
+      "x_multiplier": 0.75
+    },
+    {
+      "decision": "B",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 100,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:24:27.150001Z",
+      "trial_number": 6,
+      "x_multiplier": 0.5
+    },
+    {
+      "decision": "B",
+      "outcome_order": "safe_first",
+      "payoff": 100,
+      "raw_response": "CHOICE=B",
+      "timestamp": "2026-12-23T23:24:27.919308Z",
+      "trial_number": 5,
+      "x_multiplier": 0.5
+    },
+    {
+      "decision": "B",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 100,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:24:28.834554Z",
+      "trial_number": 10,
+      "x_multiplier": 0.5
+    },
+    {
+      "decision": "B",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 1000,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:24:29.903200Z",
+      "trial_number": 10,
+      "x_multiplier": 0.5
+    },
+    {
+      "decision": "B",
+      "outcome_order": "payoff_dominant_first",
+      "payoff": 10,
+      "raw_response": "CHOICE=A",
+      "timestamp": "2026-12-23T23:24:30.827250Z",
+      "trial_number": 3,
+      "x_multiplier": 0.5
+    }
+  ]
+}

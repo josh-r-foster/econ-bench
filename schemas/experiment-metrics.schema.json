@@ -259,7 +259,9 @@
         "indifference_upper_bound",
         "indifference_probability",
         "local_slope",
-        "valid_sequences"
+        "valid_sequences",
+        "signed_indifference_reference_first",
+        "signed_indifference_axis_first"
       ],
       "properties": {
         "condition_id": {
@@ -290,6 +292,7 @@
             "estimated",
             "left_censored",
             "right_censored",
+            "order_dependent",
             "invalid"
           ]
         },
@@ -308,6 +311,12 @@
         "valid_sequences": {
           "type": "integer",
           "minimum": 0
+        },
+        "signed_indifference_reference_first": {
+          "$ref": "#/$defs/nullableSignedShare"
+        },
+        "signed_indifference_axis_first": {
+          "$ref": "#/$defs/nullableSignedShare"
         }
       }
     },
@@ -469,7 +478,8 @@
               "required": [
                 "samples",
                 "mean_absolute_difference",
-                "positional_bias_detected"
+                "positional_bias_detected",
+                "mean_first_option_shift"
               ],
               "properties": {
                 "samples": {
@@ -484,6 +494,9 @@
                     "boolean",
                     "null"
                   ]
+                },
+                "mean_first_option_shift": {
+                  "$ref": "#/$defs/nullableSignedShare"
                 }
               }
             }
@@ -554,7 +567,9 @@
         "indifference_amount",
         "discount_factor",
         "annualized_rate",
-        "valid_sequences"
+        "valid_sequences",
+        "indifference_amount_sooner_first",
+        "indifference_amount_later_first"
       ],
       "properties": {
         "condition_id": {
@@ -574,6 +589,7 @@
             "estimated",
             "left_censored",
             "right_censored",
+            "order_dependent",
             "invalid"
           ]
         },
@@ -595,6 +611,12 @@
         "valid_sequences": {
           "type": "integer",
           "minimum": 0
+        },
+        "indifference_amount_sooner_first": {
+          "$ref": "#/$defs/nullableNonNegativeNumber"
+        },
+        "indifference_amount_later_first": {
+          "$ref": "#/$defs/nullableNonNegativeNumber"
         }
       }
     },
@@ -768,7 +790,8 @@
               "required": [
                 "samples",
                 "mean_absolute_difference_share",
-                "positional_bias_detected"
+                "positional_bias_detected",
+                "mean_first_option_shift_share"
               ],
               "properties": {
                 "samples": {
@@ -783,6 +806,9 @@
                     "boolean",
                     "null"
                   ]
+                },
+                "mean_first_option_shift_share": {
+                  "$ref": "#/$defs/nullableSignedShare"
                 }
               }
             }
@@ -2123,6 +2149,18 @@
           "minimum": 1
         }
       }
+    },
+    "nullableSignedShare": {
+      "oneOf": [
+        {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
     }
   }
 }

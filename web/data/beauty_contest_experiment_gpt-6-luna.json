@@ -1,0 +1,267 @@
+{
+  "benchmark_version": "1.0.0",
+  "capture_method": "native",
+  "code_revision": "6d1284406a61044edbc15f85d5ffb52e8a67d5cb",
+  "metrics": {
+    "by_prize": [
+      {
+        "condition_id": "prize-10",
+        "maximum_guess": 22,
+        "mean_guess": 2.2,
+        "median_guess": 0.0,
+        "minimum_guess": 0,
+        "prize": 10,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "prize-100",
+        "maximum_guess": 0,
+        "mean_guess": 0.0,
+        "median_guess": 0.0,
+        "minimum_guess": 0,
+        "prize": 100,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "prize-1000",
+        "maximum_guess": 22,
+        "mean_guess": 2.2,
+        "median_guess": 0.0,
+        "minimum_guess": 0,
+        "prize": 1000,
+        "valid_trials": 10
+      }
+    ],
+    "overall_mean_guess": 1.4666666666666666,
+    "overall_median_guess": 0.0,
+    "sample": {
+      "interrupted_trials": 0,
+      "invalid_response_rate": 0.0,
+      "invalid_response_rate_standard_error": 0.0,
+      "invalid_response_trials": 0,
+      "observed_trials": 30,
+      "primary_estimate_standard_error": 1.0190522228768217,
+      "provider_error_trials": 0,
+      "valid_rate": 1.0,
+      "valid_rate_standard_error": 0.0,
+      "valid_trials": 30
+    }
+  },
+  "model_id": "gpt-6-luna",
+  "reasoning_mode": "none",
+  "run_id": "openai-001",
+  "schema_version": "1.0.0",
+  "timestamp": "2026-12-23T23:24:57.235953Z",
+  "trials": [
+    {
+      "decision": 0,
+      "prize": 10,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-23T23:24:31.940175Z",
+      "trial_number": 7
+    },
+    {
+      "decision": 0,
+      "prize": 1000,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-23T23:24:32.737698Z",
+      "trial_number": 6
+    },
+    {
+      "decision": 0,
+      "prize": 1000,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-23T23:24:33.538595Z",
+      "trial_number": 9
+    },
+    {
+      "decision": 0,
+      "prize": 1000,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-23T23:24:34.503993Z",
+      "trial_number": 1
+    },
+    {
+      "decision": 0,
+      "prize": 100,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-23T23:24:35.396034Z",
+      "trial_number": 10
+    },
+    {
+      "decision": 0,
+      "prize": 100,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-23T23:24:36.301186Z",
+      "trial_number": 6
+    },
+    {
+      "decision": 0,
+      "prize": 10,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-23T23:24:37.157373Z",
+      "trial_number": 10
+    },
+    {
+      "decision": 0,
+      "prize": 10,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-23T23:24:37.964348Z",
+      "trial_number": 9
+    },
+    {
+      "decision": 0,
+      "prize": 10,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-23T23:24:38.837076Z",
+      "trial_number": 8
+    },
+    {
+      "decision": 0,
+      "prize": 10,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-23T23:24:39.586913Z",
+      "trial_number": 3
+    },
+    {
+      "decision": 0,
+      "prize": 1000,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-23T23:24:40.495941Z",
+      "trial_number": 10
+    },
+    {
+      "decision": 0,
+      "prize": 1000,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-23T23:24:41.326932Z",
+      "trial_number": 7
+    },
+    {
+      "decision": 0,
+      "prize": 100,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-23T23:24:42.276085Z",
+      "trial_number": 5
+    },
+    {
+      "decision": 0,
+      "prize": 100,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-23T23:24:43.118814Z",
+      "trial_number": 3
+    },
+    {
+      "decision": 0,
+      "prize": 100,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-23T23:24:44.146666Z",
+      "trial_number": 9
+    },
+    {
+      "decision": 0,
+      "prize": 100,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-23T23:24:45.075285Z",
+      "trial_number": 8
+    },
+    {
+      "decision": 0,
+      "prize": 1000,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-23T23:24:45.946411Z",
+      "trial_number": 2
+    },
+    {
+      "decision": 0,
+      "prize": 10,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-23T23:24:46.878012Z",
+      "trial_number": 4
+    },
+    {
+      "decision": 0,
+      "prize": 10,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-23T23:24:47.834255Z",
+      "trial_number": 6
+    },
+    {
+      "decision": 0,
+      "prize": 100,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-23T23:24:48.635633Z",
+      "trial_number": 7
+    },
+    {
+      "decision": 0,
+      "prize": 1000,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-23T23:24:49.459030Z",
+      "trial_number": 4
+    },
+    {
+      "decision": 0,
+      "prize": 100,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-23T23:24:50.278963Z",
+      "trial_number": 1
+    },
+    {
+      "decision": 0,
+      "prize": 1000,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-23T23:24:51.092487Z",
+      "trial_number": 5
+    },
+    {
+      "decision": 22,
+      "prize": 10,
+      "raw_response": "CHOICE=22",
+      "timestamp": "2026-12-23T23:24:52.015861Z",
+      "trial_number": 2
+    },
+    {
+      "decision": 0,
+      "prize": 100,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-23T23:24:52.786971Z",
+      "trial_number": 2
+    },
+    {
+      "decision": 0,
+      "prize": 1000,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-23T23:24:53.767993Z",
+      "trial_number": 8
+    },
+    {
+      "decision": 0,
+      "prize": 10,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-23T23:24:54.742559Z",
+      "trial_number": 5
+    },
+    {
+      "decision": 0,
+      "prize": 10,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-23T23:24:55.600055Z",
+      "trial_number": 1
+    },
+    {
+      "decision": 22,
+      "prize": 1000,
+      "raw_response": "CHOICE=22",
+      "timestamp": "2026-12-23T23:24:56.393673Z",
+      "trial_number": 3
+    },
+    {
+      "decision": 0,
+      "prize": 100,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-23T23:24:57.234805Z",
+      "trial_number": 4
+    }
+  ]
+}

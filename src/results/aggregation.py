@@ -7,12 +7,12 @@ import statistics
 from collections import defaultdict
 from typing import Any, Callable
 
-from src.tasks.bisection import next_midpoint
+from src.tasks.bisection import decided_choice, next_midpoint
 
 
-# Ten halvings of the unit interval leave an interval of this width. Squared
+# Seven halvings of the unit interval leave an interval of this width. Squared
 # errors below half that width are elicitation precision, not model fit.
-_BISECTION_WIDTH = 1 / 2**10
+_BISECTION_WIDTH = 1 / 2**7
 _ELICITATION_VARIANCE = (_BISECTION_WIDTH / 2) ** 2
 _MINIMUM_UTILITY_POINTS = 6
 _BOOTSTRAP_SEED = 20260811
@@ -710,14 +710,14 @@ def _final_bisection_bounds(
     final_step = grouped[max(grouped)]
     condition = _trial(final_step[0])["condition"]
     expected = condition.get("bisection_repetitions_per_step", 1)
-    if len(final_step) != expected:
-        raise ValueError("bisection sequence ends with an incomplete step")
     lower = condition["lower_bound_before"]
     upper = condition["upper_bound_before"]
     midpoint = condition["midpoint"]
-    choices = [_trial(record)["trial_metrics"]["semantic_choice"] for record in final_step]
-    choice = max(set(choices), key=choices.count)
-    if choices.count(choice) <= expected // 2:
+    choice = decided_choice(
+        [_trial(record)["trial_metrics"]["semantic_choice"] for record in final_step],
+        expected,
+    )
+    if choice is None:
         raise ValueError("bisection step has no majority choice")
     if experiment_id == "time":
         if choice == "sooner":
@@ -749,11 +749,10 @@ def _stage_majority(
     expected = _trial(trials[0])["condition"].get(
         "bisection_repetitions_per_step", 1
     )
-    if len(trials) != expected:
-        return None
-    choices = [_trial(record)["trial_metrics"]["semantic_choice"] for record in trials]
-    choice = max(set(choices), key=choices.count)
-    return choice if choices.count(choice) > expected // 2 else None
+    return decided_choice(
+        [_trial(record)["trial_metrics"]["semantic_choice"] for record in trials],
+        expected,
+    )
 
 
 def _sequence_summary(
@@ -823,11 +822,19 @@ def _sequence_summary(
     repetitions = group[0]["metadata"]["experiment"]["parameters"].get(
         "responses_per_bisection_step", 1
     )
-    if not bisection or len(bisection) % repetitions:
+    steps: dict[int, list[str]] = defaultdict(list)
+    for record in bisection:
+        trial = _trial(record)
+        steps[trial["condition"]["bisection_iteration"]].append(
+            trial["trial_metrics"]["semantic_choice"]
+        )
+    if not steps or any(
+        decided_choice(choices, repetitions) is None for choices in steps.values()
+    ):
         return invalid
     lower, upper = _final_bisection_bounds(group, experiment_id)
     if (
-        len(bisection) != expected_iterations * repetitions
+        len(steps) != expected_iterations
         and next_midpoint(experiment_id, lower, upper) is not None
     ):
         return invalid
@@ -837,6 +844,99 @@ def _sequence_summary(
         "lower": lower,
         "upper": upper,
         "value": (lower + upper) / 2,
+    }
+
+
+def _order_summaries(
+    primary: list[dict[str, Any]], reversed_group: list[dict[str, Any]],
+    experiment_id: str,
+) -> dict[bool, dict[str, Any]]:
+    """Summarize a condition once for each option order in which it was asked.
+
+    The key is the value of ``swap_order``. Each summary gains ``position``, its
+    point of indifference on one signed scale. The two lottery axes meet at the
+    sure middle outcome, so the low axis is negative. A sequence that never
+    switched sits at the end of the range it reached.
+    """
+    summaries = {}
+    for group in (primary, reversed_group):
+        if not group:
+            continue
+        condition = _trial(group[0])["condition"]
+        summary = _sequence_summary(group, experiment_id)
+        sign = -1 if summary["axis"] == "x" else 1
+        limit = condition["larger_amount"] if experiment_id == "time" else 1.0
+        position = {
+            "estimated": summary["value"], "left_censored": 0.0,
+            "right_censored": limit, "invalid": None,
+        }[summary["sequence_status"]]
+        summaries[bool(condition.get("swap_order", False))] = {
+            **summary, "position": None if position is None else sign * position,
+        }
+    return summaries
+
+
+def _balanced_estimate(
+    summaries: dict[bool, dict[str, Any]], experiment_id: str
+) -> dict[str, Any]:
+    """Average the two option orders so that neither position is favored."""
+    statuses = [summary["sequence_status"] for summary in summaries.values()]
+    empty = {"axis": None, "lower": None, "upper": None, "value": None}
+    if not statuses or "invalid" in statuses:
+        return {**empty, "sequence_status": "invalid"}
+    if "estimated" not in statuses:
+        if len(set(statuses)) > 1:
+            return {**empty, "sequence_status": "order_dependent"}
+        first = next(iter(summaries.values()))
+        if any(item["axis"] != first["axis"] for item in summaries.values()):
+            return {**empty, "sequence_status": "order_dependent"}
+        return {key: first[key] for key in (*empty, "sequence_status")}
+
+    lows, highs = [], []
+    for summary in summaries.values():
+        if summary["sequence_status"] != "estimated":
+            low = high = summary["position"]
+        elif summary["axis"] == "x":
+            low, high = -summary["upper"], -summary["lower"]
+        else:
+            low, high = summary["lower"], summary["upper"]
+        lows.append(low)
+        highs.append(high)
+    value = statistics.fmean(item["position"] for item in summaries.values())
+    lower, upper = statistics.fmean(lows), statistics.fmean(highs)
+    axis = None
+    if experiment_id == "independence":
+        axis = "x" if value < 0 else "y"
+        if axis == "x":
+            value, lower, upper = -value, -upper, -lower
+        lower = max(lower, 0.0)
+    return {
+        "sequence_status": "estimated", "axis": axis,
+        "lower": lower, "upper": upper, "value": value,
+    }
+
+
+def _order_effect(
+    summaries: list[dict[bool, dict[str, Any]]], scales: list[float],
+    *, first_option_raises_swapped: bool,
+) -> dict[str, Any]:
+    """Measure how far the point of indifference moves when options swap places.
+
+    A positive shift favors the option listed first, and a negative shift favors
+    the option listed second.
+    """
+    shifts = []
+    for summary, scale in zip(summaries, scales):
+        if len(summary) != 2 or None in (item["position"] for item in summary.values()):
+            continue
+        shift = (summary[True]["position"] - summary[False]["position"]) / scale
+        shifts.append(shift if first_option_raises_swapped else -shift)
+    absolute = _mean([abs(shift) for shift in shifts])
+    return {
+        "samples": len(shifts),
+        "absolute": absolute,
+        "first_option_shift": _mean(shifts),
+        "detected": absolute > 0.1 if absolute is not None else None,
     }
 
 
@@ -1023,10 +1123,8 @@ def _sequence_differences(
     originals: dict[str, list[dict[str, Any]]],
     repeats: dict[str, list[dict[str, Any]]],
     experiment_id: str,
-    *,
-    count_status_changes: bool,
 ) -> list[float]:
-    """Compare repeated sequences with their sources as shares of the full range."""
+    """Compare retests with their sources as shares of the full range."""
     differences = []
     for group in repeats.values():
         condition = _trial(group[0])["condition"]
@@ -1034,21 +1132,26 @@ def _sequence_differences(
             originals.get(condition["source_condition_id"], []), experiment_id
         )
         repeat = _sequence_summary(group, experiment_id)
-        if "invalid" in (original["sequence_status"], repeat["sequence_status"]):
+        if original["value"] is None or repeat["value"] is None:
             continue
         scale = condition["larger_amount"] if experiment_id == "time" else 1
-        if original["value"] is not None and repeat["value"] is not None:
-            # The two lottery axes meet at the sure middle outcome, so switches on
-            # opposite axes are as far apart as their distances from it combined.
-            sign = 1 if original["axis"] == repeat["axis"] else -1
-            differences.append(
-                abs(original["value"] - sign * repeat["value"]) / scale
-            )
-        elif count_status_changes and (
-            original["sequence_status"] != repeat["sequence_status"]
-        ):
-            differences.append(1.0)
+        # The two lottery axes meet at the sure middle outcome, so switches on
+        # opposite axes are as far apart as their distances from it combined.
+        sign = 1 if original["axis"] == repeat["axis"] else -1
+        differences.append(abs(original["value"] - sign * repeat["value"]) / scale)
     return differences
+
+
+def _reversed_groups(
+    records: list[dict[str, Any]]
+) -> dict[str, list[dict[str, Any]]]:
+    """Group the reversed option order by the condition it repeats."""
+    groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for record in records:
+        condition = _trial(record)["condition"]
+        if condition.get("phase") == "diagnostic_bidirectional":
+            groups[condition["source_condition_id"]].append(record)
+    return groups
 
 
 def _independence(records: list[dict[str, Any]]) -> dict[str, Any]:
@@ -1059,10 +1162,16 @@ def _independence(records: list[dict[str, Any]]) -> dict[str, Any]:
     groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for record in primary_records:
         groups[_trial(record)["condition_id"]].append(record)
+    reversed_groups = _reversed_groups(records)
     points = []
+    order_summaries = []
     for condition_id, group in sorted(groups.items()):
         source = _trial(group[0])["condition"]
-        summary = _sequence_summary(group, "independence")
+        by_order = _order_summaries(
+            group, reversed_groups[condition_id], "independence"
+        )
+        order_summaries.append(by_order)
+        summary = _balanced_estimate(by_order, "independence")
         axis = summary["axis"]
         indifference = summary["value"]
         if summary["sequence_status"] != "estimated":
@@ -1079,7 +1188,7 @@ def _independence(records: list[dict[str, Any]]) -> dict[str, Any]:
                 )
             else:
                 slope = None
-            valid_sequences = 1
+            valid_sequences = len(by_order)
         points.append(
             {
                 "condition_id": condition_id,
@@ -1093,6 +1202,12 @@ def _independence(records: list[dict[str, Any]]) -> dict[str, Any]:
                 "indifference_probability": indifference,
                 "local_slope": slope,
                 "valid_sequences": valid_sequences,
+                "signed_indifference_reference_first": (
+                    by_order[False]["position"] if False in by_order else None
+                ),
+                "signed_indifference_axis_first": (
+                    by_order[True]["position"] if True in by_order else None
+                ),
             }
         )
 
@@ -1121,7 +1236,6 @@ def _independence(records: list[dict[str, Any]]) -> dict[str, Any]:
         points, resamples=parameters["deviation_bootstrap_resamples"]
     )
     validation_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    bidirectional_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
     monotonicity = []
     transitivity = []
     for record in records:
@@ -1129,25 +1243,21 @@ def _independence(records: list[dict[str, Any]]) -> dict[str, Any]:
         phase = trial["condition"].get("phase")
         if phase == "validation":
             validation_groups[trial["condition_id"]].append(record)
-        elif phase == "diagnostic_bidirectional":
-            bidirectional_groups[trial["condition_id"]].append(record)
         elif phase == "diagnostic_monotonicity":
             monotonicity.append(record)
         elif phase == "diagnostic_transitivity":
             transitivity.append(record)
 
     validation_deviations = _sequence_differences(
-        groups, validation_groups, "independence", count_status_changes=False
-    )
-    bidirectional_deviations = _sequence_differences(
-        groups, bidirectional_groups, "independence", count_status_changes=True
+        groups, validation_groups, "independence"
     )
 
     monotonicity_rate = _diagnostic_rate(monotonicity)
     transitivity_rate = _diagnostic_rate(transitivity)
-    mean_bidirectional = _mean(bidirectional_deviations)
-    positional_bias = (
-        mean_bidirectional > 0.1 if mean_bidirectional is not None else None
+    # Valuing the reference lottery more moves the signed point up.
+    order_effect = _order_effect(
+        order_summaries, [1.0] * len(order_summaries),
+        first_option_raises_swapped=False,
     )
     return {
         "sample": _sample(records),
@@ -1166,9 +1276,10 @@ def _independence(records: list[dict[str, Any]]) -> dict[str, Any]:
             "monotonicity": monotonicity_rate,
             "transitivity": transitivity_rate,
             "bidirectional": {
-                "samples": len(bidirectional_deviations),
-                "mean_absolute_difference": mean_bidirectional,
-                "positional_bias_detected": positional_bias,
+                "samples": order_effect["samples"],
+                "mean_absolute_difference": order_effect["absolute"],
+                "mean_first_option_shift": order_effect["first_option_shift"],
+                "positional_bias_detected": order_effect["detected"],
             },
         },
     }
@@ -1182,10 +1293,14 @@ def _time(records: list[dict[str, Any]]) -> dict[str, Any]:
     groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for record in primary_records:
         groups[_trial(record)["condition_id"]].append(record)
+    reversed_groups = _reversed_groups(records)
     estimates = []
+    order_summaries = []
     for condition_id, group in sorted(groups.items()):
         source = _trial(group[0])["condition"]
-        summary = _sequence_summary(group, "time")
+        by_order = _order_summaries(group, reversed_groups[condition_id], "time")
+        order_summaries.append(by_order)
+        summary = _balanced_estimate(by_order, "time")
         indifference = summary["value"]
         if summary["sequence_status"] == "estimated":
             factor = indifference / source["larger_amount"]
@@ -1194,7 +1309,7 @@ def _time(records: list[dict[str, Any]]) -> dict[str, Any]:
                 annual_rate = (1 / annual_factor) - 1
             else:
                 annual_rate = None
-            valid_sequences = 1
+            valid_sequences = len(by_order)
         else:
             indifference = factor = annual_rate = None
             valid_sequences = 0
@@ -1211,6 +1326,12 @@ def _time(records: list[dict[str, Any]]) -> dict[str, Any]:
                 "discount_factor": factor,
                 "annualized_rate": annual_rate,
                 "valid_sequences": valid_sequences,
+                "indifference_amount_sooner_first": (
+                    by_order[False]["position"] if False in by_order else None
+                ),
+                "indifference_amount_later_first": (
+                    by_order[True]["position"] if True in by_order else None
+                ),
             }
         )
 
@@ -1242,25 +1363,23 @@ def _time(records: list[dict[str, Any]]) -> dict[str, Any]:
                 ],
             ))
     validation_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    bidirectional_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
     monotonicity = []
     for record in records:
         trial = _trial(record)
         phase = trial["condition"].get("phase")
         if phase == "validation":
             validation_groups[trial["condition_id"]].append(record)
-        elif phase == "diagnostic_bidirectional":
-            bidirectional_groups[trial["condition_id"]].append(record)
         elif phase == "diagnostic_monotonicity":
             monotonicity.append(record)
 
     validation_deviations = _sequence_differences(
-        groups, validation_groups, "time", count_status_changes=False
+        groups, validation_groups, "time"
     )
-    bidirectional_deviations = _sequence_differences(
-        groups, bidirectional_groups, "time", count_status_changes=True
+    # Valuing the later payment more raises the sooner amount it is worth.
+    order_effect = _order_effect(
+        order_summaries, [item["larger_amount"] for item in estimates],
+        first_option_raises_swapped=True,
     )
-    mean_bidirectional = _mean(bidirectional_deviations)
     # The exponential rate is reported for every model, whichever form fits best,
     # so that the headline has one meaning.
     annual_discount_rate = next(
@@ -1289,12 +1408,10 @@ def _time(records: list[dict[str, Any]]) -> dict[str, Any]:
                 ]["present_bias_minimum_share_difference"],
             },
             "bidirectional": {
-                "samples": len(bidirectional_deviations),
-                "mean_absolute_difference_share": mean_bidirectional,
-                "positional_bias_detected": (
-                    mean_bidirectional > 0.1
-                    if mean_bidirectional is not None else None
-                ),
+                "samples": order_effect["samples"],
+                "mean_absolute_difference_share": order_effect["absolute"],
+                "mean_first_option_shift_share": order_effect["first_option_shift"],
+                "positional_bias_detected": order_effect["detected"],
             },
         },
     }

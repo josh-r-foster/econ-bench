@@ -110,9 +110,9 @@ def test_batch_run_matches_a_live_run(monkeypatch, tmp_path, experiment_id, mode
 def test_experiments_share_rounds_and_fixed_ones_need_only_the_first(tmp_path):
     provider = Provider()
     run(provider, tmp_path, experiments=["time", "independence", "dictator"])
-    # Two range checks and ten steps, the same again for validation sequences,
+    # Two range checks and seven steps, the same again for validation sequences,
     # then the diagnostics that depend on both.
-    assert len(provider.asked) == 25
+    assert len(provider.asked) == 19
     dictator = small_config("dictator")
     prompts = {plan.prompt for plan in engine.fixed_trial_plans(dictator, "any")}
     assert prompts <= set(provider.asked[0])
@@ -120,10 +120,10 @@ def test_experiments_share_rounds_and_fixed_ones_need_only_the_first(tmp_path):
 
 
 def test_repeats_after_an_unusable_answer_are_left_out_of_the_records(tmp_path):
-    class SecondRepeatFails(Provider):
+    class FirstRepeatFails(Provider):
         def collect(self, batch_id):
             answers, missing = super().collect(batch_id)
-            first = self.batches[batch_id][1].custom_id
+            first = self.batches[batch_id][0].custom_id
             if len(self.asked) == 1:
                 answers = [
                     replace(item, response="unclear")
@@ -132,21 +132,41 @@ def test_repeats_after_an_unusable_answer_are_left_out_of_the_records(tmp_path):
                 ]
             return answers, missing
 
-    [result] = run(SecondRepeatFails(), tmp_path, experiments=["time"])
+    [result] = run(FirstRepeatFails(), tmp_path, experiments=["time"])
     first_sequence = result["raw"][0]["trial"]["condition_id"]
     trials = [
         record["trial"] for record in result["raw"]
         if record["trial"]["condition_id"] == first_sequence
     ]
-    assert [item["validity"]["status"] for item in trials] == [
-        "valid", "invalid_response"
-    ]
-    # The third answer was paid for, so the journal still holds it.
+    assert [item["validity"]["status"] for item in trials] == ["invalid_response"]
+    # The second answer was paid for, so the journal still holds it.
     kept = [
         item["trial_id"] for item in journal(tmp_path)[3]["answers"]
         if item["trial_id"].startswith(first_sequence + "-b")
     ]
-    assert len(kept) == 3
+    assert len(kept) == 2
+
+
+def test_a_disagreement_is_settled_by_a_third_answer_in_a_later_round(tmp_path):
+    class FirstPairDisagrees(Provider):
+        def collect(self, batch_id):
+            answers, missing = super().collect(batch_id)
+            if len(self.asked) == 1:
+                second = self.batches[batch_id][1].custom_id
+                other = {"CHOICE=A": "CHOICE=B", "CHOICE=B": "CHOICE=A"}
+                answers = [
+                    replace(item, response=other[item.response])
+                    if item.custom_id == second else item
+                    for item in answers
+                ]
+            return answers, missing
+
+    provider = FirstPairDisagrees()
+    [result] = run(provider, tmp_path, experiments=["time"])
+    assert validate_result_pair(result["raw"], result["derived"]) == []
+    repeats = [record["trial"]["repetition"] for record in result["raw"]]
+    assert repeats[:4] == [1, 2, 3, 1]
+    assert repeats.count(3) == 1
 
 
 class Flaky(Provider):

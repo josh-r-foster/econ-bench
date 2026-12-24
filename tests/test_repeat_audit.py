@@ -16,6 +16,7 @@ from scipy.optimize import brentq
 from src.models.anthropic import wrapper as anthropic_wrapper
 from src.models.google import wrapper as google_wrapper
 from src.models.openai import wrapper as openai_wrapper
+from src.results.provenance import git_provenance
 from src.results.aggregation import (
     _discount_fits,
     _fit_quadratic_utility,
@@ -97,12 +98,12 @@ def test_validation_retests_preserve_order_and_bidirectional_checks_reverse_it()
             assert condition["swap_order"] != source["swap_order"]
 
 
-def test_bisection_advances_with_three_response_majority():
+def test_bisection_advances_once_a_majority_is_settled():
     config = experiment_config("time")
     config["settings"]["bisection_iterations"] = 2
     base = bisection_conditions(config, "majority-test")[0]
     trials = []
-    for stage_choice in ("later", "later", "later", "sooner", "sooner", "sooner"):
+    for stage_choice in ("later", "later", "sooner", "later", "sooner"):
         plan = bisection_plan(config, base, trials)
         trials.append({
             "condition": plan.condition,
@@ -335,6 +336,28 @@ def test_resume_rejects_stale_metadata_before_provider_access(
             release_root=tmp_path,
             sleeper=lambda _seconds: None,
         )
+
+
+def test_committed_results_can_be_rewritten_by_a_later_run(tmp_path):
+    result = tmp_path / "data/releases/1.0.0/derived/model/time.json"
+    result.parent.mkdir(parents=True)
+    result.write_text("{}", encoding="utf-8")
+    code = tmp_path / "code.py"
+    code.write_text("", encoding="utf-8")
+    for command in (
+        ["init", "-q"],
+        ["add", "."],
+        [
+            "-c", "user.name=EconBench", "-c",
+            "user.email=econbench@example.invalid", "commit", "-qm", "fixture",
+        ],
+    ):
+        subprocess.run(["git", *command], cwd=tmp_path, check=True)
+
+    result.write_text('{"new": true}', encoding="utf-8")
+    assert git_provenance(tmp_path)[1] is False
+    code.write_text("changed = True\n", encoding="utf-8")
+    assert git_provenance(tmp_path)[1] is True
 
 
 def test_default_checkpoints_preserve_a_clean_isolated_repository(tmp_path):

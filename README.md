@@ -110,7 +110,9 @@ The standalone task classes are compatibility and analysis helpers. They do not 
 
 ## Results
 
-Canonical raw and derived records are written under `data/releases/1.0.0`. This path is ignored during collection so that checkpoint writes do not change the recorded repository state. Dashboard files under `web/data` are projections that must reproduce from canonical records.
+Canonical raw and derived records are written under `data/releases/1.0.0`. The derived records are kept in the repository. Commit them with the branch that publishes a run, after the run has finished, because a paused run resumes on the commit it started from. Git ignores the raw records, batch journals, and spending ledgers, so back up the raw records separately. Changes under `data/releases` do not count as code changes when a run checks that the repository is clean.
+
+The dashboard export checks every derived record against its raw records, so run it on a computer that has both. Dashboard files under `web/data` are projections that must reproduce from canonical records.
 
 Results are ranked within each experiment. EconBench does not publish a combined score.
 

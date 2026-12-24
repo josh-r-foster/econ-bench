@@ -34,6 +34,7 @@ th[aria-sort="ascending"] .sort-button::after { content: " \2191"; opacity: 1; }
 th[aria-sort="descending"] .sort-button::after { content: " \2193"; opacity: 1; }
 td.numeric { font-variant-numeric: tabular-nums; white-space: nowrap; }
 tbody tr:hover { background: #fafafa; }
+.table-divider th { padding-top: 1.4rem; color: #555; font-size: .8rem; font-weight: normal; }
 .dashboard footer { margin: 4rem 0 1rem; border-top: 1px solid #ccc; padding-top: 1rem; font-size: .8rem; display: flex; flex-wrap: wrap; gap: 1rem; color: #555; }
 #loadStatus { margin-top: 2rem; line-height: 1.6; }
 @media (max-width: 600px) {
@@ -44,6 +45,7 @@ tbody tr:hover { background: #fafafa; }
     .experiment-nav ul { display: flex; flex-wrap: wrap; gap: .6rem 1.25rem; }
     th, td { padding: .6rem .4rem; }
     td a { overflow-wrap: anywhere; }
+    td:first-child { min-width: 7.5rem; }
     body { padding: 1.25rem; }
     body:has(.dashboard) { padding: 0; }
     .llm-identity { flex-wrap: wrap; font-size: 1rem; }

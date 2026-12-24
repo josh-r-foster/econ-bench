@@ -131,7 +131,7 @@ class LLMInterface:
 ## Code Conventions
 
 - **Temperature** is always `0.5` for every experiment
-- **Bisection iterations**: `10` by default across all elicitation tasks
+- **Bisection iterations**: `7` across both elicitation tasks. A step ends once two of its three possible answers agree
 - **Dual storage**: every task writes to both `data/results/` (detailed) and `web/data/` (dashboard JSON)
 - **Result schema**: result JSON must have a top-level `"results"` array
 - **JSONL traces**: automatically written to `data/results/runs/` for every `generate_response` call — used by `check_run.py`

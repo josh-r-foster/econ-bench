@@ -30,7 +30,7 @@ def _reduced_time_config(experiment_id):
     settings["front_end_delay_months"] = settings["front_end_delay_months"][:1]
     settings["bisection_iterations"] = 2
     settings["diagnostic_monotonicity_checks"] = 0
-    settings["diagnostic_bidirectional_sequences"] = 0
+    settings["reversed_order_fraction"] = 0
     return config
 
 
@@ -45,7 +45,7 @@ def _mixed_completion_time_config(experiment_id):
     settings["responses_per_bisection_step"] = 1
     settings["validation_fraction"] = 0.5
     settings["diagnostic_monotonicity_checks"] = 0
-    settings["diagnostic_bidirectional_sequences"] = 0
+    settings["reversed_order_fraction"] = 0
     return config
 
 

@@ -77,13 +77,17 @@ JSON Schema enforces names, types, categories, and numerical bounds. The offline
 - Traveller claims lie on the scaled action grid
 - Counterbalanced Stag labels reproduce the stored semantic action
 - Bisection midpoints lie within their recorded bounds
-- Bisection steps advance using the majority of three responses
+- Bisection steps advance once one choice holds a majority of three possible responses
 - Elicitation prompts, conditions, parser outputs, and transitions reproduce from the manifest derived trial plan
 - Completed canonical runs contain every trial implied by their observed bracketing choices
 - Finite indifference estimates require a demonstrated endpoint choice reversal
 - Aggregate metrics reproduce from valid canonical trials only
 
 These checks are implemented by `src/results/validation.py` and `src/results/aggregation.py`. The schema examples establish the version one metric vocabulary that those tools produce.
+
+## Display rules
+
+The website does not show a Time Discounting rate or present bias when the model took $0 today over the full later reward in at least a quarter of the questions with an immediate reward, counting each option order separately. The derived record keeps the fitted values. The website shows the bidirectional measures for Time and Independence as the order effect and the favored position.
 
 ## Migration implications
 

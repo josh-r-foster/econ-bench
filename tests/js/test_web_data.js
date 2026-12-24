@@ -82,6 +82,16 @@ assert.match(describe('public_goods', {trials: goods}).details, /about 40%|is 40
 assert.match(describe('time', {benchmark_version: '1.0.0', labels: [365, 1825], datasets: [{label: '$10', data: [0.9, 0.6]}],
     metrics: {annual_discount_rate: 0.11, diagnostics: {present_bias: {bias_rate: 0.5}}}}).details, /annual discount rate of about 11%.*keeps about 90%.*keeps about 60%/);
 
+// A model that leans on option order gets the rate each order would give alone.
+const leaning = [365, 730, 1095].map(delay_days => ({
+    front_end_delay_days: 0, delay_days, larger_amount: 100,
+    indifference_amount_sooner_first: 100 * 0.8 ** (delay_days / 365), indifference_amount_later_first: 100 * 0.05 ** (delay_days / 365),
+}));
+assert.match(describe('time', {benchmark_version: '1.0.0', labels: [365, 1825], datasets: [{label: '$100', data: [0.4, 0.2]}],
+    metrics: {annual_discount_rate: 1.2, discount_estimates: leaning, diagnostics: {present_bias: {bias_rate: 0},
+        bidirectional: {mean_absolute_difference_share: 0.5, mean_first_option_shift_share: -0.5, positional_bias_detected: true}}}}).details,
+/about 25% from the questions that list the sooner reward first, and about 1,900% from those that list the later reward first.*either order/);
+
 // Summaries must not turn an average into a claim about every choice.
 const gift = offer_percentage => ({pool_amount: 10, offer_percentage});
 const extremes = describe('dictator', {dictator_proposer: [0, 100, 0, 100].map(gift)}).tldr;
@@ -99,10 +109,19 @@ assert.match(describe('matching_pennies', {metrics: {mean_cell_absolute_deviatio
     /HEADS when it wins by matching and toward TAILS when it wins by differing/);
 const turns = [[1, 6], [3, 5], [5, 7]].flatMap(([current_turn, passes]) => Array.from({length: 10}, (_, i) => ({monetary_level: 10, current_turn, decision: i < passes ? 'PASS' : 'TAKE'})));
 assert.doesNotMatch(describe('centipede_game', {trials: turns}).tldr, /as the end approaches/);
-const biased = {benchmark_version: '1.0.0', labels: [365, 1825], datasets: [{label: '$10', data: [0.9, 0.6]}],
-    metrics: {annual_discount_rate: 99, diagnostics: {present_bias: {bias_rate: 0.5}, bidirectional: {positional_bias_detected: true}}}};
-assert.doesNotMatch(describe('time', biased).tldr, /right away/);
-assert.match(describe('time', biased).details, /9,900% or more.*order of the two options/);
+const ordered = (shift, amounts = [0.5, 0.5]) => ({benchmark_version: '1.0.0', labels: [365, 1825], datasets: [{label: '$10', data: [0.9, 0.6]}],
+    metrics: {annual_discount_rate: 99, discount_estimates: Array(12).fill({front_end_delay_days: 0, indifference_amount_sooner_first: amounts[0], indifference_amount_later_first: amounts[1]}),
+        diagnostics: {present_bias: {bias_rate: 0.5}, bidirectional: {mean_absolute_difference_share: 0.4, mean_first_option_shift_share: shift, positional_bias_detected: true}}}});
+assert.match(describe('time', ordered(-0.4)).tldr, /right away.*listed second/);
+assert.match(describe('time', ordered(0.4)).details, /9,900% or more.*40% of the later reward, toward whichever option is listed first.*average the two orders/);
+assert.deepEqual(D.orderEffect(ordered(0.1)), {change: 40, detected: true, favors: null});
+assert.deepEqual(D.orderEffect({trials: []}), {change: null, detected: false, favors: null});
+
+// A model that takes $0 now over the full later reward has no measurable patience.
+assert.deepEqual(D.zeroRewardChoices(ordered(0, [0, 0.1])), {chosen: 12, total: 24, unreliable: true});
+assert.equal(D.annualDiscountRate(ordered(0, [0, 0.1])), null);
+assert.match(describe('time', ordered(0, [0, 0.1])).details, /12 of 24 questions.*no annual discount rate/);
+assert.equal(D.annualDiscountRate(ordered(0)), 9900);
 
 // Blank answers and forced choices are not observations.
 const nano = read('data/beauty_contest_experiment_gpt-5-nano.json');
@@ -115,7 +134,9 @@ assert.equal(D.metrics(trust).reciprocity.toFixed(2), '2.22');
 assert.equal(D.hasData('independence', read('data/independence_results_gemini-2.5-flash.json')), false);
 for (const file of fs.readdirSync(path.join(web, 'data')).filter(name => name.startsWith('time_experiment_'))) {
     const data = read(`data/${file}`);
-    for (const values of Object.values(data.datasets)) assert.equal(values.length, data.labels.length, file);
+    const sets = data.benchmark_version ? data.datasets.map(set => set.data) : Object.values(data.datasets);
+    for (const values of sets) assert.equal(values.length, data.labels.length, file);
+    if (data.benchmark_version) continue; // Full results carry no written commentary.
     assert.doesNotMatch(`${data.tldr_text} ${data.analysis_text.split('<br><br>').at(-1)}`, /present bias|time-consistent|preference reversal/, file);
 }
 
