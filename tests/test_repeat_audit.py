@@ -97,12 +97,12 @@ def test_validation_retests_preserve_order_and_bidirectional_checks_reverse_it()
             assert condition["swap_order"] != source["swap_order"]
 
 
-def test_bisection_advances_with_three_response_majority():
+def test_bisection_advances_once_a_majority_is_settled():
     config = experiment_config("time")
     config["settings"]["bisection_iterations"] = 2
     base = bisection_conditions(config, "majority-test")[0]
     trials = []
-    for stage_choice in ("later", "later", "later", "sooner", "sooner", "sooner"):
+    for stage_choice in ("later", "later", "sooner", "later", "sooner"):
         plan = bisection_plan(config, base, trials)
         trials.append({
             "condition": plan.condition,

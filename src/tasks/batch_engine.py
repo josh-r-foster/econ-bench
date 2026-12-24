@@ -211,7 +211,10 @@ class BatchExperiment:
         ) is not None:
             step = list(sequence.trials)
             missing = []
-            for _ in range(plan.condition["bisection_repetitions_per_step"]):
+            # Ask only for the answers that could settle the step. A tiebreaker is
+            # requested in a later round if they disagree.
+            maximum = plan.condition["bisection_repetitions_per_step"]
+            for _ in range(max(1, maximum // 2 + 2 - plan.repetition)):
                 repeat = bisection_plan(self.config, sequence.base, step)
                 if repeat.trial_id in self.answers:
                     step.append(self._trial(repeat))

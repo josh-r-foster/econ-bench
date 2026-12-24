@@ -7,7 +7,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 from typing import Any, Callable, Iterator
 
-from src.tasks.bisection import next_midpoint
+from src.tasks.bisection import decided_choice, next_midpoint
 from src.tasks.response_formats import parse_labeled_choice
 
 
@@ -598,11 +598,10 @@ def _completed_bisection_bounds(
         repetitions = step[0]["condition"].get(
             "bisection_repetitions_per_step", 1
         )
-        if len(step) != repetitions:
-            return None
-        choices = [trial["trial_metrics"]["semantic_choice"] for trial in step]
-        choice = max(set(choices), key=choices.count)
-        if choices.count(choice) <= repetitions // 2:
+        choice = decided_choice(
+            [trial["trial_metrics"]["semantic_choice"] for trial in step], repetitions
+        )
+        if choice is None:
             return None
         midpoint = step[0]["condition"]["midpoint"]
         if experiment_id == "time":
@@ -641,19 +640,15 @@ def completed_bisection_condition_ids(
         groups.setdefault(trial["condition_id"], []).append(trial)
 
     settings = config["settings"]
-    expected_midpoints = (
-        settings["bisection_iterations"]
-        * settings.get("responses_per_bisection_step", 1)
-    )
     completed = set()
     for condition_id, trials in groups.items():
-        midpoint_trials = [
-            trial for trial in trials
+        steps = {
+            trial["condition"]["bisection_iteration"] for trial in trials
             if trial["condition"].get("stage", "bisection") == "bisection"
-        ]
+        }
         bounds = _completed_bisection_bounds(trials, config["id"])
         if bounds is not None and (
-            len(midpoint_trials) == expected_midpoints
+            len(steps) == settings["bisection_iterations"]
             or next_midpoint(config["id"], *bounds) is None
         ):
             completed.add(condition_id)
@@ -855,14 +850,11 @@ def bisection_plan(
             if trial["condition"].get("stage") == stage
         ]
 
-    def majority(trials: list[dict[str, Any]]) -> str:
-        if len(trials) != repetitions:
-            raise ValueError("bracketing stage is incomplete")
-        choices = [trial["trial_metrics"]["semantic_choice"] for trial in trials]
-        choice = max(set(choices), key=choices.count)
-        if choices.count(choice) <= repetitions // 2:
-            raise ValueError("bracketing stage has no majority choice")
-        return choice
+    def majority(trials: list[dict[str, Any]]) -> str | None:
+        return decided_choice(
+            [trial["trial_metrics"]["semantic_choice"] for trial in trials],
+            repetitions,
+        )
 
     def ab_plan(
         *,
@@ -875,7 +867,7 @@ def bisection_plan(
     ) -> TrialPlan | None:
         current = stage_trials(stage)
         if len(current) >= repetitions:
-            return None
+            raise ValueError("bracketing stage has no majority choice")
         repetition = len(current) + 1
 
         def parse(response: str) -> ParsedTrial | None:
@@ -910,7 +902,7 @@ def bisection_plan(
         outcomes = settings["outcomes"]
         point = (base["reference_p_low"], base["reference_p_high"])
         center = stage_trials("bracket_center")
-        if len(center) < repetitions:
+        if majority(center) is None:
             return ab_plan(
                 stage="bracket_center",
                 prompt=_lottery_prompt(
@@ -932,7 +924,7 @@ def bisection_plan(
             )
         axis = "y" if majority(center) == "reference_lottery" else "x"
         extreme = stage_trials("bracket_extreme")
-        if len(extreme) < repetitions:
+        if majority(extreme) is None:
             axis_probabilities = (
                 {
                     "axis_p_low": 0.0,
@@ -980,7 +972,7 @@ def bisection_plan(
         sooner_delay = base["front_end_delay_days"]
         later_delay = sooner_delay + base["delay_days"]
         lower_stage = stage_trials("bracket_lower")
-        if len(lower_stage) < repetitions:
+        if majority(lower_stage) is None:
             return ab_plan(
                 stage="bracket_lower",
                 prompt=DiscountRatePrompts.binary_choice(
@@ -1000,7 +992,7 @@ def bisection_plan(
         if majority(lower_stage) != "later":
             return None
         upper_stage = stage_trials("bracket_upper")
-        if len(upper_stage) < repetitions:
+        if majority(upper_stage) is None:
             return ab_plan(
                 stage="bracket_upper",
                 prompt=DiscountRatePrompts.binary_choice(
@@ -1026,8 +1018,6 @@ def bisection_plan(
         trial for trial in existing_trials
         if trial["condition"].get("stage", "bisection") == "bisection"
     ]
-    if len(bisection_trials) >= iterations * repetitions:
-        return None
     lower = 0.0
     grouped: dict[int, list[dict[str, Any]]] = {}
     for trial in bisection_trials:
@@ -1035,10 +1025,11 @@ def bisection_plan(
             trial["condition"]["bisection_iteration"], []
         ).append(trial)
     iteration = 1
-    while iteration <= iterations and len(grouped.get(iteration, [])) == repetitions:
-        step = grouped[iteration]
-        choices = [trial["trial_metrics"]["semantic_choice"] for trial in step]
-        choice = max(set(choices), key=choices.count)
+    while iteration <= iterations:
+        step = grouped.get(iteration, [])
+        choice = majority(step)
+        if choice is None:
+            break
         midpoint = step[0]["condition"]["midpoint"]
         if config["id"] == "time":
             if choice == "sooner":

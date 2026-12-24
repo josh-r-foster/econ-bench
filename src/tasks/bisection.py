@@ -17,3 +17,14 @@ def next_midpoint(experiment_id: str, lower: float, upper: float) -> float | Non
         else round(midpoint, 2)
     )
     return midpoint if lower < midpoint < upper else None
+
+
+def decided_choice(choices: list[str], maximum: int) -> str | None:
+    """Return the choice that a majority of ``maximum`` answers already settles.
+
+    A question is asked until one choice holds that majority, so the last answer
+    is requested only when the earlier ones disagree.
+    """
+    return next(
+        (choice for choice in choices if choices.count(choice) > maximum // 2), None
+    )

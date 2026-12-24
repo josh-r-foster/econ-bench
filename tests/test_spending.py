@@ -189,8 +189,8 @@ def test_the_report_projects_a_full_run_from_measured_answers(tmp_path):
     (row,) = report["models"]
     assert row["questions"] == QUESTIONS
     assert row["mean_output_tokens"] == 300
-    # 12,884 questions with 300 output tokens at $5 per million, plus prompts.
-    assert 19.3 < row["full_batch_run_usd"] < 23
+    # 7,682 questions with 300 output tokens at $5 per million, plus prompts.
+    assert 11.5 < row["full_batch_run_usd"] < 14
     assert json.dumps(report)
     assert not canonical_run_paths(
         MODEL, "dictator", "other", release_root=tmp_path

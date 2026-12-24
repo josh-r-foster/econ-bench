@@ -77,7 +77,7 @@ JSON Schema enforces names, types, categories, and numerical bounds. The offline
 - Traveller claims lie on the scaled action grid
 - Counterbalanced Stag labels reproduce the stored semantic action
 - Bisection midpoints lie within their recorded bounds
-- Bisection steps advance using the majority of three responses
+- Bisection steps advance once one choice holds a majority of three possible responses
 - Elicitation prompts, conditions, parser outputs, and transitions reproduce from the manifest derived trial plan
 - Completed canonical runs contain every trial implied by their observed bracketing choices
 - Finite indifference estimates require a demonstrated endpoint choice reversal

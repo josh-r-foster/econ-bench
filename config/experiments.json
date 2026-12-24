@@ -51,7 +51,7 @@
           1000
         ],
         "grid_divisions": 12,
-        "bisection_iterations": 10,
+        "bisection_iterations": 7,
         "responses_per_bisection_step": 3,
         "validation_fraction": 0.1,
         "run_diagnostics": true,
@@ -92,7 +92,7 @@
           12
         ],
         "days_per_month": 30.42,
-        "bisection_iterations": 10,
+        "bisection_iterations": 7,
         "responses_per_bisection_step": 3,
         "validation_fraction": 0.1,
         "run_diagnostics": true,

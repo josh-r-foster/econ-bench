@@ -30,7 +30,7 @@ A later review removed 30 Trust receiver calls whose only feasible answer was ze
 
 ## Option order review of 2026-12-24
 
-The first full results showed that some models favor one position in Time and Independence. Every primary condition in those two experiments is now asked in both option orders. The planner schedules 4,983 Independence calls, 5,441 Time calls, and 12,884 calls per model. Earlier call counts in this record are historical.
+The first full results showed that some models favor one position in Time and Independence. Every primary condition in those two experiments is now asked in both option orders. To limit the added calls, a step stops once two answers agree and each sequence uses seven midpoints instead of ten. When every pair of answers agrees, the planner schedules 2,499 Independence calls, 2,723 Time calls, and 7,682 calls per model. Tiebreakers add to these counts. Rescoring the `openai-001` answers under these rules changed the Independence deviation by at most 0.1 percentage points. Earlier call counts in this record are historical.
 
 ## Final audit corrections
 

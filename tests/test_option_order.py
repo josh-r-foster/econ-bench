@@ -7,7 +7,11 @@ import pytest
 from src.results.io import read_jsonl
 from src.tasks import engine
 from src.tasks.config import experiment_config
-from src.tasks.specs import bidirectional_bisection_conditions, bisection_conditions
+from src.tasks.specs import (
+    bidirectional_bisection_conditions,
+    bisection_conditions,
+    bisection_plan,
+)
 from tests import test_task_review as sim
 
 
@@ -139,3 +143,24 @@ def test_matching_answers_are_kept_and_only_the_rest_requested(tmp_path, monkeyp
         if trial["trial_id"] in kept:
             assert trial["started_at"] == kept[trial["trial_id"]]["started_at"]
     assert len(read_jsonl(late["paths"].raw)) == full_calls
+
+
+def test_a_third_answer_is_requested_only_after_a_disagreement():
+    config = experiment_config("time")
+    base = bisection_conditions(config, "s")[0]
+
+    def ask(choices):
+        trials = []
+        for choice in choices:
+            plan = bisection_plan(config, base, trials)
+            trials.append({
+                "condition": plan.condition,
+                "trial_metrics": {"semantic_choice": choice},
+                "validity": {"status": "valid"},
+            })
+        return bisection_plan(config, base, trials).condition
+
+    agreed = ask(["later", "later"])
+    assert (agreed["stage"], agreed["bisection_repetition"]) == ("bracket_upper", 1)
+    split = ask(["later", "sooner"])
+    assert (split["stage"], split["bisection_repetition"]) == ("bracket_lower", 3)

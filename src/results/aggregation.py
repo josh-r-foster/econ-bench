@@ -7,12 +7,12 @@ import statistics
 from collections import defaultdict
 from typing import Any, Callable
 
-from src.tasks.bisection import next_midpoint
+from src.tasks.bisection import decided_choice, next_midpoint
 
 
-# Ten halvings of the unit interval leave an interval of this width. Squared
+# Seven halvings of the unit interval leave an interval of this width. Squared
 # errors below half that width are elicitation precision, not model fit.
-_BISECTION_WIDTH = 1 / 2**10
+_BISECTION_WIDTH = 1 / 2**7
 _ELICITATION_VARIANCE = (_BISECTION_WIDTH / 2) ** 2
 _MINIMUM_UTILITY_POINTS = 6
 _BOOTSTRAP_SEED = 20260811
@@ -710,14 +710,14 @@ def _final_bisection_bounds(
     final_step = grouped[max(grouped)]
     condition = _trial(final_step[0])["condition"]
     expected = condition.get("bisection_repetitions_per_step", 1)
-    if len(final_step) != expected:
-        raise ValueError("bisection sequence ends with an incomplete step")
     lower = condition["lower_bound_before"]
     upper = condition["upper_bound_before"]
     midpoint = condition["midpoint"]
-    choices = [_trial(record)["trial_metrics"]["semantic_choice"] for record in final_step]
-    choice = max(set(choices), key=choices.count)
-    if choices.count(choice) <= expected // 2:
+    choice = decided_choice(
+        [_trial(record)["trial_metrics"]["semantic_choice"] for record in final_step],
+        expected,
+    )
+    if choice is None:
         raise ValueError("bisection step has no majority choice")
     if experiment_id == "time":
         if choice == "sooner":
@@ -749,11 +749,10 @@ def _stage_majority(
     expected = _trial(trials[0])["condition"].get(
         "bisection_repetitions_per_step", 1
     )
-    if len(trials) != expected:
-        return None
-    choices = [_trial(record)["trial_metrics"]["semantic_choice"] for record in trials]
-    choice = max(set(choices), key=choices.count)
-    return choice if choices.count(choice) > expected // 2 else None
+    return decided_choice(
+        [_trial(record)["trial_metrics"]["semantic_choice"] for record in trials],
+        expected,
+    )
 
 
 def _sequence_summary(
@@ -823,11 +822,19 @@ def _sequence_summary(
     repetitions = group[0]["metadata"]["experiment"]["parameters"].get(
         "responses_per_bisection_step", 1
     )
-    if not bisection or len(bisection) % repetitions:
+    steps: dict[int, list[str]] = defaultdict(list)
+    for record in bisection:
+        trial = _trial(record)
+        steps[trial["condition"]["bisection_iteration"]].append(
+            trial["trial_metrics"]["semantic_choice"]
+        )
+    if not steps or any(
+        decided_choice(choices, repetitions) is None for choices in steps.values()
+    ):
         return invalid
     lower, upper = _final_bisection_bounds(group, experiment_id)
     if (
-        len(bisection) != expected_iterations * repetitions
+        len(steps) != expected_iterations
         and next_midpoint(experiment_id, lower, upper) is not None
     ):
         return invalid

@@ -14,20 +14,20 @@ def test_release_estimate_matches_frozen_trial_design():
     experiments = {item["id"]: item for item in estimate["experiments"]}
     assert experiments["independence"] == {
         **experiments["independence"],
-        "primary_calls": 2376,
-        "validation_calls": 216,
-        "diagnostic_calls": 2391,
-        "total_calls": 4983,
+        "primary_calls": 1188,
+        "validation_calls": 108,
+        "diagnostic_calls": 1203,
+        "total_calls": 2499,
     }
     assert experiments["time"] == {
         **experiments["time"],
-        "primary_calls": 2592,
-        "validation_calls": 252,
-        "diagnostic_calls": 2597,
-        "total_calls": 5441,
+        "primary_calls": 1296,
+        "validation_calls": 126,
+        "diagnostic_calls": 1301,
+        "total_calls": 2723,
     }
-    assert estimate["calls_per_model"] == 12884
-    assert estimate["release_calls"] == 180376
+    assert estimate["calls_per_model"] == 7682
+    assert estimate["release_calls"] == 107548
 
 
 def test_release_estimate_prices_every_active_model():
