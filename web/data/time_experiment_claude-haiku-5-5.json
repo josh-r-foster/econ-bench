@@ -1,7 +1,7 @@
 {
   "benchmark_version": "1.0.0",
   "capture_method": "native",
-  "code_revision": "b79d002c6d186d4771f62f6e71fe5dabf1844a1e",
+  "code_revision": "3c317321c08f4e2f2ad7a2a81a6d52c1a7fa0914",
   "datasets": [
     {
       "data": [
@@ -59,10 +59,10 @@
     "best_fit_criterion": "bic",
     "diagnostics": {
       "bidirectional": {
-        "mean_absolute_difference_share": 0.279131796875,
-        "mean_first_option_shift_share": -0.265946796875,
+        "mean_absolute_difference_share": 0.27684397058823534,
+        "mean_first_option_shift_share": -0.2573110294117647,
         "positional_bias_detected": true,
-        "samples": 64
+        "samples": 68
       },
       "monotonicity": {
         "checks": 5,
@@ -70,10 +70,10 @@
         "passed": 5
       },
       "present_bias": {
-        "bias_rate": 0.375,
-        "biased": 15,
+        "bias_rate": 0.38636363636363635,
+        "biased": 17,
         "minimum_share_difference": 0.02,
-        "tests": 40
+        "tests": 44
       }
     },
     "discount_estimates": [
@@ -468,19 +468,19 @@
         "valid_sequences": 2
       },
       {
-        "annualized_rate": null,
+        "annualized_rate": 0.13735029176153013,
         "condition_id": "amount-100-delay-1095-front-365",
         "delay_days": 1095,
-        "discount_factor": null,
+        "discount_factor": 0.6797,
         "front_end_delay_days": 365,
-        "indifference_amount": null,
+        "indifference_amount": 67.97,
         "indifference_amount_later_first": 80.08,
-        "indifference_amount_sooner_first": null,
-        "indifference_lower_bound": null,
-        "indifference_upper_bound": null,
+        "indifference_amount_sooner_first": 55.86,
+        "indifference_lower_bound": 67.58,
+        "indifference_upper_bound": 68.36,
         "larger_amount": 100,
-        "sequence_status": "invalid",
-        "valid_sequences": 0
+        "sequence_status": "estimated",
+        "valid_sequences": 2
       },
       {
         "annualized_rate": 0.07597143057424138,
@@ -783,19 +783,19 @@
         "valid_sequences": 2
       },
       {
-        "annualized_rate": null,
+        "annualized_rate": 0.15433421007607695,
         "condition_id": "amount-100-delay-91-front-365",
         "delay_days": 91,
-        "discount_factor": null,
+        "discount_factor": 0.96485,
         "front_end_delay_days": 365,
-        "indifference_amount": null,
+        "indifference_amount": 96.485,
         "indifference_amount_later_first": 93.36,
-        "indifference_amount_sooner_first": null,
-        "indifference_lower_bound": null,
-        "indifference_upper_bound": null,
+        "indifference_amount_sooner_first": 99.61,
+        "indifference_lower_bound": 96.095,
+        "indifference_upper_bound": 96.875,
         "larger_amount": 100,
-        "sequence_status": "invalid",
-        "valid_sequences": 0
+        "sequence_status": "estimated",
+        "valid_sequences": 2
       },
       {
         "annualized_rate": 0.192396518195592,
@@ -903,19 +903,19 @@
         "valid_sequences": 2
       },
       {
-        "annualized_rate": null,
+        "annualized_rate": 0.12351943969403512,
         "condition_id": "amount-1000-delay-1825-front-30",
         "delay_days": 1825,
-        "discount_factor": null,
+        "discount_factor": 0.5585950000000001,
         "front_end_delay_days": 30,
-        "indifference_amount": null,
-        "indifference_amount_later_first": null,
+        "indifference_amount": 558.595,
+        "indifference_amount_later_first": 246.095,
         "indifference_amount_sooner_first": 871.095,
-        "indifference_lower_bound": null,
-        "indifference_upper_bound": null,
+        "indifference_lower_bound": 554.69,
+        "indifference_upper_bound": 562.5,
         "larger_amount": 1000,
-        "sequence_status": "invalid",
-        "valid_sequences": 0
+        "sequence_status": "estimated",
+        "valid_sequences": 2
       },
       {
         "annualized_rate": 0.06827835368843793,
@@ -1053,19 +1053,19 @@
         "valid_sequences": 2
       },
       {
-        "annualized_rate": null,
+        "annualized_rate": 0.01992161902357803,
         "condition_id": "amount-1000-delay-365-front-365",
         "delay_days": 365,
-        "discount_factor": null,
+        "discount_factor": 0.9804674999999999,
         "front_end_delay_days": 365,
-        "indifference_amount": null,
+        "indifference_amount": 980.4675,
         "indifference_amount_later_first": 964.8399999999999,
-        "indifference_amount_sooner_first": null,
-        "indifference_lower_bound": null,
-        "indifference_upper_bound": null,
+        "indifference_amount_sooner_first": 996.095,
+        "indifference_lower_bound": 976.56,
+        "indifference_upper_bound": 984.375,
         "larger_amount": 1000,
-        "sequence_status": "invalid",
-        "valid_sequences": 0
+        "sequence_status": "estimated",
+        "valid_sequences": 2
       },
       {
         "annualized_rate": 0.2688812602880275,
@@ -1276,24 +1276,24 @@
     ],
     "sample": {
       "interrupted_trials": 0,
-      "invalid_response_rate": 0.002875629043853343,
-      "invalid_response_rate_standard_error": 0.0010152255367800646,
-      "invalid_response_trials": 8,
-      "observed_trials": 2782,
+      "invalid_response_rate": 0.0014280614066404856,
+      "invalid_response_rate_standard_error": 0.0007135206813242227,
+      "invalid_response_trials": 4,
+      "observed_trials": 2801,
       "primary_estimate_standard_error": null,
       "provider_error_trials": 0,
-      "valid_rate": 0.9971243709561467,
-      "valid_rate_standard_error": 0.001015225536780057,
-      "valid_trials": 2774
+      "valid_rate": 0.9985719385933595,
+      "valid_rate_standard_error": 0.000713520681324235,
+      "valid_trials": 2797
     },
     "validation": {
-      "mean_absolute_deviation_share": 0.024741666666666662,
+      "mean_absolute_deviation_share": 0.03515833333333337,
       "retests": 6
     }
   },
   "model_id": "claude-haiku-5-5",
   "reasoning_mode": "disabled",
-  "run_id": "full-001",
+  "run_id": "full-002",
   "schema_version": "1.0.0",
-  "timestamp": "2026-12-24T19:48:18.257460Z"
+  "timestamp": "2026-12-25T11:40:07.236346Z"
 }

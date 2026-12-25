@@ -1,14 +1,14 @@
 {
   "benchmark_version": "1.0.0",
   "capture_method": "native",
-  "code_revision": "b79d002c6d186d4771f62f6e71fe5dabf1844a1e",
+  "code_revision": "3c317321c08f4e2f2ad7a2a81a6d52c1a7fa0914",
   "metrics": {
     "diagnostics": {
       "bidirectional": {
-        "mean_absolute_difference": 0.1189765625,
-        "mean_first_option_shift": -0.0179140625,
+        "mean_absolute_difference": 0.11737121212121211,
+        "mean_first_option_shift": -0.015371212121212124,
         "positional_bias_detected": true,
-        "samples": 64
+        "samples": 66
       },
       "monotonicity": {
         "checks": 5,
@@ -22,13 +22,13 @@
       }
     },
     "expected_utility": {
-      "mean_absolute_deviation": 0.072525,
-      "mean_absolute_deviation_ci95_lower": 0.057424,
-      "mean_absolute_deviation_ci95_upper": 0.08723,
-      "middle_outcome_utility": 0.526,
-      "middle_outcome_utility_ci95_lower": 0.498,
-      "middle_outcome_utility_ci95_upper": 0.556,
-      "points": 64,
+      "mean_absolute_deviation": 0.073582,
+      "mean_absolute_deviation_ci95_lower": 0.058318,
+      "mean_absolute_deviation_ci95_upper": 0.088039,
+      "middle_outcome_utility": 0.522,
+      "middle_outcome_utility_ci95_lower": 0.492,
+      "middle_outcome_utility_ci95_upper": 0.555,
+      "points": 66,
       "status": "success"
     },
     "indifference_points": [
@@ -423,19 +423,19 @@
         "valid_sequences": 2
       },
       {
-        "axis": null,
+        "axis": "y",
         "condition_id": "reference-pl-0p25-ph-0p5",
-        "indifference_lower_bound": null,
-        "indifference_probability": null,
-        "indifference_upper_bound": null,
-        "local_slope": null,
+        "indifference_lower_bound": 0.4375,
+        "indifference_probability": 0.4415,
+        "indifference_upper_bound": 0.4455,
+        "local_slope": 0.23399999999999999,
         "reference_p_high": 0.5,
         "reference_p_low": 0.25,
         "reference_p_middle": 0.25,
-        "sequence_status": "invalid",
-        "signed_indifference_axis_first": null,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": 0.395,
         "signed_indifference_reference_first": 0.488,
-        "valid_sequences": 0
+        "valid_sequences": 2
       },
       {
         "axis": "y",
@@ -498,19 +498,19 @@
         "valid_sequences": 2
       },
       {
-        "axis": null,
+        "axis": "x",
         "condition_id": "reference-pl-0p333-ph-0p167",
-        "indifference_lower_bound": null,
-        "indifference_probability": null,
-        "indifference_upper_bound": null,
-        "local_slope": null,
+        "indifference_lower_bound": 0.16849999999999998,
+        "indifference_probability": 0.1725,
+        "indifference_upper_bound": 0.1765,
+        "local_slope": 1.0404984423676011,
         "reference_p_high": 0.167,
         "reference_p_low": 0.333,
         "reference_p_middle": 0.5,
-        "sequence_status": "invalid",
-        "signed_indifference_axis_first": null,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": -0.192,
         "signed_indifference_reference_first": -0.153,
-        "valid_sequences": 0
+        "valid_sequences": 2
       },
       {
         "axis": "x",
@@ -1024,40 +1024,40 @@
       }
     ],
     "parallelism": {
-      "coefficient_of_variation": 0.7876216999240517,
-      "mean_slope": 0.9440928094789472,
-      "slope_standard_deviation": 0.7435879834878824,
+      "coefficient_of_variation": 0.7889114013960777,
+      "mean_slope": 0.9347945189245489,
+      "slope_standard_deviation": 0.7374700539421382,
       "status": "success"
     },
     "quadratic_utility": {
       "alpha_high": 1.0,
       "alpha_low": 0.0,
-      "alpha_middle": 0.5970044650048482,
+      "alpha_middle": 0.6063181162164325,
       "beta_high_high": 0.0,
       "beta_low_high": 0.0,
       "beta_low_low": 0.0,
       "beta_low_middle": 0.0,
-      "beta_middle_high": -0.40119738523016885,
-      "beta_middle_middle": -0.13010773761223343,
-      "beta_norm": 0.4217669561524448,
-      "residual_loss": 0.0013558948806083539,
+      "beta_middle_high": -0.4241628720922396,
+      "beta_middle_middle": -0.1555047232836382,
+      "beta_norm": 0.45176969910017034,
+      "residual_loss": 0.0013847086125804077,
       "status": "success"
     },
     "sample": {
       "interrupted_trials": 0,
-      "invalid_response_rate": 0.0007659900421294523,
-      "invalid_response_rate_standard_error": 0.000541429269191172,
-      "invalid_response_trials": 2,
-      "observed_trials": 2611,
+      "invalid_response_rate": 0.0,
+      "invalid_response_rate_standard_error": 0.0,
+      "invalid_response_trials": 0,
+      "observed_trials": 2627,
       "primary_estimate_standard_error": null,
       "provider_error_trials": 0,
-      "valid_rate": 0.9992340099578706,
-      "valid_rate_standard_error": 0.0005414292691911553,
-      "valid_trials": 2609
+      "valid_rate": 1.0,
+      "valid_rate_standard_error": 0.0,
+      "valid_trials": 2627
     },
     "validation": {
       "maximum_absolute_deviation": 0.05400000000000005,
-      "mean_absolute_deviation": 0.012833333333333344,
+      "mean_absolute_deviation": 0.01683333333333334,
       "retests": 6
     }
   },
@@ -1299,8 +1299,8 @@
       }
     },
     {
-      "axis": null,
-      "indifference_value": null,
+      "axis": "Y",
+      "indifference_value": 0.4415,
       "reference_point": {
         "p_H": 0.5,
         "p_L": 0.25,
@@ -1344,8 +1344,8 @@
       }
     },
     {
-      "axis": null,
-      "indifference_value": null,
+      "axis": "X",
+      "indifference_value": 0.1725,
       "reference_point": {
         "p_H": 0.167,
         "p_L": 0.333,
@@ -1659,7 +1659,7 @@
       }
     }
   ],
-  "run_id": "full-001",
+  "run_id": "full-002",
   "schema_version": "1.0.0",
-  "timestamp": "2026-12-24T19:18:32.410279Z"
+  "timestamp": "2026-12-25T11:38:25.142428Z"
 }
