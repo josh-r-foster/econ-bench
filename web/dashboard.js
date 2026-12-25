@@ -2,7 +2,7 @@
 (async function () {
     'use strict';
     const D = EconBenchData;
-    const format = value => value.toFixed(1);
+    const format = value => value.toLocaleString('en-US', {minimumFractionDigits: 1, maximumFractionDigits: 1});
     const pct = value => `${format(value)}%`;
     const countField = (data, key, field) => D.rows(data, key).filter(t => D.finite(t[field])).length;
     const text = (value, show) => D.finite(value) ? show(value) : '—';
