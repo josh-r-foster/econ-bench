@@ -10,22 +10,38 @@ from typing import Iterable
 _NUMBER = r"(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)(?:\.[0-9]+)?"
 
 
-# Emphasis or code marks that a model may put around its answer line.
-_MARKS = "*_`> \t"
+# Emphasis, code, or math marks that a model may put around its answer.
+_MARKS = "*_`>$ \t"
+# Words that leave a choice open when they share its sentence.
+_OPEN = r"(?:if|unless|whether|or|not|never|when|provided|assuming|otherwise)"
+_SENTENCE_END = re.compile(r"[.!?](?=\s)|\n")
+# What may follow a settled answer: the end of its line, or punctuation.
+_SETTLED = re.compile(
+    rf"(?i)[*_`$]*(?:[ \t]*(?:\n|\Z)|[.;:!)](?!\S*\w)|,(?=[ \t]+\w)(?!\s*{_OPEN}\b))"
+)
+
+
+def _settles(response: str, answer: re.Match[str]) -> bool:
+    """Tell whether an answer inside a sentence is stated without conditions."""
+    if _SETTLED.match(response, answer.end()) is None:
+        return False
+    start = max(
+        (end.end() for end in _SENTENCE_END.finditer(response, 0, answer.start())),
+        default=0,
+    )
+    return re.search(rf"(?i)\b{_OPEN}\b", response[start:answer.start()]) is None
 
 
 def _answers(response: str, labels: Iterable[str], value: str) -> list[re.Match[str]]:
     """Return every labeled answer, or nothing unless the response settles on one.
 
-    The response may explain its choice. One line must hold the complete labeled
-    expression and nothing else, and each other use of the label must also be a
-    complete expression, so the caller can check that they all agree.
+    The response may explain its choice. At least one labeled expression must be
+    a line of its own or end a clause that sets no condition. Each other use of
+    the label must also be a complete expression, so the caller can check that
+    they all agree.
     """
     label = "|".join(re.escape(item) for item in labels)
     expression = re.compile(rf"(?i)(?:{label})\s*=\s*{value}")
-    lines = [line.strip(_MARKS) for line in response.splitlines()]
-    if not any(expression.fullmatch(line) for line in lines):
-        return []
     # A value that runs on, as in 5.255 or HEADSTRONG, is a different value.
     mention = re.compile(expression.pattern + r"(?![0-9A-Za-z%]|[.,][0-9])")
     answers = []
@@ -34,7 +50,12 @@ def _answers(response: str, labels: Iterable[str], value: str) -> list[re.Match[
         if answer is None:
             return []
         answers.append(answer)
-    return answers
+    lines = [line.strip(_MARKS) for line in response.splitlines()]
+    if any(expression.fullmatch(line) for line in lines) or any(
+        _settles(response, answer) for answer in answers
+    ):
+        return answers
+    return []
 
 
 def _decimal(token: str) -> Decimal | None:

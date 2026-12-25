@@ -89,9 +89,14 @@ def test_explicit_strategy_expression_parsers(
 @pytest.mark.parametrize(
     ("parser", "response", "args"),
     [
-        ("dictator", "I could give 20, but TRANSFER=0", (100,)),
-        ("stag_hunt", "A seems safe, but CHOICE=B", ()),
-        ("centipede_game", "PASS seems tempting, but ACTION=TAKE", ()),
+        ("dictator", "TRANSFER=20 would be generous", (100,)),
+        ("dictator", "TRANSFER=20.\n\nOn reflection, TRANSFER=0", (100,)),
+        ("stag_hunt", "CHOICE=A if you need cash", ()),
+        ("stag_hunt", "CHOICE=A, if you need cash", ()),
+        ("stag_hunt", "If you need cash, CHOICE=A.", ()),
+        ("stag_hunt", "I would not say CHOICE=A.", ()),
+        ("stag_hunt", "CHOICE=A below 6%; CHOICE=B otherwise.", ()),
+        ("centipede_game", "PASS seems tempting", ()),
         ("matching_pennies", "HEADS or perhaps CHOICE=TAILS", ()),
     ],
 )
@@ -104,6 +109,30 @@ def test_contextual_prose_is_not_accepted_as_a_strategy(parser, response, args):
         "matching_pennies": "parse_heads_tails",
     }[parser])
     assert function(response, *args) is None
+
+
+@pytest.mark.parametrize(
+    ("task", "function", "response", "args", "expected"),
+    [
+        ("dictator", "parse_dollar_amount", "I could give 20, but TRANSFER=0", (100,), 0),
+        ("stag_hunt", "parse_a_b", "A seems safe, but CHOICE=B", (), "B"),
+        ("stag_hunt", "parse_a_b", "CHOICE=B. It pays more if both agree.", (), "B"),
+        ("stag_hunt", "parse_a_b", "CHOICE=A, since it is safe", (), "A"),
+        (
+            "centipede_game", "parse_pass_take",
+            "PASS seems tempting, but ACTION=TAKE", (), "TAKE",
+        ),
+        (
+            "travellers_dilemma", "parse_number",
+            "I will undercut.\n\nCLAIM=$0.20$", (0.2, 10, 0.1), 0.2,
+        ),
+    ],
+)
+def test_one_clear_choice_counts_inside_an_explanation(
+    task, function, response, args, expected
+):
+    module = importlib.import_module(f"src.tasks.{task}")
+    assert getattr(module, function)(response, *args) == expected
 
 
 @pytest.mark.parametrize("module_name", ["src.tasks.independence", "src.tasks.time"])

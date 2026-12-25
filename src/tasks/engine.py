@@ -235,6 +235,25 @@ def _replace_metadata(records: list[dict[str, Any]], metadata: dict[str, Any]) -
         record["metadata"] = copy.deepcopy(metadata)
 
 
+def _read_answer(plan: TrialPlan, response: str) -> dict[str, Any]:
+    """Return the trial fields that follow from reading a response."""
+    parsed = plan.parser(response) if response else None
+    if parsed is None:
+        return {
+            "parser_name": plan.parser_name, "parser_status": "rejected",
+            "parsed_value": None, "validity_status": "invalid_response",
+            "trial_metrics": {}, "parser_error_code": "unparseable_response",
+            "parser_error_message": "Response does not match the allowed response format",
+            "validity_reason_code": "unparseable_response",
+            "validity_reason": "Response does not identify a feasible substantive choice",
+        }
+    return {
+        "parser_name": plan.parser_name, "parser_status": "parsed",
+        "parsed_value": parsed.value, "validity_status": "valid",
+        "trial_metrics": parsed.metrics,
+    }
+
+
 def _trial_from_completion(plan: TrialPlan, sequence_index: int, completion) -> dict[str, Any]:
     observed = {
         "attempts": completion.attempts,
@@ -275,31 +294,13 @@ def _trial_from_completion(plan: TrialPlan, sequence_index: int, completion) -> 
         )
 
     response = completion.response if completion.response is not None else ""
-    parsed = plan.parser(response) if response else None
-    if parsed is None:
-        return build_trial(
-            trial_id=plan.trial_id, sequence_index=sequence_index,
-            condition_id=plan.condition_id, condition=plan.condition,
-            repetition=plan.repetition, role=plan.role,
-            started_at=completion.started_at, completed_at=completion.completed_at,
-            prompt_text=plan.prompt, raw_response=response,
-            parser_name=plan.parser_name, parser_status="rejected", parsed_value=None,
-            validity_status="invalid_response", trial_metrics={},
-            parser_error_code="unparseable_response",
-            parser_error_message="Response does not match the allowed response format",
-            validity_reason_code="unparseable_response",
-            validity_reason="Response does not identify a feasible substantive choice",
-            **observed,
-        )
-
     return build_trial(
         trial_id=plan.trial_id, sequence_index=sequence_index,
         condition_id=plan.condition_id, condition=plan.condition,
         repetition=plan.repetition, role=plan.role,
         started_at=completion.started_at, completed_at=completion.completed_at,
         prompt_text=plan.prompt, raw_response=response,
-        parser_name=plan.parser_name, parser_status="parsed", parsed_value=parsed.value,
-        validity_status="valid", trial_metrics=parsed.metrics, **observed,
+        **_read_answer(plan, response), **observed,
     )
 
 
@@ -353,7 +354,8 @@ def reusable_trials(
 
     The model, its request settings, and the protocol must be the same. Only the
     experiment settings may differ, because each answer is kept only if the
-    current plan asks exactly the same question.
+    current plan asks exactly the same question. Rejected answers are kept too,
+    because asking again would replace them with a second chance.
     """
     records = read_jsonl(path)
     earlier = records[0]["metadata"]
@@ -370,7 +372,7 @@ def reusable_trials(
     return {
         record["trial"]["trial_id"]: record["trial"]
         for record in records
-        if record["trial"]["validity"]["status"] == "valid"
+        if record["trial"]["validity"]["status"] in {"valid", "invalid_response"}
     }
 
 
@@ -383,7 +385,19 @@ def _matching_trial(
         for field in ("condition_id", "condition", "repetition", "role")
     ):
         return None
-    return {**copy.deepcopy(trial), "sequence_index": sequence_index}
+    # The answer is read again, so that every answer in a run follows one rule.
+    kept = {**copy.deepcopy(trial), "sequence_index": sequence_index}
+    response = trial["response"]["raw_text"]
+    return {**kept, **{
+        field: value for field, value in build_trial(
+            trial_id=plan.trial_id, sequence_index=sequence_index,
+            condition_id=plan.condition_id, condition=plan.condition,
+            repetition=plan.repetition, role=plan.role,
+            started_at=trial["started_at"], completed_at=trial["completed_at"],
+            prompt_text=plan.prompt, raw_response=response,
+            **_read_answer(plan, response),
+        ).items() if field in {"parser", "validity", "trial_metrics"}
+    }}
 
 
 def load_completed_run(
