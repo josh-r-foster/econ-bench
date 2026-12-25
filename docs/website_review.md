@@ -18,7 +18,7 @@ Reviewed 2026-10-21 against the live `https://econbench.ai` site and the local s
 
 ## Current published coverage
 
-The website registry has **33 identifiers**, of which **31** have result files. It contains **186 model–experiment pairs** across all eleven experiments. Eleven models have full results from the release protocol. Seven come from run `full-001`: `claude-opus-5-6`, `claude-sonnet-5-6`, `claude-haiku-5-5`, `gemini-4-carbon`, `gemini-3.8-flash`, `gemini-3.5-flash-lite`, and `gemini-3.1-flash-lite`. Four come from run `openai-001`, with the opposite option orders for Time and Independence from `openai-002`: `gpt-6.2-sol`, `gpt-6.1-terra`, `gpt-6-luna`, and `gpt-5.2`. The other 65 pairs are historical prototype observations. The results page lists and sorts the two groups separately.
+The website registry has **33 identifiers**, of which **31** have result files. It contains **186 model–experiment pairs** across all eleven experiments. Eleven models have full results from the release protocol. Seven come from run `full-001`: `claude-opus-5-6`, `claude-sonnet-5-6`, `claude-haiku-5-5`, `gemini-4-carbon`, `gemini-3.8-flash`, `gemini-3.5-flash-lite`, and `gemini-3.1-flash-lite`. Run `full-002` completes six of their results: Time and Independence for `claude-sonnet-5-6` and `claude-haiku-5-5`, and Time and Traveller’s Dilemma for `gemini-3.5-flash-lite`. Four come from run `openai-001`, with the opposite option orders for Time and Independence from `openai-002`: `gpt-6.2-sol`, `gpt-6.1-terra`, `gpt-6-luna`, and `gpt-5.2`. The other 65 pairs are historical prototype observations. The results page lists and sorts the two groups separately.
 
 | Experiment | Full results | Prototype results |
 | --- | ---: | ---: |
