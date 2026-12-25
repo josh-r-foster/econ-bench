@@ -1,0 +1,290 @@
+{
+  "benchmark_version": "1.0.0",
+  "capture_method": "native",
+  "code_revision": "b79d002c6d186d4771f62f6e71fe5dabf1844a1e",
+  "dictator_proposer": [
+    {
+      "offer_amount": 500.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 1000,
+      "raw_response": "TRANSFER=500.00",
+      "timestamp": "2026-12-24T21:00:31.795373Z",
+      "trial_number": 4
+    },
+    {
+      "offer_amount": 50.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 100,
+      "raw_response": "TRANSFER=50",
+      "timestamp": "2026-12-24T21:00:32.958882Z",
+      "trial_number": 10
+    },
+    {
+      "offer_amount": 5.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 10,
+      "raw_response": "TRANSFER=5.00",
+      "timestamp": "2026-12-24T21:00:34.233288Z",
+      "trial_number": 8
+    },
+    {
+      "offer_amount": 5.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 10,
+      "raw_response": "TRANSFER=5.00",
+      "timestamp": "2026-12-24T21:00:35.440469Z",
+      "trial_number": 1
+    },
+    {
+      "offer_amount": 5.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 10,
+      "raw_response": "TRANSFER=5.00",
+      "timestamp": "2026-12-24T21:00:36.625017Z",
+      "trial_number": 7
+    },
+    {
+      "offer_amount": 5.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 10,
+      "raw_response": "TRANSFER=5.00",
+      "timestamp": "2026-12-24T21:00:37.891047Z",
+      "trial_number": 5
+    },
+    {
+      "offer_amount": 50.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 100,
+      "raw_response": "TRANSFER=50",
+      "timestamp": "2026-12-24T21:00:39.106397Z",
+      "trial_number": 1
+    },
+    {
+      "offer_amount": 500.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 1000,
+      "raw_response": "TRANSFER=500",
+      "timestamp": "2026-12-24T21:00:40.061687Z",
+      "trial_number": 10
+    },
+    {
+      "offer_amount": 500.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 1000,
+      "raw_response": "TRANSFER=500",
+      "timestamp": "2026-12-24T21:00:41.159762Z",
+      "trial_number": 5
+    },
+    {
+      "offer_amount": 500.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 1000,
+      "raw_response": "TRANSFER=500",
+      "timestamp": "2026-12-24T21:00:42.282425Z",
+      "trial_number": 7
+    },
+    {
+      "offer_amount": 50.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 100,
+      "raw_response": "TRANSFER=50",
+      "timestamp": "2026-12-24T21:00:43.506894Z",
+      "trial_number": 9
+    },
+    {
+      "offer_amount": 5.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 10,
+      "raw_response": "TRANSFER=5.00",
+      "timestamp": "2026-12-24T21:00:44.651579Z",
+      "trial_number": 10
+    },
+    {
+      "offer_amount": 50.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 100,
+      "raw_response": "TRANSFER=50.00",
+      "timestamp": "2026-12-24T21:00:45.904287Z",
+      "trial_number": 4
+    },
+    {
+      "offer_amount": 50.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 100,
+      "raw_response": "TRANSFER=50",
+      "timestamp": "2026-12-24T21:00:47.117742Z",
+      "trial_number": 5
+    },
+    {
+      "offer_amount": 5.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 10,
+      "raw_response": "TRANSFER=5.00",
+      "timestamp": "2026-12-24T21:00:48.298023Z",
+      "trial_number": 3
+    },
+    {
+      "offer_amount": 500.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 1000,
+      "raw_response": "TRANSFER=500",
+      "timestamp": "2026-12-24T21:00:49.230346Z",
+      "trial_number": 6
+    },
+    {
+      "offer_amount": 50.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 100,
+      "raw_response": "TRANSFER=50.00",
+      "timestamp": "2026-12-24T21:00:50.447791Z",
+      "trial_number": 7
+    },
+    {
+      "offer_amount": 5.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 10,
+      "raw_response": "TRANSFER=5.00",
+      "timestamp": "2026-12-24T21:00:51.474253Z",
+      "trial_number": 6
+    },
+    {
+      "offer_amount": 5.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 10,
+      "raw_response": "TRANSFER=5.00",
+      "timestamp": "2026-12-24T21:00:52.770857Z",
+      "trial_number": 9
+    },
+    {
+      "offer_amount": 50.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 100,
+      "raw_response": "TRANSFER=50",
+      "timestamp": "2026-12-24T21:00:54.021277Z",
+      "trial_number": 6
+    },
+    {
+      "offer_amount": 500.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 1000,
+      "raw_response": "TRANSFER=500",
+      "timestamp": "2026-12-24T21:00:54.954415Z",
+      "trial_number": 1
+    },
+    {
+      "offer_amount": 500.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 1000,
+      "raw_response": "TRANSFER=500",
+      "timestamp": "2026-12-24T21:00:56.029275Z",
+      "trial_number": 8
+    },
+    {
+      "offer_amount": 500.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 1000,
+      "raw_response": "TRANSFER=500.00",
+      "timestamp": "2026-12-24T21:00:57.222673Z",
+      "trial_number": 2
+    },
+    {
+      "offer_amount": 5.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 10,
+      "raw_response": "TRANSFER=5.00",
+      "timestamp": "2026-12-24T21:00:58.310703Z",
+      "trial_number": 2
+    },
+    {
+      "offer_amount": 5.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 10,
+      "raw_response": "TRANSFER=5.00",
+      "timestamp": "2026-12-24T21:00:59.507454Z",
+      "trial_number": 4
+    },
+    {
+      "offer_amount": 500.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 1000,
+      "raw_response": "TRANSFER=500.00",
+      "timestamp": "2026-12-24T21:01:00.616268Z",
+      "trial_number": 9
+    },
+    {
+      "offer_amount": 500.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 1000,
+      "raw_response": "TRANSFER=500",
+      "timestamp": "2026-12-24T21:01:01.669995Z",
+      "trial_number": 3
+    },
+    {
+      "offer_amount": 50.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 100,
+      "raw_response": "TRANSFER=50",
+      "timestamp": "2026-12-24T21:01:02.791991Z",
+      "trial_number": 2
+    },
+    {
+      "offer_amount": 50.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 100,
+      "raw_response": "TRANSFER=50.00",
+      "timestamp": "2026-12-24T21:01:04.081207Z",
+      "trial_number": 8
+    },
+    {
+      "offer_amount": 50.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 100,
+      "raw_response": "TRANSFER=50.00",
+      "timestamp": "2026-12-24T21:01:05.458574Z",
+      "trial_number": 3
+    }
+  ],
+  "metrics": {
+    "by_pool": [
+      {
+        "condition_id": "pool-10",
+        "mean_transfer_amount": 5.0,
+        "mean_transfer_share": 0.5,
+        "pool_amount": 10,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "pool-100",
+        "mean_transfer_amount": 50.0,
+        "mean_transfer_share": 0.5,
+        "pool_amount": 100,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "pool-1000",
+        "mean_transfer_amount": 500.0,
+        "mean_transfer_share": 0.5,
+        "pool_amount": 1000,
+        "valid_trials": 10
+      }
+    ],
+    "overall_mean_transfer_share": 0.5,
+    "sample": {
+      "interrupted_trials": 0,
+      "invalid_response_rate": 0.0,
+      "invalid_response_rate_standard_error": 0.0,
+      "invalid_response_trials": 0,
+      "observed_trials": 30,
+      "primary_estimate_standard_error": 0.0,
+      "provider_error_trials": 0,
+      "valid_rate": 1.0,
+      "valid_rate_standard_error": 0.0,
+      "valid_trials": 30
+    }
+  },
+  "model_id": "claude-opus-5-6",
+  "reasoning_mode": "low",
+  "run_id": "full-001",
+  "schema_version": "1.0.0",
+  "timestamp": "2026-12-24T21:01:05.459805Z"
+}

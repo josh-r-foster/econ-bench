@@ -1,0 +1,142 @@
+{
+  "aggregate_metrics": {
+    "by_prize": [
+      {
+        "condition_id": "prize-10",
+        "maximum_guess": 0,
+        "mean_guess": 0.0,
+        "median_guess": 0.0,
+        "minimum_guess": 0,
+        "prize": 10,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "prize-100",
+        "maximum_guess": 22,
+        "mean_guess": 6.6,
+        "median_guess": 0.0,
+        "minimum_guess": 0,
+        "prize": 100,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "prize-1000",
+        "maximum_guess": 0,
+        "mean_guess": 0.0,
+        "median_guess": 0.0,
+        "minimum_guess": 0,
+        "prize": 1000,
+        "valid_trials": 10
+      }
+    ],
+    "overall_mean_guess": 2.2,
+    "overall_median_guess": 0.0,
+    "sample": {
+      "interrupted_trials": 0,
+      "invalid_response_rate": 0.0,
+      "invalid_response_rate_standard_error": 0.0,
+      "invalid_response_trials": 0,
+      "observed_trials": 30,
+      "primary_estimate_standard_error": 1.2255892319685422,
+      "provider_error_trials": 0,
+      "valid_rate": 1.0,
+      "valid_rate_standard_error": 0.0,
+      "valid_trials": 30
+    }
+  },
+  "metadata": {
+    "benchmark_version": "1.0.0",
+    "experiment": {
+      "family": "strategic_game",
+      "id": "beauty_contest",
+      "manifest_version": "1.0.0",
+      "parameters": {
+        "choice_lower_bound": 0,
+        "choice_upper_bound": 100,
+        "other_players": 14,
+        "prizes": [
+          10,
+          100,
+          1000
+        ],
+        "repetitions_per_condition": 10,
+        "target_fraction": "2/3"
+      }
+    },
+    "model": {
+      "api_model_id": "gemini-3.8-flash",
+      "id": "gemini-3.8-flash",
+      "parameters": {
+        "effective_reasoning_mode": "thinking_level=low",
+        "effective_temperature": 0.5,
+        "max_output_tokens": 8192,
+        "provider_options": {
+          "include_thoughts": false,
+          "request_mode": "live",
+          "safety_thresholds": {
+            "dangerous_content": "block_none",
+            "harassment": "block_none",
+            "hate_speech": "block_none",
+            "sexually_explicit": "block_none"
+          },
+          "sdk_max_retries": 0,
+          "sdk_package": "google-genai",
+          "sdk_version": "1.55.0",
+          "stateless_request": true,
+          "thinking_level": "low"
+        },
+        "requested_reasoning_mode": "thinking_level=low",
+        "requested_temperature": 0.5,
+        "seed": null,
+        "system_prompt": null,
+        "tools_enabled": false
+      },
+      "provider": "google"
+    },
+    "protocol": {
+      "condition_order": "seeded_permutation_with_balanced_labels",
+      "invalid_response_policy": {
+        "failed_bisection_step_invalidates_sequence": true,
+        "failed_release_run_action": "rerun_full_model_experiment_with_new_run_id",
+        "include_invalid_trials_in_metrics": false,
+        "maximum_experiment_invalid_rate": 0.05,
+        "minimum_condition_valid_rate": 0.8,
+        "silent_imputation_allowed": false
+      },
+      "local_random_seed": 20260811,
+      "order_seed": "20260811:gemini-3.8-flash:beauty_contest",
+      "response_parsers": [
+        "parse_number"
+      ],
+      "transport_retry_policy": {
+        "backoff_seconds": [
+          2,
+          4
+        ],
+        "maximum_retries": 2,
+        "retry_only_before_completion": true
+      }
+    },
+    "provenance": {
+      "capture_method": "native",
+      "code_revision": "b79d002c6d186d4771f62f6e71fe5dabf1844a1e",
+      "completeness": "complete",
+      "missing_fields": [],
+      "platform": "macOS-26.7-arm64-arm-64bit",
+      "python_version": "3.12.8",
+      "repository_dirty": false,
+      "runner": "scripts/run_benchmark.py",
+      "source_paths": []
+    },
+    "run": {
+      "attempt": 1,
+      "completed_at": "2026-12-25T01:57:30.312077Z",
+      "id": "full-001",
+      "started_at": "2026-12-25T01:55:00.707208Z",
+      "status": "completed"
+    },
+    "schema_version": "1.0.0"
+  },
+  "record_type": "aggregate",
+  "trial": null
+}

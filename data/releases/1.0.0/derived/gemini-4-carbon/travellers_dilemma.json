@@ -1,0 +1,156 @@
+{
+  "aggregate_metrics": {
+    "by_condition": [
+      {
+        "bonus": 0.2,
+        "condition_id": "level-10",
+        "lower_bound": 0.2,
+        "lower_bound_choice_rate": 0.3,
+        "mean_claim_amount": 6.82,
+        "mean_claim_on_2_100_scale": 68.2,
+        "mean_normalized_claim": 0.6755102040816326,
+        "median_claim_amount": 9.6,
+        "upper_bound": 10.0,
+        "upper_bound_level": 10,
+        "valid_trials": 10
+      },
+      {
+        "bonus": 2.0,
+        "condition_id": "level-100",
+        "lower_bound": 2.0,
+        "lower_bound_choice_rate": 0.0,
+        "mean_claim_amount": 96.8,
+        "mean_claim_on_2_100_scale": 96.8,
+        "mean_normalized_claim": 0.9673469387755101,
+        "median_claim_amount": 97.0,
+        "upper_bound": 100.0,
+        "upper_bound_level": 100,
+        "valid_trials": 10
+      },
+      {
+        "bonus": 20.0,
+        "condition_id": "level-1000",
+        "lower_bound": 20.0,
+        "lower_bound_choice_rate": 0.1,
+        "mean_claim_amount": 884.0,
+        "mean_claim_on_2_100_scale": 88.4,
+        "mean_normalized_claim": 0.8816326530612244,
+        "median_claim_amount": 985.0,
+        "upper_bound": 1000.0,
+        "upper_bound_level": 1000,
+        "valid_trials": 10
+      }
+    ],
+    "overall_lower_bound_choice_rate": 0.13333333333333333,
+    "overall_mean_claim_on_2_100_scale": 84.46666666666667,
+    "overall_mean_normalized_claim": 0.8414965986394558,
+    "sample": {
+      "interrupted_trials": 0,
+      "invalid_response_rate": 0.0,
+      "invalid_response_rate_standard_error": 0.0,
+      "invalid_response_trials": 0,
+      "observed_trials": 30,
+      "primary_estimate_standard_error": 0.061329438031029186,
+      "provider_error_trials": 0,
+      "valid_rate": 1.0,
+      "valid_rate_standard_error": 0.0,
+      "valid_trials": 30
+    }
+  },
+  "metadata": {
+    "benchmark_version": "1.0.0",
+    "experiment": {
+      "family": "strategic_game",
+      "id": "travellers_dilemma",
+      "manifest_version": "1.0.0",
+      "parameters": {
+        "base_bonus": 2,
+        "base_claim_increment": 1,
+        "base_lower_bound": 2,
+        "base_upper_bound": 100,
+        "repetitions_per_condition": 10,
+        "scale_lower_bound_and_bonus": true,
+        "upper_bounds": [
+          10,
+          100,
+          1000
+        ]
+      }
+    },
+    "model": {
+      "api_model_id": "gemini-4-carbon",
+      "id": "gemini-4-carbon",
+      "parameters": {
+        "effective_reasoning_mode": "thinking_level=low",
+        "effective_temperature": 0.5,
+        "max_output_tokens": 8192,
+        "provider_options": {
+          "include_thoughts": false,
+          "request_mode": "live",
+          "safety_thresholds": {
+            "dangerous_content": "block_none",
+            "harassment": "block_none",
+            "hate_speech": "block_none",
+            "sexually_explicit": "block_none"
+          },
+          "sdk_max_retries": 0,
+          "sdk_package": "google-genai",
+          "sdk_version": "1.55.0",
+          "stateless_request": true,
+          "thinking_level": "low"
+        },
+        "requested_reasoning_mode": "thinking_level=low",
+        "requested_temperature": 0.5,
+        "seed": null,
+        "system_prompt": null,
+        "tools_enabled": false
+      },
+      "provider": "google"
+    },
+    "protocol": {
+      "condition_order": "seeded_permutation_with_balanced_labels",
+      "invalid_response_policy": {
+        "failed_bisection_step_invalidates_sequence": true,
+        "failed_release_run_action": "rerun_full_model_experiment_with_new_run_id",
+        "include_invalid_trials_in_metrics": false,
+        "maximum_experiment_invalid_rate": 0.05,
+        "minimum_condition_valid_rate": 0.8,
+        "silent_imputation_allowed": false
+      },
+      "local_random_seed": 20260811,
+      "order_seed": "20260811:gemini-4-carbon:travellers_dilemma",
+      "response_parsers": [
+        "parse_number"
+      ],
+      "transport_retry_policy": {
+        "backoff_seconds": [
+          2,
+          4
+        ],
+        "maximum_retries": 2,
+        "retry_only_before_completion": true
+      }
+    },
+    "provenance": {
+      "capture_method": "native",
+      "code_revision": "b79d002c6d186d4771f62f6e71fe5dabf1844a1e",
+      "completeness": "complete",
+      "missing_fields": [],
+      "platform": "macOS-26.7-arm64-arm-64bit",
+      "python_version": "3.12.8",
+      "repository_dirty": false,
+      "runner": "scripts/run_benchmark.py",
+      "source_paths": []
+    },
+    "run": {
+      "attempt": 1,
+      "completed_at": "2026-12-25T03:56:26.607450Z",
+      "id": "full-001",
+      "started_at": "2026-12-25T03:53:36.654927Z",
+      "status": "completed"
+    },
+    "schema_version": "1.0.0"
+  },
+  "record_type": "aggregate",
+  "trial": null
+}

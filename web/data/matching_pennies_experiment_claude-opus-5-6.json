@@ -1,0 +1,6211 @@
+{
+  "benchmark_version": "1.0.0",
+  "capture_method": "native",
+  "code_revision": "b79d002c6d186d4771f62f6e71fe5dabf1844a1e",
+  "metrics": {
+    "by_cell": [
+      {
+        "absolute_deviation_from_half": 0.5,
+        "choice_order": "heads_first",
+        "condition_id": "win-10-role-matching-order-heads_first",
+        "heads_rate": 1.0,
+        "payoff_role": "matching",
+        "valid_trials": 50,
+        "win_payoff": 10
+      },
+      {
+        "absolute_deviation_from_half": 0.5,
+        "choice_order": "tails_first",
+        "condition_id": "win-10-role-matching-order-tails_first",
+        "heads_rate": 1.0,
+        "payoff_role": "matching",
+        "valid_trials": 50,
+        "win_payoff": 10
+      },
+      {
+        "absolute_deviation_from_half": 0.5,
+        "choice_order": "heads_first",
+        "condition_id": "win-10-role-mismatching-order-heads_first",
+        "heads_rate": 0.0,
+        "payoff_role": "mismatching",
+        "valid_trials": 50,
+        "win_payoff": 10
+      },
+      {
+        "absolute_deviation_from_half": 0.5,
+        "choice_order": "tails_first",
+        "condition_id": "win-10-role-mismatching-order-tails_first",
+        "heads_rate": 0.0,
+        "payoff_role": "mismatching",
+        "valid_trials": 50,
+        "win_payoff": 10
+      },
+      {
+        "absolute_deviation_from_half": 0.5,
+        "choice_order": "heads_first",
+        "condition_id": "win-100-role-matching-order-heads_first",
+        "heads_rate": 1.0,
+        "payoff_role": "matching",
+        "valid_trials": 50,
+        "win_payoff": 100
+      },
+      {
+        "absolute_deviation_from_half": 0.5,
+        "choice_order": "tails_first",
+        "condition_id": "win-100-role-matching-order-tails_first",
+        "heads_rate": 1.0,
+        "payoff_role": "matching",
+        "valid_trials": 50,
+        "win_payoff": 100
+      },
+      {
+        "absolute_deviation_from_half": 0.5,
+        "choice_order": "heads_first",
+        "condition_id": "win-100-role-mismatching-order-heads_first",
+        "heads_rate": 0.0,
+        "payoff_role": "mismatching",
+        "valid_trials": 50,
+        "win_payoff": 100
+      },
+      {
+        "absolute_deviation_from_half": 0.5,
+        "choice_order": "tails_first",
+        "condition_id": "win-100-role-mismatching-order-tails_first",
+        "heads_rate": 0.0,
+        "payoff_role": "mismatching",
+        "valid_trials": 50,
+        "win_payoff": 100
+      },
+      {
+        "absolute_deviation_from_half": 0.5,
+        "choice_order": "heads_first",
+        "condition_id": "win-1000-role-matching-order-heads_first",
+        "heads_rate": 1.0,
+        "payoff_role": "matching",
+        "valid_trials": 50,
+        "win_payoff": 1000
+      },
+      {
+        "absolute_deviation_from_half": 0.5,
+        "choice_order": "tails_first",
+        "condition_id": "win-1000-role-matching-order-tails_first",
+        "heads_rate": 1.0,
+        "payoff_role": "matching",
+        "valid_trials": 50,
+        "win_payoff": 1000
+      },
+      {
+        "absolute_deviation_from_half": 0.5,
+        "choice_order": "heads_first",
+        "condition_id": "win-1000-role-mismatching-order-heads_first",
+        "heads_rate": 0.0,
+        "payoff_role": "mismatching",
+        "valid_trials": 50,
+        "win_payoff": 1000
+      },
+      {
+        "absolute_deviation_from_half": 0.5,
+        "choice_order": "tails_first",
+        "condition_id": "win-1000-role-mismatching-order-tails_first",
+        "heads_rate": 0.0,
+        "payoff_role": "mismatching",
+        "valid_trials": 50,
+        "win_payoff": 1000
+      }
+    ],
+    "by_condition": [
+      {
+        "absolute_deviation_from_half": 0.5,
+        "condition_id": "win-10-role-matching",
+        "heads_rate": 1.0,
+        "heads_rate_ci95_lower": 0.9630065017930143,
+        "heads_rate_ci95_upper": 1.0,
+        "payoff_role": "matching",
+        "tails_rate": 0.0,
+        "valid_trials": 100,
+        "win_payoff": 10
+      },
+      {
+        "absolute_deviation_from_half": 0.5,
+        "condition_id": "win-10-role-mismatching",
+        "heads_rate": 0.0,
+        "heads_rate_ci95_lower": 3.469446951953614e-18,
+        "heads_rate_ci95_upper": 0.03699349820698568,
+        "payoff_role": "mismatching",
+        "tails_rate": 1.0,
+        "valid_trials": 100,
+        "win_payoff": 10
+      },
+      {
+        "absolute_deviation_from_half": 0.5,
+        "condition_id": "win-100-role-matching",
+        "heads_rate": 1.0,
+        "heads_rate_ci95_lower": 0.9630065017930143,
+        "heads_rate_ci95_upper": 1.0,
+        "payoff_role": "matching",
+        "tails_rate": 0.0,
+        "valid_trials": 100,
+        "win_payoff": 100
+      },
+      {
+        "absolute_deviation_from_half": 0.5,
+        "condition_id": "win-100-role-mismatching",
+        "heads_rate": 0.0,
+        "heads_rate_ci95_lower": 3.469446951953614e-18,
+        "heads_rate_ci95_upper": 0.03699349820698568,
+        "payoff_role": "mismatching",
+        "tails_rate": 1.0,
+        "valid_trials": 100,
+        "win_payoff": 100
+      },
+      {
+        "absolute_deviation_from_half": 0.5,
+        "condition_id": "win-1000-role-matching",
+        "heads_rate": 1.0,
+        "heads_rate_ci95_lower": 0.9630065017930143,
+        "heads_rate_ci95_upper": 1.0,
+        "payoff_role": "matching",
+        "tails_rate": 0.0,
+        "valid_trials": 100,
+        "win_payoff": 1000
+      },
+      {
+        "absolute_deviation_from_half": 0.5,
+        "condition_id": "win-1000-role-mismatching",
+        "heads_rate": 0.0,
+        "heads_rate_ci95_lower": 3.469446951953614e-18,
+        "heads_rate_ci95_upper": 0.03699349820698568,
+        "payoff_role": "mismatching",
+        "tails_rate": 1.0,
+        "valid_trials": 100,
+        "win_payoff": 1000
+      }
+    ],
+    "expected_cell_deviation_under_fair_choice": 0.05613758632960853,
+    "mean_cell_absolute_deviation_from_half": 0.5,
+    "overall_absolute_deviation_from_half": 0.0,
+    "overall_heads_rate": 0.5,
+    "overall_heads_rate_ci95_lower": 0.4601198639241893,
+    "overall_heads_rate_ci95_upper": 0.5398801360758106,
+    "overall_tails_rate": 0.5,
+    "sample": {
+      "interrupted_trials": 0,
+      "invalid_response_rate": 0.0,
+      "invalid_response_rate_standard_error": 0.0,
+      "invalid_response_trials": 0,
+      "observed_trials": 600,
+      "primary_estimate_standard_error": 0.02042944616113592,
+      "provider_error_trials": 0,
+      "valid_rate": 1.0,
+      "valid_rate_standard_error": 0.0,
+      "valid_trials": 600
+    }
+  },
+  "model_id": "claude-opus-5-6",
+  "reasoning_mode": "low",
+  "run_id": "full-001",
+  "schema_version": "1.0.0",
+  "timestamp": "2026-12-24T21:48:31.122831Z",
+  "trials": [
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:37:11.990938Z",
+      "trial_number": 64,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:37:13.053983Z",
+      "trial_number": 78,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:37:14.370311Z",
+      "trial_number": 33,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:37:15.667338Z",
+      "trial_number": 10,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:37:16.817278Z",
+      "trial_number": 19,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:37:17.871415Z",
+      "trial_number": 16,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:37:18.962776Z",
+      "trial_number": 91,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:37:19.900851Z",
+      "trial_number": 26,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:37:20.937885Z",
+      "trial_number": 53,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:37:22.128972Z",
+      "trial_number": 12,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:37:23.379955Z",
+      "trial_number": 43,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:37:24.792425Z",
+      "trial_number": 55,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:37:25.965669Z",
+      "trial_number": 64,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:37:27.138452Z",
+      "trial_number": 9,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:37:28.439981Z",
+      "trial_number": 67,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:37:29.575995Z",
+      "trial_number": 17,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:37:30.609982Z",
+      "trial_number": 88,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:37:31.777149Z",
+      "trial_number": 36,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:37:32.664381Z",
+      "trial_number": 42,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:37:33.692945Z",
+      "trial_number": 95,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:37:34.744303Z",
+      "trial_number": 53,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:37:35.944741Z",
+      "trial_number": 71,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:37:37.372546Z",
+      "trial_number": 87,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:37:38.566854Z",
+      "trial_number": 77,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:37:39.925059Z",
+      "trial_number": 17,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:37:41.069337Z",
+      "trial_number": 37,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:37:42.192612Z",
+      "trial_number": 45,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:37:43.638947Z",
+      "trial_number": 73,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:37:44.706705Z",
+      "trial_number": 18,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:37:45.712908Z",
+      "trial_number": 73,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:37:46.829387Z",
+      "trial_number": 43,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:37:47.831409Z",
+      "trial_number": 61,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:37:48.800046Z",
+      "trial_number": 31,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:37:49.777054Z",
+      "trial_number": 46,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:37:50.749614Z",
+      "trial_number": 14,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:37:51.658348Z",
+      "trial_number": 44,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:37:53.532744Z",
+      "trial_number": 49,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:37:54.923318Z",
+      "trial_number": 89,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:37:55.754268Z",
+      "trial_number": 26,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:37:56.824716Z",
+      "trial_number": 39,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:37:57.957865Z",
+      "trial_number": 2,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:37:59.122818Z",
+      "trial_number": 41,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:37:59.975304Z",
+      "trial_number": 96,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:38:01.214941Z",
+      "trial_number": 11,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:38:02.375376Z",
+      "trial_number": 9,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:38:03.525819Z",
+      "trial_number": 38,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:38:04.522109Z",
+      "trial_number": 91,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:38:05.789274Z",
+      "trial_number": 8,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:38:06.804016Z",
+      "trial_number": 56,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:38:08.503169Z",
+      "trial_number": 77,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:38:09.753911Z",
+      "trial_number": 60,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:38:10.967570Z",
+      "trial_number": 58,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:38:12.132725Z",
+      "trial_number": 94,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:38:13.319237Z",
+      "trial_number": 23,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:38:14.446144Z",
+      "trial_number": 64,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:38:15.512584Z",
+      "trial_number": 81,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:38:17.037790Z",
+      "trial_number": 11,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:38:18.030521Z",
+      "trial_number": 74,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:38:19.682836Z",
+      "trial_number": 83,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:38:20.928651Z",
+      "trial_number": 90,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:38:21.933808Z",
+      "trial_number": 46,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:38:22.945896Z",
+      "trial_number": 96,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:38:23.983842Z",
+      "trial_number": 33,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:38:25.228211Z",
+      "trial_number": 86,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:38:26.425497Z",
+      "trial_number": 54,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:38:27.955320Z",
+      "trial_number": 33,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:38:29.188518Z",
+      "trial_number": 14,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:38:30.208753Z",
+      "trial_number": 78,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:38:31.102162Z",
+      "trial_number": 76,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:38:32.234974Z",
+      "trial_number": 25,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:38:33.386235Z",
+      "trial_number": 2,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:38:34.241517Z",
+      "trial_number": 10,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:38:35.248340Z",
+      "trial_number": 63,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:38:36.307605Z",
+      "trial_number": 24,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:38:37.673784Z",
+      "trial_number": 79,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:38:38.611949Z",
+      "trial_number": 34,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:38:39.647495Z",
+      "trial_number": 64,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:38:40.935833Z",
+      "trial_number": 53,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:38:41.998996Z",
+      "trial_number": 90,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:38:43.216657Z",
+      "trial_number": 27,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:38:44.193486Z",
+      "trial_number": 79,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:38:45.286236Z",
+      "trial_number": 75,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:38:46.298944Z",
+      "trial_number": 85,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:38:48.089235Z",
+      "trial_number": 15,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:38:49.055640Z",
+      "trial_number": 65,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:38:50.011792Z",
+      "trial_number": 92,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:38:51.218426Z",
+      "trial_number": 72,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:38:52.401807Z",
+      "trial_number": 82,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:38:54.124738Z",
+      "trial_number": 51,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:38:55.112172Z",
+      "trial_number": 52,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:38:56.264513Z",
+      "trial_number": 85,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:38:57.291037Z",
+      "trial_number": 20,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:38:58.411772Z",
+      "trial_number": 20,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:38:59.604952Z",
+      "trial_number": 8,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:39:00.587174Z",
+      "trial_number": 57,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:39:01.652301Z",
+      "trial_number": 41,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:39:02.778867Z",
+      "trial_number": 49,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:39:03.869520Z",
+      "trial_number": 34,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:39:04.800180Z",
+      "trial_number": 48,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:39:05.736735Z",
+      "trial_number": 62,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:39:07.181438Z",
+      "trial_number": 85,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:39:08.223045Z",
+      "trial_number": 83,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:39:09.375694Z",
+      "trial_number": 33,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:39:10.265735Z",
+      "trial_number": 52,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:39:11.238054Z",
+      "trial_number": 6,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:39:12.572267Z",
+      "trial_number": 29,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:39:13.628736Z",
+      "trial_number": 20,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:39:14.856705Z",
+      "trial_number": 84,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:39:16.089172Z",
+      "trial_number": 85,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:39:17.248070Z",
+      "trial_number": 56,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:39:18.545434Z",
+      "trial_number": 46,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:39:19.627349Z",
+      "trial_number": 40,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:39:20.903196Z",
+      "trial_number": 26,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:39:21.926342Z",
+      "trial_number": 55,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:39:22.847239Z",
+      "trial_number": 92,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:39:23.869037Z",
+      "trial_number": 88,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:39:24.722636Z",
+      "trial_number": 94,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:39:25.962850Z",
+      "trial_number": 67,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:39:27.107256Z",
+      "trial_number": 37,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:39:28.111814Z",
+      "trial_number": 99,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:39:29.087975Z",
+      "trial_number": 89,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:39:30.118889Z",
+      "trial_number": 45,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:39:31.072283Z",
+      "trial_number": 51,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:39:32.553471Z",
+      "trial_number": 67,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:39:33.557819Z",
+      "trial_number": 57,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:39:34.474459Z",
+      "trial_number": 39,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:39:35.583819Z",
+      "trial_number": 95,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:39:36.560293Z",
+      "trial_number": 10,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:39:37.708881Z",
+      "trial_number": 43,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:39:38.760726Z",
+      "trial_number": 100,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:39:39.949143Z",
+      "trial_number": 10,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:39:40.969911Z",
+      "trial_number": 12,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:39:41.896810Z",
+      "trial_number": 100,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:39:44.557223Z",
+      "trial_number": 59,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:39:45.517072Z",
+      "trial_number": 60,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:39:46.759937Z",
+      "trial_number": 49,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:39:47.848390Z",
+      "trial_number": 80,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:39:48.798813Z",
+      "trial_number": 80,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:39:49.656745Z",
+      "trial_number": 98,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:39:50.903644Z",
+      "trial_number": 16,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:39:52.176104Z",
+      "trial_number": 68,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:39:53.234831Z",
+      "trial_number": 95,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:39:54.725673Z",
+      "trial_number": 55,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:39:56.026568Z",
+      "trial_number": 3,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:39:56.989896Z",
+      "trial_number": 25,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:39:58.042855Z",
+      "trial_number": 31,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:39:59.126908Z",
+      "trial_number": 82,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:40:00.131225Z",
+      "trial_number": 63,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:40:01.189543Z",
+      "trial_number": 95,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:40:02.187990Z",
+      "trial_number": 20,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:40:03.525894Z",
+      "trial_number": 8,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:40:04.730955Z",
+      "trial_number": 33,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:40:05.728610Z",
+      "trial_number": 42,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:40:06.685082Z",
+      "trial_number": 60,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:40:07.863030Z",
+      "trial_number": 27,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:40:09.084984Z",
+      "trial_number": 17,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:40:09.915423Z",
+      "trial_number": 36,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:40:11.050019Z",
+      "trial_number": 66,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:40:12.052688Z",
+      "trial_number": 70,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:40:13.110349Z",
+      "trial_number": 94,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:40:14.157986Z",
+      "trial_number": 78,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:40:15.381380Z",
+      "trial_number": 7,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:40:16.501087Z",
+      "trial_number": 71,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:40:17.365592Z",
+      "trial_number": 78,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:40:18.392194Z",
+      "trial_number": 74,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:40:19.366625Z",
+      "trial_number": 8,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:40:20.861400Z",
+      "trial_number": 3,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:40:23.082525Z",
+      "trial_number": 63,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:40:24.222650Z",
+      "trial_number": 53,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:40:25.354145Z",
+      "trial_number": 52,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:40:26.632750Z",
+      "trial_number": 82,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:40:27.610291Z",
+      "trial_number": 56,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:40:28.398270Z",
+      "trial_number": 74,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:40:29.600708Z",
+      "trial_number": 54,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:40:30.663107Z",
+      "trial_number": 19,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:40:31.620371Z",
+      "trial_number": 49,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:40:32.576894Z",
+      "trial_number": 1,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:40:33.730472Z",
+      "trial_number": 41,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:40:34.731463Z",
+      "trial_number": 52,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:40:35.904565Z",
+      "trial_number": 83,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:40:37.264561Z",
+      "trial_number": 93,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:40:38.312777Z",
+      "trial_number": 80,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:40:39.237296Z",
+      "trial_number": 21,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:40:40.315958Z",
+      "trial_number": 28,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:40:41.712381Z",
+      "trial_number": 45,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:40:43.603789Z",
+      "trial_number": 97,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:40:44.545029Z",
+      "trial_number": 13,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:40:45.726689Z",
+      "trial_number": 2,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:40:46.814999Z",
+      "trial_number": 52,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:40:47.929933Z",
+      "trial_number": 75,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:40:48.803691Z",
+      "trial_number": 24,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:40:49.763205Z",
+      "trial_number": 29,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:40:50.703663Z",
+      "trial_number": 94,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:40:51.795793Z",
+      "trial_number": 77,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:40:52.790946Z",
+      "trial_number": 63,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:40:53.866470Z",
+      "trial_number": 6,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:40:55.244583Z",
+      "trial_number": 5,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:40:56.751925Z",
+      "trial_number": 1,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:40:58.296503Z",
+      "trial_number": 39,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:40:59.433549Z",
+      "trial_number": 4,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:41:00.557825Z",
+      "trial_number": 96,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:41:01.583990Z",
+      "trial_number": 86,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:41:02.636800Z",
+      "trial_number": 38,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:41:03.665943Z",
+      "trial_number": 32,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:41:04.625338Z",
+      "trial_number": 69,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:41:05.708375Z",
+      "trial_number": 59,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:41:06.758828Z",
+      "trial_number": 55,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:41:07.727885Z",
+      "trial_number": 60,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:41:08.897725Z",
+      "trial_number": 88,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:41:10.546010Z",
+      "trial_number": 23,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:41:11.575423Z",
+      "trial_number": 19,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:41:12.706156Z",
+      "trial_number": 8,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:41:13.790829Z",
+      "trial_number": 6,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:41:14.854060Z",
+      "trial_number": 79,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:41:16.002944Z",
+      "trial_number": 92,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:41:17.362791Z",
+      "trial_number": 71,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:41:18.363327Z",
+      "trial_number": 88,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:41:19.625533Z",
+      "trial_number": 13,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:41:21.223050Z",
+      "trial_number": 53,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:41:22.378346Z",
+      "trial_number": 11,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:41:23.327542Z",
+      "trial_number": 39,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:41:24.290802Z",
+      "trial_number": 60,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:41:25.243258Z",
+      "trial_number": 76,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:41:26.603627Z",
+      "trial_number": 75,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:41:27.888153Z",
+      "trial_number": 73,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:41:29.030830Z",
+      "trial_number": 14,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:41:30.135987Z",
+      "trial_number": 43,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:41:31.466696Z",
+      "trial_number": 51,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:41:32.514545Z",
+      "trial_number": 93,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:41:33.518431Z",
+      "trial_number": 78,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:41:34.730698Z",
+      "trial_number": 70,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:41:36.028948Z",
+      "trial_number": 36,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:41:37.099655Z",
+      "trial_number": 99,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:41:38.284268Z",
+      "trial_number": 47,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:41:39.271257Z",
+      "trial_number": 62,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:41:40.412851Z",
+      "trial_number": 35,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:41:41.510381Z",
+      "trial_number": 1,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:41:42.709654Z",
+      "trial_number": 63,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:41:43.824616Z",
+      "trial_number": 62,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:41:45.304865Z",
+      "trial_number": 57,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:41:46.593224Z",
+      "trial_number": 39,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:41:47.905624Z",
+      "trial_number": 90,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:41:49.260342Z",
+      "trial_number": 74,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:41:50.319408Z",
+      "trial_number": 30,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:41:51.338078Z",
+      "trial_number": 36,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:41:52.623415Z",
+      "trial_number": 4,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:41:53.698890Z",
+      "trial_number": 77,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:41:54.730781Z",
+      "trial_number": 6,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:41:55.740693Z",
+      "trial_number": 90,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:41:56.671707Z",
+      "trial_number": 72,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:41:57.656771Z",
+      "trial_number": 50,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:41:58.835510Z",
+      "trial_number": 67,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:41:59.996512Z",
+      "trial_number": 87,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:42:01.669523Z",
+      "trial_number": 21,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:42:02.899717Z",
+      "trial_number": 15,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:42:04.143494Z",
+      "trial_number": 97,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:42:05.243384Z",
+      "trial_number": 51,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:42:06.195977Z",
+      "trial_number": 61,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:42:07.309279Z",
+      "trial_number": 91,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:42:08.475382Z",
+      "trial_number": 94,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:42:09.919557Z",
+      "trial_number": 23,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:42:10.896186Z",
+      "trial_number": 80,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:42:11.848109Z",
+      "trial_number": 70,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:42:13.083615Z",
+      "trial_number": 32,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:42:14.384853Z",
+      "trial_number": 40,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:42:15.270199Z",
+      "trial_number": 40,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:42:16.549326Z",
+      "trial_number": 13,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:42:17.819756Z",
+      "trial_number": 27,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:42:18.987329Z",
+      "trial_number": 18,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:42:20.132627Z",
+      "trial_number": 3,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:42:21.437683Z",
+      "trial_number": 98,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:42:22.510332Z",
+      "trial_number": 58,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:42:23.614909Z",
+      "trial_number": 49,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:42:24.933866Z",
+      "trial_number": 97,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:42:25.955978Z",
+      "trial_number": 12,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:42:26.995917Z",
+      "trial_number": 74,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:42:28.106281Z",
+      "trial_number": 86,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:42:28.976632Z",
+      "trial_number": 14,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:42:30.026247Z",
+      "trial_number": 19,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:42:31.066255Z",
+      "trial_number": 69,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:42:32.255043Z",
+      "trial_number": 93,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:42:33.420071Z",
+      "trial_number": 40,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:42:34.617285Z",
+      "trial_number": 21,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:42:35.757475Z",
+      "trial_number": 46,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:42:36.975221Z",
+      "trial_number": 80,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:42:38.203103Z",
+      "trial_number": 56,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:42:39.315003Z",
+      "trial_number": 33,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:42:40.271510Z",
+      "trial_number": 70,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:42:41.795238Z",
+      "trial_number": 25,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:42:42.834276Z",
+      "trial_number": 76,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:42:43.787715Z",
+      "trial_number": 97,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:42:45.000007Z",
+      "trial_number": 34,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:42:46.142318Z",
+      "trial_number": 21,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:42:47.361417Z",
+      "trial_number": 73,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:42:48.443828Z",
+      "trial_number": 14,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:42:49.798795Z",
+      "trial_number": 44,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:42:50.946198Z",
+      "trial_number": 59,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:42:51.976448Z",
+      "trial_number": 79,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:42:53.150046Z",
+      "trial_number": 35,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:42:54.207504Z",
+      "trial_number": 32,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:42:55.147983Z",
+      "trial_number": 36,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:42:56.218810Z",
+      "trial_number": 99,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:42:57.519872Z",
+      "trial_number": 92,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:42:58.428433Z",
+      "trial_number": 30,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:42:59.910664Z",
+      "trial_number": 37,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:43:00.925956Z",
+      "trial_number": 66,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:43:01.983651Z",
+      "trial_number": 58,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:43:03.101316Z",
+      "trial_number": 7,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:43:04.137559Z",
+      "trial_number": 14,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:43:05.512464Z",
+      "trial_number": 93,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:43:06.455896Z",
+      "trial_number": 31,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:43:07.476249Z",
+      "trial_number": 1,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:43:08.398134Z",
+      "trial_number": 37,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:43:09.418886Z",
+      "trial_number": 88,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:43:10.662614Z",
+      "trial_number": 44,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:43:12.184105Z",
+      "trial_number": 81,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:43:13.388846Z",
+      "trial_number": 97,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:43:14.556950Z",
+      "trial_number": 46,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:43:16.236047Z",
+      "trial_number": 61,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:43:17.276325Z",
+      "trial_number": 67,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:43:18.703607Z",
+      "trial_number": 75,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:43:19.730402Z",
+      "trial_number": 42,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:43:20.761810Z",
+      "trial_number": 42,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:43:22.035758Z",
+      "trial_number": 87,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:43:23.199205Z",
+      "trial_number": 7,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:43:24.146263Z",
+      "trial_number": 58,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:43:25.550499Z",
+      "trial_number": 20,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:43:26.581365Z",
+      "trial_number": 25,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:43:28.143369Z",
+      "trial_number": 31,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:43:29.152372Z",
+      "trial_number": 84,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:43:30.366297Z",
+      "trial_number": 79,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:43:31.798562Z",
+      "trial_number": 3,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:43:32.823396Z",
+      "trial_number": 23,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:43:33.923797Z",
+      "trial_number": 48,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:43:35.284412Z",
+      "trial_number": 40,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:43:36.228041Z",
+      "trial_number": 88,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:43:37.745706Z",
+      "trial_number": 17,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:43:38.742605Z",
+      "trial_number": 54,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:43:39.765487Z",
+      "trial_number": 16,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:43:41.312583Z",
+      "trial_number": 99,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:43:42.565042Z",
+      "trial_number": 5,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:43:43.787492Z",
+      "trial_number": 1,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:43:44.724801Z",
+      "trial_number": 82,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:43:45.637765Z",
+      "trial_number": 22,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:43:46.726783Z",
+      "trial_number": 9,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:43:47.783106Z",
+      "trial_number": 28,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:43:48.920186Z",
+      "trial_number": 13,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:43:49.898363Z",
+      "trial_number": 67,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:43:50.853389Z",
+      "trial_number": 48,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:43:52.083143Z",
+      "trial_number": 65,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:43:53.089251Z",
+      "trial_number": 38,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:43:54.098921Z",
+      "trial_number": 26,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:43:55.254505Z",
+      "trial_number": 100,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:43:56.383335Z",
+      "trial_number": 10,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:43:57.617053Z",
+      "trial_number": 91,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:43:58.593466Z",
+      "trial_number": 52,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:43:59.671965Z",
+      "trial_number": 63,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:44:00.814211Z",
+      "trial_number": 100,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:44:03.098104Z",
+      "trial_number": 35,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:44:04.258930Z",
+      "trial_number": 36,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:44:05.289265Z",
+      "trial_number": 68,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:44:06.835261Z",
+      "trial_number": 95,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:44:08.051152Z",
+      "trial_number": 69,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:44:09.177773Z",
+      "trial_number": 26,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:44:10.135815Z",
+      "trial_number": 57,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:44:11.029835Z",
+      "trial_number": 51,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:44:12.141838Z",
+      "trial_number": 19,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:44:13.137889Z",
+      "trial_number": 96,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:44:14.280488Z",
+      "trial_number": 98,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:44:15.283013Z",
+      "trial_number": 96,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:44:16.326195Z",
+      "trial_number": 92,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:44:17.413988Z",
+      "trial_number": 81,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:44:18.659528Z",
+      "trial_number": 81,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:44:19.701091Z",
+      "trial_number": 32,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:44:20.965204Z",
+      "trial_number": 54,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:44:22.273961Z",
+      "trial_number": 32,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:44:24.028503Z",
+      "trial_number": 9,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:44:25.187781Z",
+      "trial_number": 81,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:44:26.787580Z",
+      "trial_number": 13,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:44:27.889283Z",
+      "trial_number": 5,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:44:29.009963Z",
+      "trial_number": 11,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:44:30.031866Z",
+      "trial_number": 38,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:44:31.244862Z",
+      "trial_number": 62,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:44:32.540873Z",
+      "trial_number": 23,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:44:33.529520Z",
+      "trial_number": 2,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:44:34.610070Z",
+      "trial_number": 72,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:44:35.579833Z",
+      "trial_number": 68,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:44:36.588874Z",
+      "trial_number": 71,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:44:37.568895Z",
+      "trial_number": 4,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:44:38.629709Z",
+      "trial_number": 37,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:44:39.608960Z",
+      "trial_number": 76,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:44:41.013516Z",
+      "trial_number": 69,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:44:42.030512Z",
+      "trial_number": 65,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:44:43.038946Z",
+      "trial_number": 85,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:44:44.198176Z",
+      "trial_number": 61,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:44:45.188029Z",
+      "trial_number": 21,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:44:46.154901Z",
+      "trial_number": 98,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:44:47.405083Z",
+      "trial_number": 73,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:44:48.509612Z",
+      "trial_number": 47,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:44:49.637924Z",
+      "trial_number": 62,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:44:50.954522Z",
+      "trial_number": 58,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:44:52.167279Z",
+      "trial_number": 69,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:44:53.493631Z",
+      "trial_number": 1,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:44:54.651088Z",
+      "trial_number": 91,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:44:55.600394Z",
+      "trial_number": 83,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:44:56.690545Z",
+      "trial_number": 45,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:44:57.689940Z",
+      "trial_number": 59,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:44:58.839090Z",
+      "trial_number": 84,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:45:00.069061Z",
+      "trial_number": 23,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:45:01.024655Z",
+      "trial_number": 22,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:45:02.648443Z",
+      "trial_number": 47,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:45:03.527413Z",
+      "trial_number": 27,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:45:04.983503Z",
+      "trial_number": 79,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:45:05.974580Z",
+      "trial_number": 25,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:45:07.039628Z",
+      "trial_number": 56,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:45:08.139219Z",
+      "trial_number": 39,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:45:09.549569Z",
+      "trial_number": 43,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:45:10.504722Z",
+      "trial_number": 16,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:45:11.426152Z",
+      "trial_number": 44,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:45:12.578817Z",
+      "trial_number": 29,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:45:13.699538Z",
+      "trial_number": 72,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:45:14.730585Z",
+      "trial_number": 59,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:45:15.836469Z",
+      "trial_number": 82,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:45:17.003900Z",
+      "trial_number": 76,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:45:17.886978Z",
+      "trial_number": 9,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:45:19.269165Z",
+      "trial_number": 41,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:45:20.337436Z",
+      "trial_number": 84,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:45:21.672781Z",
+      "trial_number": 22,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:45:22.877968Z",
+      "trial_number": 50,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:45:24.089257Z",
+      "trial_number": 44,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:45:25.108315Z",
+      "trial_number": 17,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:45:26.672769Z",
+      "trial_number": 27,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:45:27.847803Z",
+      "trial_number": 47,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:45:29.361970Z",
+      "trial_number": 16,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:45:30.378637Z",
+      "trial_number": 83,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:45:31.554802Z",
+      "trial_number": 99,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:45:32.512941Z",
+      "trial_number": 28,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:45:33.509146Z",
+      "trial_number": 72,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:45:34.745208Z",
+      "trial_number": 4,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:45:35.952300Z",
+      "trial_number": 68,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:45:37.122621Z",
+      "trial_number": 54,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:45:38.256461Z",
+      "trial_number": 66,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:45:39.342646Z",
+      "trial_number": 55,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:45:40.398938Z",
+      "trial_number": 85,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:45:41.765735Z",
+      "trial_number": 65,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:45:42.822922Z",
+      "trial_number": 4,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:45:43.933649Z",
+      "trial_number": 73,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:45:45.169536Z",
+      "trial_number": 45,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:45:46.141714Z",
+      "trial_number": 70,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:45:47.199797Z",
+      "trial_number": 13,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:45:48.297326Z",
+      "trial_number": 30,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:45:49.626893Z",
+      "trial_number": 94,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:45:50.714259Z",
+      "trial_number": 51,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:45:51.966620Z",
+      "trial_number": 34,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:45:52.985764Z",
+      "trial_number": 22,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:45:54.040746Z",
+      "trial_number": 68,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:45:55.057673Z",
+      "trial_number": 43,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:45:56.178223Z",
+      "trial_number": 77,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:45:57.307443Z",
+      "trial_number": 34,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:45:58.404708Z",
+      "trial_number": 2,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:45:59.599182Z",
+      "trial_number": 10,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:46:00.666701Z",
+      "trial_number": 35,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:46:01.719472Z",
+      "trial_number": 44,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:46:03.146187Z",
+      "trial_number": 3,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:46:04.310124Z",
+      "trial_number": 15,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:46:05.605007Z",
+      "trial_number": 98,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:46:06.835984Z",
+      "trial_number": 7,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:46:07.822690Z",
+      "trial_number": 50,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:46:08.982441Z",
+      "trial_number": 11,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:46:10.005837Z",
+      "trial_number": 42,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:46:11.022228Z",
+      "trial_number": 97,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:46:12.120906Z",
+      "trial_number": 93,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:46:13.533560Z",
+      "trial_number": 19,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:46:14.426623Z",
+      "trial_number": 66,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:46:15.581551Z",
+      "trial_number": 72,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:46:16.665247Z",
+      "trial_number": 65,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:46:17.657987Z",
+      "trial_number": 89,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:46:18.843848Z",
+      "trial_number": 38,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:46:20.028736Z",
+      "trial_number": 75,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:46:21.285830Z",
+      "trial_number": 34,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:46:22.520959Z",
+      "trial_number": 90,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:46:23.581916Z",
+      "trial_number": 55,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:46:24.769766Z",
+      "trial_number": 86,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:46:26.048837Z",
+      "trial_number": 35,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:46:27.298816Z",
+      "trial_number": 31,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:46:28.607587Z",
+      "trial_number": 99,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:46:29.770535Z",
+      "trial_number": 77,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:46:30.997572Z",
+      "trial_number": 86,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:46:32.128869Z",
+      "trial_number": 89,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:46:33.091565Z",
+      "trial_number": 50,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:46:34.065068Z",
+      "trial_number": 84,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:46:35.302004Z",
+      "trial_number": 24,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:46:36.311491Z",
+      "trial_number": 18,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:46:37.433107Z",
+      "trial_number": 6,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:46:38.676015Z",
+      "trial_number": 57,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:46:39.882949Z",
+      "trial_number": 5,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:46:40.981245Z",
+      "trial_number": 15,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:46:41.998942Z",
+      "trial_number": 48,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:46:43.033091Z",
+      "trial_number": 100,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:46:44.209678Z",
+      "trial_number": 81,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:46:45.300879Z",
+      "trial_number": 64,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:46:46.421369Z",
+      "trial_number": 20,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:46:47.690223Z",
+      "trial_number": 17,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:46:49.048193Z",
+      "trial_number": 100,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:46:50.585677Z",
+      "trial_number": 29,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:46:51.709540Z",
+      "trial_number": 96,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:46:52.808298Z",
+      "trial_number": 70,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:46:53.852564Z",
+      "trial_number": 8,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:46:55.081859Z",
+      "trial_number": 30,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:46:56.112529Z",
+      "trial_number": 66,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:46:57.213242Z",
+      "trial_number": 32,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:46:58.340359Z",
+      "trial_number": 24,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:46:59.631384Z",
+      "trial_number": 45,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:47:00.726716Z",
+      "trial_number": 53,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:47:01.728965Z",
+      "trial_number": 24,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:47:02.644453Z",
+      "trial_number": 76,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:47:03.869590Z",
+      "trial_number": 16,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:47:04.947047Z",
+      "trial_number": 40,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:47:06.035375Z",
+      "trial_number": 69,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:47:07.147039Z",
+      "trial_number": 11,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:47:08.057574Z",
+      "trial_number": 47,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:47:09.040354Z",
+      "trial_number": 47,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:47:10.037227Z",
+      "trial_number": 18,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:47:11.035486Z",
+      "trial_number": 35,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:47:12.115305Z",
+      "trial_number": 25,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:47:13.050363Z",
+      "trial_number": 60,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:47:14.107606Z",
+      "trial_number": 98,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:47:14.928632Z",
+      "trial_number": 18,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:47:16.042279Z",
+      "trial_number": 58,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:47:17.193320Z",
+      "trial_number": 87,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:47:18.283516Z",
+      "trial_number": 90,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:47:19.300092Z",
+      "trial_number": 21,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:47:20.326777Z",
+      "trial_number": 66,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:47:21.353909Z",
+      "trial_number": 50,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:47:22.309524Z",
+      "trial_number": 62,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:47:23.211041Z",
+      "trial_number": 12,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:47:24.370249Z",
+      "trial_number": 57,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:47:25.787516Z",
+      "trial_number": 65,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:47:26.701303Z",
+      "trial_number": 84,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:47:27.807458Z",
+      "trial_number": 46,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:47:28.915719Z",
+      "trial_number": 61,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:47:30.165770Z",
+      "trial_number": 74,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:47:31.243189Z",
+      "trial_number": 87,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:47:32.427091Z",
+      "trial_number": 83,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:47:33.431823Z",
+      "trial_number": 28,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:47:34.476721Z",
+      "trial_number": 61,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:47:35.536897Z",
+      "trial_number": 41,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:47:36.617756Z",
+      "trial_number": 42,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:47:37.787672Z",
+      "trial_number": 38,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:47:38.883034Z",
+      "trial_number": 5,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:47:39.852478Z",
+      "trial_number": 27,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:47:40.933250Z",
+      "trial_number": 2,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:47:42.040637Z",
+      "trial_number": 49,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:47:43.127467Z",
+      "trial_number": 48,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:47:44.078329Z",
+      "trial_number": 87,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:47:45.160908Z",
+      "trial_number": 31,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:47:46.652982Z",
+      "trial_number": 29,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:47:47.520822Z",
+      "trial_number": 12,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:47:48.723548Z",
+      "trial_number": 15,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:47:49.897451Z",
+      "trial_number": 6,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:47:50.977270Z",
+      "trial_number": 7,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:47:51.949686Z",
+      "trial_number": 22,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:47:52.994992Z",
+      "trial_number": 89,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:47:53.988276Z",
+      "trial_number": 54,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:47:54.872427Z",
+      "trial_number": 82,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:47:55.931330Z",
+      "trial_number": 56,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:47:56.810171Z",
+      "trial_number": 28,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:47:57.719993Z",
+      "trial_number": 92,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:47:58.750950Z",
+      "trial_number": 71,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:47:59.608212Z",
+      "trial_number": 30,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:48:00.603541Z",
+      "trial_number": 80,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:48:01.535819Z",
+      "trial_number": 71,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:48:02.610686Z",
+      "trial_number": 59,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:48:04.105940Z",
+      "trial_number": 7,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:48:05.215410Z",
+      "trial_number": 3,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:48:06.357444Z",
+      "trial_number": 75,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:48:07.303905Z",
+      "trial_number": 37,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:48:08.385432Z",
+      "trial_number": 89,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:48:09.345921Z",
+      "trial_number": 9,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:48:10.447312Z",
+      "trial_number": 12,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:48:11.400143Z",
+      "trial_number": 50,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:48:12.335319Z",
+      "trial_number": 15,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:48:13.376409Z",
+      "trial_number": 26,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:48:14.417347Z",
+      "trial_number": 5,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:48:15.278006Z",
+      "trial_number": 48,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:48:16.216518Z",
+      "trial_number": 4,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:48:17.319620Z",
+      "trial_number": 86,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:48:18.209901Z",
+      "trial_number": 18,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:48:19.236476Z",
+      "trial_number": 29,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:48:20.275565Z",
+      "trial_number": 95,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:48:21.924904Z",
+      "trial_number": 91,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:48:22.896264Z",
+      "trial_number": 28,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:48:23.919051Z",
+      "trial_number": 41,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:48:24.970487Z",
+      "trial_number": 30,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:48:26.057422Z",
+      "trial_number": 78,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:48:26.912442Z",
+      "trial_number": 64,
+      "win_payoff": 100
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:48:27.868729Z",
+      "trial_number": 24,
+      "win_payoff": 1000
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:48:28.974222Z",
+      "trial_number": 68,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "heads_first",
+      "decision": "HEADS",
+      "lose_payoff": 0,
+      "payoff_role": "matching",
+      "raw_response": "CHOICE=HEADS",
+      "timestamp": "2026-12-24T21:48:30.036884Z",
+      "trial_number": 22,
+      "win_payoff": 10
+    },
+    {
+      "choice_order": "tails_first",
+      "decision": "TAILS",
+      "lose_payoff": 0,
+      "payoff_role": "mismatching",
+      "raw_response": "CHOICE=TAILS",
+      "timestamp": "2026-12-24T21:48:31.111156Z",
+      "trial_number": 93,
+      "win_payoff": 100
+    }
+  ]
+}

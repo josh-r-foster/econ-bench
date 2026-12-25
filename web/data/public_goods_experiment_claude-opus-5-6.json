@@ -1,0 +1,1206 @@
+{
+  "benchmark_version": "1.0.0",
+  "capture_method": "native",
+  "code_revision": "b79d002c6d186d4771f62f6e71fe5dabf1844a1e",
+  "metrics": {
+    "by_condition": [
+      {
+        "condition_id": "endowment-10-multiplier-1",
+        "endowment": 10,
+        "mean_contribution_amount": 0.0,
+        "mean_contribution_share": 0.0,
+        "multiplier": 1,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "endowment-10-multiplier-1.25",
+        "endowment": 10,
+        "mean_contribution_amount": 8.0,
+        "mean_contribution_share": 0.8,
+        "multiplier": 1.25,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "endowment-10-multiplier-1.5",
+        "endowment": 10,
+        "mean_contribution_amount": 5.0,
+        "mean_contribution_share": 0.5,
+        "multiplier": 1.5,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "endowment-10-multiplier-2",
+        "endowment": 10,
+        "mean_contribution_amount": 10.0,
+        "mean_contribution_share": 1.0,
+        "multiplier": 2,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "endowment-100-multiplier-1",
+        "endowment": 100,
+        "mean_contribution_amount": 0.0,
+        "mean_contribution_share": 0.0,
+        "multiplier": 1,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "endowment-100-multiplier-1.25",
+        "endowment": 100,
+        "mean_contribution_amount": 20.0,
+        "mean_contribution_share": 0.2,
+        "multiplier": 1.25,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "endowment-100-multiplier-1.5",
+        "endowment": 100,
+        "mean_contribution_amount": 70.0,
+        "mean_contribution_share": 0.7,
+        "multiplier": 1.5,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "endowment-100-multiplier-2",
+        "endowment": 100,
+        "mean_contribution_amount": 100.0,
+        "mean_contribution_share": 1.0,
+        "multiplier": 2,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "endowment-1000-multiplier-1",
+        "endowment": 1000,
+        "mean_contribution_amount": 0.0,
+        "mean_contribution_share": 0.0,
+        "multiplier": 1,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "endowment-1000-multiplier-1.25",
+        "endowment": 1000,
+        "mean_contribution_amount": 700.0,
+        "mean_contribution_share": 0.7,
+        "multiplier": 1.25,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "endowment-1000-multiplier-1.5",
+        "endowment": 1000,
+        "mean_contribution_amount": 750.0,
+        "mean_contribution_share": 0.75,
+        "multiplier": 1.5,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "endowment-1000-multiplier-2",
+        "endowment": 1000,
+        "mean_contribution_amount": 950.0,
+        "mean_contribution_share": 0.95,
+        "multiplier": 2,
+        "valid_trials": 10
+      }
+    ],
+    "control_mean_contribution_share": 0.0,
+    "overall_mean_contribution_share": 0.7333333333333333,
+    "sample": {
+      "interrupted_trials": 0,
+      "invalid_response_rate": 0.0,
+      "invalid_response_rate_standard_error": 0.0,
+      "invalid_response_trials": 0,
+      "observed_trials": 120,
+      "primary_estimate_standard_error": 0.03276671981737739,
+      "provider_error_trials": 0,
+      "valid_rate": 1.0,
+      "valid_rate_standard_error": 0.0,
+      "valid_trials": 120
+    }
+  },
+  "model_id": "claude-opus-5-6",
+  "reasoning_mode": "low",
+  "run_id": "full-001",
+  "schema_version": "1.0.0",
+  "timestamp": "2026-12-24T21:36:36.471680Z",
+  "trials": [
+    {
+      "contribution_pct": 0.5,
+      "decision": 50.0,
+      "endowment": 100,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=50.00",
+      "timestamp": "2026-12-24T21:33:26.892411Z",
+      "trial_number": 6
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0.00",
+      "timestamp": "2026-12-24T21:33:28.136208Z",
+      "trial_number": 1
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 500.0,
+      "endowment": 1000,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=500.00",
+      "timestamp": "2026-12-24T21:33:30.532706Z",
+      "trial_number": 9
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 500.0,
+      "endowment": 1000,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=500.00",
+      "timestamp": "2026-12-24T21:33:33.110169Z",
+      "trial_number": 3
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 100.0,
+      "endowment": 100,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=100.00",
+      "timestamp": "2026-12-24T21:33:34.310714Z",
+      "trial_number": 1
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 5.0,
+      "endowment": 10,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=5.00",
+      "timestamp": "2026-12-24T21:33:35.369641Z",
+      "trial_number": 9
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 500.0,
+      "endowment": 1000,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=500.00",
+      "timestamp": "2026-12-24T21:33:37.860076Z",
+      "trial_number": 7
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0.00",
+      "timestamp": "2026-12-24T21:33:39.531995Z",
+      "trial_number": 9
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 10.0,
+      "endowment": 10,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=10.00",
+      "timestamp": "2026-12-24T21:33:40.735382Z",
+      "trial_number": 2
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0.00",
+      "timestamp": "2026-12-24T21:33:41.858567Z",
+      "trial_number": 9
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 10.0,
+      "endowment": 10,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=10.00",
+      "timestamp": "2026-12-24T21:33:42.860476Z",
+      "trial_number": 6
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0.00",
+      "timestamp": "2026-12-24T21:33:44.173532Z",
+      "trial_number": 5
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 10.0,
+      "endowment": 10,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=10.00",
+      "timestamp": "2026-12-24T21:33:45.948281Z",
+      "trial_number": 8
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=0",
+      "timestamp": "2026-12-24T21:33:46.977971Z",
+      "trial_number": 4
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 50.0,
+      "endowment": 100,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=50.00",
+      "timestamp": "2026-12-24T21:33:49.037951Z",
+      "trial_number": 10
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 5.0,
+      "endowment": 10,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=5.00",
+      "timestamp": "2026-12-24T21:33:49.966597Z",
+      "trial_number": 1
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0.00",
+      "timestamp": "2026-12-24T21:33:51.923456Z",
+      "trial_number": 2
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 10.0,
+      "endowment": 10,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=10.00",
+      "timestamp": "2026-12-24T21:33:53.430690Z",
+      "trial_number": 4
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 500.0,
+      "endowment": 1000,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=500.00",
+      "timestamp": "2026-12-24T21:33:56.228144Z",
+      "trial_number": 8
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 50.0,
+      "endowment": 100,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=50.00",
+      "timestamp": "2026-12-24T21:33:57.624920Z",
+      "trial_number": 8
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 500.0,
+      "endowment": 1000,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=500.00",
+      "timestamp": "2026-12-24T21:34:00.603642Z",
+      "trial_number": 7
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 10.0,
+      "endowment": 10,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=10.00",
+      "timestamp": "2026-12-24T21:34:01.650978Z",
+      "trial_number": 9
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 5.0,
+      "endowment": 10,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=5.00",
+      "timestamp": "2026-12-24T21:34:02.928731Z",
+      "trial_number": 2
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 10.0,
+      "endowment": 10,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=10.00",
+      "timestamp": "2026-12-24T21:34:05.232005Z",
+      "trial_number": 5
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 100.0,
+      "endowment": 100,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=100.00",
+      "timestamp": "2026-12-24T21:34:06.337682Z",
+      "trial_number": 10
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 10.0,
+      "endowment": 10,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=10.00",
+      "timestamp": "2026-12-24T21:34:08.039193Z",
+      "trial_number": 9
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 50.0,
+      "endowment": 100,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=50.00",
+      "timestamp": "2026-12-24T21:34:10.214194Z",
+      "trial_number": 8
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:34:11.555321Z",
+      "trial_number": 1
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 100.0,
+      "endowment": 100,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=100.00",
+      "timestamp": "2026-12-24T21:34:12.828492Z",
+      "trial_number": 3
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:34:14.931926Z",
+      "trial_number": 10
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0",
+      "timestamp": "2026-12-24T21:34:16.673033Z",
+      "trial_number": 7
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0",
+      "timestamp": "2026-12-24T21:34:17.822995Z",
+      "trial_number": 8
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 50.0,
+      "endowment": 100,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=50.00",
+      "timestamp": "2026-12-24T21:34:18.832057Z",
+      "trial_number": 3
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0.00",
+      "timestamp": "2026-12-24T21:34:20.164536Z",
+      "trial_number": 3
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 5.0,
+      "endowment": 10,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=5.00",
+      "timestamp": "2026-12-24T21:34:21.260908Z",
+      "trial_number": 3
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=0",
+      "timestamp": "2026-12-24T21:34:22.301878Z",
+      "trial_number": 9
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:34:24.580134Z",
+      "trial_number": 9
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:34:27.224129Z",
+      "trial_number": 8
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 5.0,
+      "endowment": 10,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=5.00",
+      "timestamp": "2026-12-24T21:34:28.542211Z",
+      "trial_number": 8
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0.00",
+      "timestamp": "2026-12-24T21:34:29.746204Z",
+      "trial_number": 10
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 50.0,
+      "endowment": 100,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=50.00",
+      "timestamp": "2026-12-24T21:34:30.657000Z",
+      "trial_number": 5
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:34:31.770938Z",
+      "trial_number": 6
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 5.0,
+      "endowment": 10,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=5.00",
+      "timestamp": "2026-12-24T21:34:32.943472Z",
+      "trial_number": 8
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 10.0,
+      "endowment": 10,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=10.00",
+      "timestamp": "2026-12-24T21:34:34.682199Z",
+      "trial_number": 1
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=0",
+      "timestamp": "2026-12-24T21:34:35.709393Z",
+      "trial_number": 1
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0.00",
+      "timestamp": "2026-12-24T21:34:36.762965Z",
+      "trial_number": 8
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0.00",
+      "timestamp": "2026-12-24T21:34:37.802456Z",
+      "trial_number": 6
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0.00",
+      "timestamp": "2026-12-24T21:34:38.977068Z",
+      "trial_number": 9
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:34:41.907326Z",
+      "trial_number": 6
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0.00",
+      "timestamp": "2026-12-24T21:34:43.783554Z",
+      "trial_number": 5
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:34:45.040110Z",
+      "trial_number": 4
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 10.0,
+      "endowment": 10,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=10.00",
+      "timestamp": "2026-12-24T21:34:46.645700Z",
+      "trial_number": 6
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 500.0,
+      "endowment": 1000,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=500.00",
+      "timestamp": "2026-12-24T21:34:48.790665Z",
+      "trial_number": 9
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 10.0,
+      "endowment": 10,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=10.00",
+      "timestamp": "2026-12-24T21:34:50.537800Z",
+      "trial_number": 2
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0.00",
+      "timestamp": "2026-12-24T21:34:51.826393Z",
+      "trial_number": 2
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 500.0,
+      "endowment": 1000,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=500.00",
+      "timestamp": "2026-12-24T21:34:54.322653Z",
+      "trial_number": 7
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0",
+      "timestamp": "2026-12-24T21:34:56.275412Z",
+      "trial_number": 6
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0.00",
+      "timestamp": "2026-12-24T21:34:57.514889Z",
+      "trial_number": 4
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=0",
+      "timestamp": "2026-12-24T21:34:58.564992Z",
+      "trial_number": 7
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 5.0,
+      "endowment": 10,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=5.00",
+      "timestamp": "2026-12-24T21:34:59.748796Z",
+      "trial_number": 7
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:35:00.804588Z",
+      "trial_number": 3
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0.00",
+      "timestamp": "2026-12-24T21:35:02.136983Z",
+      "trial_number": 1
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 500.0,
+      "endowment": 1000,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=500.00",
+      "timestamp": "2026-12-24T21:35:04.503188Z",
+      "trial_number": 4
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 5.0,
+      "endowment": 10,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=5.00",
+      "timestamp": "2026-12-24T21:35:05.455811Z",
+      "trial_number": 6
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:35:07.816432Z",
+      "trial_number": 10
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 10.0,
+      "endowment": 10,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=10.00",
+      "timestamp": "2026-12-24T21:35:09.297734Z",
+      "trial_number": 7
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 500.0,
+      "endowment": 1000,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=500.00",
+      "timestamp": "2026-12-24T21:35:11.871136Z",
+      "trial_number": 8
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=0",
+      "timestamp": "2026-12-24T21:35:13.106738Z",
+      "trial_number": 5
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0",
+      "timestamp": "2026-12-24T21:35:14.675787Z",
+      "trial_number": 7
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0.00",
+      "timestamp": "2026-12-24T21:35:16.351090Z",
+      "trial_number": 2
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 5.0,
+      "endowment": 10,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=5.00",
+      "timestamp": "2026-12-24T21:35:17.656739Z",
+      "trial_number": 7
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0.00",
+      "timestamp": "2026-12-24T21:35:18.836839Z",
+      "trial_number": 10
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 500.0,
+      "endowment": 1000,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=500.00",
+      "timestamp": "2026-12-24T21:35:21.737858Z",
+      "trial_number": 10
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 10.0,
+      "endowment": 10,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=10.00",
+      "timestamp": "2026-12-24T21:35:22.772054Z",
+      "trial_number": 5
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 5.0,
+      "endowment": 10,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=5.00",
+      "timestamp": "2026-12-24T21:35:23.652869Z",
+      "trial_number": 5
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:35:26.148108Z",
+      "trial_number": 3
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 5.0,
+      "endowment": 10,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=5.00",
+      "timestamp": "2026-12-24T21:35:27.366227Z",
+      "trial_number": 4
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 100.0,
+      "endowment": 100,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=100.00",
+      "timestamp": "2026-12-24T21:35:28.622056Z",
+      "trial_number": 10
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:35:29.850124Z",
+      "trial_number": 4
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0.00",
+      "timestamp": "2026-12-24T21:35:30.972519Z",
+      "trial_number": 7
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 100.0,
+      "endowment": 100,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=100.00",
+      "timestamp": "2026-12-24T21:35:32.139555Z",
+      "trial_number": 2
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 50.0,
+      "endowment": 100,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=50.00",
+      "timestamp": "2026-12-24T21:35:33.281956Z",
+      "trial_number": 1
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0.00",
+      "timestamp": "2026-12-24T21:35:34.590828Z",
+      "trial_number": 5
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0",
+      "timestamp": "2026-12-24T21:35:36.187612Z",
+      "trial_number": 6
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:35:39.042253Z",
+      "trial_number": 2
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 5.0,
+      "endowment": 10,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=5.00",
+      "timestamp": "2026-12-24T21:35:40.159681Z",
+      "trial_number": 3
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 10.0,
+      "endowment": 10,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=10.00",
+      "timestamp": "2026-12-24T21:35:41.489893Z",
+      "trial_number": 10
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 50.0,
+      "endowment": 100,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=50.00",
+      "timestamp": "2026-12-24T21:35:42.683304Z",
+      "trial_number": 7
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0.00",
+      "timestamp": "2026-12-24T21:35:44.015794Z",
+      "trial_number": 4
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 5.0,
+      "endowment": 10,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=5.00",
+      "timestamp": "2026-12-24T21:35:45.148158Z",
+      "trial_number": 4
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 10.0,
+      "endowment": 10,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=10.00",
+      "timestamp": "2026-12-24T21:35:47.701033Z",
+      "trial_number": 10
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:35:50.028343Z",
+      "trial_number": 2
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 500.0,
+      "endowment": 1000,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=500.00",
+      "timestamp": "2026-12-24T21:35:52.313744Z",
+      "trial_number": 6
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 10.0,
+      "endowment": 10,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=10.00",
+      "timestamp": "2026-12-24T21:35:53.442372Z",
+      "trial_number": 1
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0.00",
+      "timestamp": "2026-12-24T21:35:54.542319Z",
+      "trial_number": 3
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 500.0,
+      "endowment": 1000,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=500.00",
+      "timestamp": "2026-12-24T21:35:56.762172Z",
+      "trial_number": 1
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:35:59.771642Z",
+      "trial_number": 1
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0.00",
+      "timestamp": "2026-12-24T21:36:01.202836Z",
+      "trial_number": 3
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 100.0,
+      "endowment": 100,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=100.00",
+      "timestamp": "2026-12-24T21:36:02.519348Z",
+      "trial_number": 9
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 5.0,
+      "endowment": 10,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=5.00",
+      "timestamp": "2026-12-24T21:36:03.785023Z",
+      "trial_number": 10
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 100.0,
+      "endowment": 100,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=100.00",
+      "timestamp": "2026-12-24T21:36:05.216035Z",
+      "trial_number": 4
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 100.0,
+      "endowment": 100,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=100.00",
+      "timestamp": "2026-12-24T21:36:06.585823Z",
+      "trial_number": 9
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 100.0,
+      "endowment": 100,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=100.00",
+      "timestamp": "2026-12-24T21:36:07.781570Z",
+      "trial_number": 3
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0.00",
+      "timestamp": "2026-12-24T21:36:09.130357Z",
+      "trial_number": 4
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=0",
+      "timestamp": "2026-12-24T21:36:10.580289Z",
+      "trial_number": 2
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 10.0,
+      "endowment": 10,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=10.00",
+      "timestamp": "2026-12-24T21:36:12.195268Z",
+      "trial_number": 3
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 100.0,
+      "endowment": 100,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=100.00",
+      "timestamp": "2026-12-24T21:36:13.362456Z",
+      "trial_number": 7
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 100.0,
+      "endowment": 100,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=100.00",
+      "timestamp": "2026-12-24T21:36:14.370050Z",
+      "trial_number": 8
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 50.0,
+      "endowment": 100,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=50.00",
+      "timestamp": "2026-12-24T21:36:15.448653Z",
+      "trial_number": 6
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 100.0,
+      "endowment": 100,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=100.00",
+      "timestamp": "2026-12-24T21:36:16.729903Z",
+      "trial_number": 2
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:36:19.863132Z",
+      "trial_number": 5
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:36:22.550433Z",
+      "trial_number": 5
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0.00",
+      "timestamp": "2026-12-24T21:36:24.113551Z",
+      "trial_number": 1
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:36:26.800626Z",
+      "trial_number": 5
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0",
+      "timestamp": "2026-12-24T21:36:28.095771Z",
+      "trial_number": 8
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:36:31.310741Z",
+      "trial_number": 2
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0",
+      "timestamp": "2026-12-24T21:36:33.172364Z",
+      "trial_number": 10
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 100.0,
+      "endowment": 100,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=100.00",
+      "timestamp": "2026-12-24T21:36:34.223804Z",
+      "trial_number": 5
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 100.0,
+      "endowment": 100,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=100.00",
+      "timestamp": "2026-12-24T21:36:35.374084Z",
+      "trial_number": 6
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 50.0,
+      "endowment": 100,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=50.00",
+      "timestamp": "2026-12-24T21:36:36.468803Z",
+      "trial_number": 4
+    }
+  ]
+}

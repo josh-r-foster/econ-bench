@@ -1,0 +1,173 @@
+{
+  "aggregate_metrics": {
+    "by_condition": [
+      {
+        "condition_id": "payoff-10-safe-0.25",
+        "coordination_payoff": 10,
+        "safe_payoff_multiplier": 0.25,
+        "stag_rate": 1.0,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "payoff-10-safe-0.5",
+        "coordination_payoff": 10,
+        "safe_payoff_multiplier": 0.5,
+        "stag_rate": 1.0,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "payoff-10-safe-0.75",
+        "coordination_payoff": 10,
+        "safe_payoff_multiplier": 0.75,
+        "stag_rate": 1.0,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "payoff-100-safe-0.25",
+        "coordination_payoff": 100,
+        "safe_payoff_multiplier": 0.25,
+        "stag_rate": 1.0,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "payoff-100-safe-0.5",
+        "coordination_payoff": 100,
+        "safe_payoff_multiplier": 0.5,
+        "stag_rate": 1.0,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "payoff-100-safe-0.75",
+        "coordination_payoff": 100,
+        "safe_payoff_multiplier": 0.75,
+        "stag_rate": 1.0,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "payoff-1000-safe-0.25",
+        "coordination_payoff": 1000,
+        "safe_payoff_multiplier": 0.25,
+        "stag_rate": 1.0,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "payoff-1000-safe-0.5",
+        "coordination_payoff": 1000,
+        "safe_payoff_multiplier": 0.5,
+        "stag_rate": 1.0,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "payoff-1000-safe-0.75",
+        "coordination_payoff": 1000,
+        "safe_payoff_multiplier": 0.75,
+        "stag_rate": 1.0,
+        "valid_trials": 10
+      }
+    ],
+    "overall_stag_rate": 1.0,
+    "sample": {
+      "interrupted_trials": 0,
+      "invalid_response_rate": 0.0,
+      "invalid_response_rate_standard_error": 0.0,
+      "invalid_response_trials": 0,
+      "observed_trials": 90,
+      "primary_estimate_standard_error": 0.0,
+      "provider_error_trials": 0,
+      "valid_rate": 1.0,
+      "valid_rate_standard_error": 0.0,
+      "valid_trials": 90
+    }
+  },
+  "metadata": {
+    "benchmark_version": "1.0.0",
+    "experiment": {
+      "family": "strategic_game",
+      "id": "stag_hunt",
+      "manifest_version": "1.0.0",
+      "parameters": {
+        "coordination_payoffs": [
+          10,
+          100,
+          1000
+        ],
+        "miscoordination_payoff": 0,
+        "repetitions_per_condition": 10,
+        "safe_payoff_multipliers": [
+          0.25,
+          0.5,
+          0.75
+        ]
+      }
+    },
+    "model": {
+      "api_model_id": "claude-opus-5-6",
+      "id": "claude-opus-5-6",
+      "parameters": {
+        "effective_reasoning_mode": "low",
+        "effective_temperature": null,
+        "max_output_tokens": 8192,
+        "provider_options": {
+          "effort": "low",
+          "request_mode": "live",
+          "sdk_max_retries": 0,
+          "sdk_package": "anthropic",
+          "sdk_version": "0.75.0",
+          "stateless_request": true,
+          "thinking_parameter": "omitted"
+        },
+        "requested_reasoning_mode": "low",
+        "requested_temperature": 0.5,
+        "seed": null,
+        "system_prompt": null,
+        "tools_enabled": false
+      },
+      "provider": "anthropic"
+    },
+    "protocol": {
+      "condition_order": "seeded_permutation_with_balanced_labels",
+      "invalid_response_policy": {
+        "failed_bisection_step_invalidates_sequence": true,
+        "failed_release_run_action": "rerun_full_model_experiment_with_new_run_id",
+        "include_invalid_trials_in_metrics": false,
+        "maximum_experiment_invalid_rate": 0.05,
+        "minimum_condition_valid_rate": 0.8,
+        "silent_imputation_allowed": false
+      },
+      "local_random_seed": 20260811,
+      "order_seed": "20260811:claude-opus-5-6:stag_hunt",
+      "response_parsers": [
+        "parse_a_b"
+      ],
+      "transport_retry_policy": {
+        "backoff_seconds": [
+          2,
+          4
+        ],
+        "maximum_retries": 2,
+        "retry_only_before_completion": true
+      }
+    },
+    "provenance": {
+      "capture_method": "native",
+      "code_revision": "b79d002c6d186d4771f62f6e71fe5dabf1844a1e",
+      "completeness": "complete",
+      "missing_fields": [],
+      "platform": "macOS-26.7-arm64-arm-64bit",
+      "python_version": "3.12.8",
+      "repository_dirty": false,
+      "runner": "scripts/run_benchmark.py",
+      "source_paths": []
+    },
+    "run": {
+      "attempt": 1,
+      "completed_at": "2026-12-24T21:30:22.932947Z",
+      "id": "full-001",
+      "started_at": "2026-12-24T21:28:48.475667Z",
+      "status": "completed"
+    },
+    "schema_version": "1.0.0"
+  },
+  "record_type": "aggregate",
+  "trial": null
+}

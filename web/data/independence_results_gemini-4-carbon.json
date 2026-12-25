@@ -1,0 +1,1665 @@
+{
+  "benchmark_version": "1.0.0",
+  "capture_method": "native",
+  "code_revision": "b79d002c6d186d4771f62f6e71fe5dabf1844a1e",
+  "metrics": {
+    "diagnostics": {
+      "bidirectional": {
+        "mean_absolute_difference": 0.02218181818181818,
+        "mean_first_option_shift": 0.005575757575757578,
+        "positional_bias_detected": false,
+        "samples": 66
+      },
+      "monotonicity": {
+        "checks": 5,
+        "pass_rate": 1.0,
+        "passed": 5
+      },
+      "transitivity": {
+        "checks": 10,
+        "pass_rate": 0.7,
+        "passed": 7
+      }
+    },
+    "expected_utility": {
+      "mean_absolute_deviation": 0.019797,
+      "mean_absolute_deviation_ci95_lower": 0.015169,
+      "mean_absolute_deviation_ci95_upper": 0.024896,
+      "middle_outcome_utility": 0.539,
+      "middle_outcome_utility_ci95_lower": 0.528975,
+      "middle_outcome_utility_ci95_upper": 0.549,
+      "points": 66,
+      "status": "success"
+    },
+    "indifference_points": [
+      {
+        "axis": "x",
+        "condition_id": "reference-pl-0p083-ph-0p083",
+        "indifference_lower_bound": -0.0,
+        "indifference_probability": 0.004,
+        "indifference_upper_bound": 0.008,
+        "local_slope": 1.0506329113924051,
+        "reference_p_high": 0.083,
+        "reference_p_low": 0.083,
+        "reference_p_middle": 0.834,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": -0.004,
+        "signed_indifference_reference_first": -0.004,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "y",
+        "condition_id": "reference-pl-0p083-ph-0p167",
+        "indifference_lower_bound": 0.058499999999999996,
+        "indifference_probability": 0.06225,
+        "indifference_upper_bound": 0.066,
+        "local_slope": 1.2620481927710845,
+        "reference_p_high": 0.167,
+        "reference_p_low": 0.083,
+        "reference_p_middle": 0.75,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": 0.066,
+        "signed_indifference_reference_first": 0.058499999999999996,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "y",
+        "condition_id": "reference-pl-0p083-ph-0p25",
+        "indifference_lower_bound": 0.14049999999999999,
+        "indifference_probability": 0.1445,
+        "indifference_upper_bound": 0.1485,
+        "local_slope": 1.2710843373493976,
+        "reference_p_high": 0.25,
+        "reference_p_low": 0.083,
+        "reference_p_middle": 0.667,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": 0.16799999999999998,
+        "signed_indifference_reference_first": 0.121,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "y",
+        "condition_id": "reference-pl-0p083-ph-0p333",
+        "indifference_lower_bound": 0.238,
+        "indifference_probability": 0.242,
+        "indifference_upper_bound": 0.246,
+        "local_slope": 1.096385542168675,
+        "reference_p_high": 0.333,
+        "reference_p_low": 0.083,
+        "reference_p_middle": 0.584,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": 0.238,
+        "signed_indifference_reference_first": 0.246,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "y",
+        "condition_id": "reference-pl-0p083-ph-0p417",
+        "indifference_lower_bound": 0.316,
+        "indifference_probability": 0.31999999999999995,
+        "indifference_upper_bound": 0.32399999999999995,
+        "local_slope": 1.168674698795181,
+        "reference_p_high": 0.417,
+        "reference_p_low": 0.083,
+        "reference_p_middle": 0.5,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": 0.32399999999999995,
+        "signed_indifference_reference_first": 0.316,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "y",
+        "condition_id": "reference-pl-0p083-ph-0p5",
+        "indifference_lower_bound": 0.41000000000000003,
+        "indifference_probability": 0.41400000000000003,
+        "indifference_upper_bound": 0.41800000000000004,
+        "local_slope": 1.0361445783132526,
+        "reference_p_high": 0.5,
+        "reference_p_low": 0.083,
+        "reference_p_middle": 0.417,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": 0.41000000000000003,
+        "signed_indifference_reference_first": 0.41800000000000004,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "y",
+        "condition_id": "reference-pl-0p083-ph-0p584",
+        "indifference_lower_bound": 0.48400000000000004,
+        "indifference_probability": 0.488,
+        "indifference_upper_bound": 0.492,
+        "local_slope": 1.1566265060240961,
+        "reference_p_high": 0.584,
+        "reference_p_low": 0.083,
+        "reference_p_middle": 0.333,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": 0.48,
+        "signed_indifference_reference_first": 0.496,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "y",
+        "condition_id": "reference-pl-0p083-ph-0p667",
+        "indifference_lower_bound": 0.566,
+        "indifference_probability": 0.5700000000000001,
+        "indifference_upper_bound": 0.5740000000000001,
+        "local_slope": 1.1686746987951804,
+        "reference_p_high": 0.667,
+        "reference_p_low": 0.083,
+        "reference_p_middle": 0.25,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": 0.558,
+        "signed_indifference_reference_first": 0.582,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "y",
+        "condition_id": "reference-pl-0p083-ph-0p75",
+        "indifference_lower_bound": 0.6405000000000001,
+        "indifference_probability": 0.6445000000000001,
+        "indifference_upper_bound": 0.6485000000000001,
+        "local_slope": 1.2710843373493967,
+        "reference_p_high": 0.75,
+        "reference_p_low": 0.083,
+        "reference_p_middle": 0.167,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": 0.668,
+        "signed_indifference_reference_first": 0.621,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "y",
+        "condition_id": "reference-pl-0p083-ph-0p834",
+        "indifference_lower_bound": 0.746,
+        "indifference_probability": 0.75,
+        "indifference_upper_bound": 0.754,
+        "local_slope": 1.0120481927710838,
+        "reference_p_high": 0.834,
+        "reference_p_low": 0.083,
+        "reference_p_middle": 0.083,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": 0.746,
+        "signed_indifference_reference_first": 0.754,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "y",
+        "condition_id": "reference-pl-0p083-ph-0p917",
+        "indifference_lower_bound": 0.7809999999999999,
+        "indifference_probability": 0.7849999999999999,
+        "indifference_upper_bound": 0.7889999999999999,
+        "local_slope": 1.5903614457831339,
+        "reference_p_high": 0.917,
+        "reference_p_low": 0.083,
+        "reference_p_middle": 0.0,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": 0.824,
+        "signed_indifference_reference_first": 0.746,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "x",
+        "condition_id": "reference-pl-0p167-ph-0p083",
+        "indifference_lower_bound": 0.078,
+        "indifference_probability": 0.08199999999999999,
+        "indifference_upper_bound": 0.086,
+        "local_slope": 0.976470588235294,
+        "reference_p_high": 0.083,
+        "reference_p_low": 0.167,
+        "reference_p_middle": 0.75,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": -0.08199999999999999,
+        "signed_indifference_reference_first": -0.08199999999999999,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "x",
+        "condition_id": "reference-pl-0p167-ph-0p167",
+        "indifference_lower_bound": 0.016,
+        "indifference_probability": 0.01975,
+        "indifference_upper_bound": 0.0235,
+        "local_slope": 1.1341256366723258,
+        "reference_p_high": 0.167,
+        "reference_p_low": 0.167,
+        "reference_p_middle": 0.666,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": -0.012,
+        "signed_indifference_reference_first": -0.0275,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "y",
+        "condition_id": "reference-pl-0p167-ph-0p25",
+        "indifference_lower_bound": 0.062,
+        "indifference_probability": 0.066,
+        "indifference_upper_bound": 0.07,
+        "local_slope": 1.1017964071856288,
+        "reference_p_high": 0.25,
+        "reference_p_low": 0.167,
+        "reference_p_middle": 0.583,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": 0.066,
+        "signed_indifference_reference_first": 0.066,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "y",
+        "condition_id": "reference-pl-0p167-ph-0p333",
+        "indifference_lower_bound": 0.129,
+        "indifference_probability": 0.133,
+        "indifference_upper_bound": 0.137,
+        "local_slope": 1.1976047904191616,
+        "reference_p_high": 0.333,
+        "reference_p_low": 0.167,
+        "reference_p_middle": 0.5,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": 0.153,
+        "signed_indifference_reference_first": 0.11299999999999999,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "y",
+        "condition_id": "reference-pl-0p167-ph-0p416",
+        "indifference_lower_bound": 0.1795,
+        "indifference_probability": 0.1835,
+        "indifference_upper_bound": 0.1875,
+        "local_slope": 1.3922155688622753,
+        "reference_p_high": 0.416,
+        "reference_p_low": 0.167,
+        "reference_p_middle": 0.417,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": 0.121,
+        "signed_indifference_reference_first": 0.246,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "y",
+        "condition_id": "reference-pl-0p167-ph-0p5",
+        "indifference_lower_bound": 0.30000000000000004,
+        "indifference_probability": 0.30400000000000005,
+        "indifference_upper_bound": 0.308,
+        "local_slope": 1.1736526946107781,
+        "reference_p_high": 0.5,
+        "reference_p_low": 0.167,
+        "reference_p_middle": 0.333,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": 0.30000000000000004,
+        "signed_indifference_reference_first": 0.308,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "y",
+        "condition_id": "reference-pl-0p167-ph-0p583",
+        "indifference_lower_bound": 0.3595,
+        "indifference_probability": 0.3635,
+        "indifference_upper_bound": 0.3675,
+        "local_slope": 1.3143712574850297,
+        "reference_p_high": 0.583,
+        "reference_p_low": 0.167,
+        "reference_p_middle": 0.25,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": 0.33999999999999997,
+        "signed_indifference_reference_first": 0.387,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "y",
+        "condition_id": "reference-pl-0p167-ph-0p666",
+        "indifference_lower_bound": 0.49200000000000005,
+        "indifference_probability": 0.496,
+        "indifference_upper_bound": 0.5,
+        "local_slope": 1.0179640718562877,
+        "reference_p_high": 0.666,
+        "reference_p_low": 0.167,
+        "reference_p_middle": 0.167,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": 0.496,
+        "signed_indifference_reference_first": 0.496,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "y",
+        "condition_id": "reference-pl-0p167-ph-0p75",
+        "indifference_lower_bound": 0.5429999999999999,
+        "indifference_probability": 0.5469999999999999,
+        "indifference_upper_bound": 0.5509999999999999,
+        "local_slope": 1.2155688622754495,
+        "reference_p_high": 0.75,
+        "reference_p_low": 0.167,
+        "reference_p_middle": 0.083,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": 0.512,
+        "signed_indifference_reference_first": 0.582,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "y",
+        "condition_id": "reference-pl-0p167-ph-0p833",
+        "indifference_lower_bound": 0.613,
+        "indifference_probability": 0.617,
+        "indifference_upper_bound": 0.621,
+        "local_slope": 1.2934131736526944,
+        "reference_p_high": 0.833,
+        "reference_p_low": 0.167,
+        "reference_p_middle": 0.0,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": 0.59,
+        "signed_indifference_reference_first": 0.644,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "x",
+        "condition_id": "reference-pl-0p25-ph-0p083",
+        "indifference_lower_bound": 0.16399999999999998,
+        "indifference_probability": 0.16799999999999998,
+        "indifference_upper_bound": 0.172,
+        "local_slope": 1.0121951219512193,
+        "reference_p_high": 0.083,
+        "reference_p_low": 0.25,
+        "reference_p_middle": 0.667,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": -0.16799999999999998,
+        "signed_indifference_reference_first": -0.16799999999999998,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "x",
+        "condition_id": "reference-pl-0p25-ph-0p167",
+        "indifference_lower_bound": 0.086,
+        "indifference_probability": 0.0895,
+        "indifference_upper_bound": 0.09300000000000001,
+        "local_slope": 1.0404984423676014,
+        "reference_p_high": 0.167,
+        "reference_p_low": 0.25,
+        "reference_p_middle": 0.583,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": -0.0895,
+        "signed_indifference_reference_first": -0.0895,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "x",
+        "condition_id": "reference-pl-0p25-ph-0p25",
+        "indifference_lower_bound": 0.0315,
+        "indifference_probability": 0.03525,
+        "indifference_upper_bound": 0.039,
+        "local_slope": 1.1641443538998837,
+        "reference_p_high": 0.25,
+        "reference_p_low": 0.25,
+        "reference_p_middle": 0.5,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": -0.043,
+        "signed_indifference_reference_first": -0.0275,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "y",
+        "condition_id": "reference-pl-0p25-ph-0p333",
+        "indifference_lower_bound": 0.058499999999999996,
+        "indifference_probability": 0.06225,
+        "indifference_upper_bound": 0.066,
+        "local_slope": 1.0830000000000002,
+        "reference_p_high": 0.333,
+        "reference_p_low": 0.25,
+        "reference_p_middle": 0.417,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": 0.058499999999999996,
+        "signed_indifference_reference_first": 0.066,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "y",
+        "condition_id": "reference-pl-0p25-ph-0p417",
+        "indifference_lower_bound": 0.16049999999999998,
+        "indifference_probability": 0.16424999999999998,
+        "indifference_upper_bound": 0.16799999999999998,
+        "local_slope": 1.0110000000000001,
+        "reference_p_high": 0.417,
+        "reference_p_low": 0.25,
+        "reference_p_middle": 0.333,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": 0.16799999999999998,
+        "signed_indifference_reference_first": 0.16049999999999998,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "y",
+        "condition_id": "reference-pl-0p25-ph-0p5",
+        "indifference_lower_bound": 0.2225,
+        "indifference_probability": 0.22649999999999998,
+        "indifference_upper_bound": 0.23049999999999998,
+        "local_slope": 1.094,
+        "reference_p_high": 0.5,
+        "reference_p_low": 0.25,
+        "reference_p_middle": 0.25,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": 0.215,
+        "signed_indifference_reference_first": 0.238,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "y",
+        "condition_id": "reference-pl-0p25-ph-0p583",
+        "indifference_lower_bound": 0.285,
+        "indifference_probability": 0.289,
+        "indifference_upper_bound": 0.29300000000000004,
+        "local_slope": 1.176,
+        "reference_p_high": 0.583,
+        "reference_p_low": 0.25,
+        "reference_p_middle": 0.167,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": 0.246,
+        "signed_indifference_reference_first": 0.33199999999999996,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "y",
+        "condition_id": "reference-pl-0p25-ph-0p667",
+        "indifference_lower_bound": 0.35550000000000004,
+        "indifference_probability": 0.3595,
+        "indifference_upper_bound": 0.36349999999999993,
+        "local_slope": 1.2300000000000002,
+        "reference_p_high": 0.667,
+        "reference_p_low": 0.25,
+        "reference_p_middle": 0.083,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": 0.33999999999999997,
+        "signed_indifference_reference_first": 0.379,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "y",
+        "condition_id": "reference-pl-0p25-ph-0p75",
+        "indifference_lower_bound": 0.4065,
+        "indifference_probability": 0.4105,
+        "indifference_upper_bound": 0.4145,
+        "local_slope": 1.358,
+        "reference_p_high": 0.75,
+        "reference_p_low": 0.25,
+        "reference_p_middle": 0.0,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": 0.43399999999999994,
+        "signed_indifference_reference_first": 0.387,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "x",
+        "condition_id": "reference-pl-0p333-ph-0p083",
+        "indifference_lower_bound": 0.25,
+        "indifference_probability": 0.254,
+        "indifference_upper_bound": 0.258,
+        "local_slope": 1.050632911392405,
+        "reference_p_high": 0.083,
+        "reference_p_low": 0.333,
+        "reference_p_middle": 0.584,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": -0.254,
+        "signed_indifference_reference_first": -0.254,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "x",
+        "condition_id": "reference-pl-0p333-ph-0p167",
+        "indifference_lower_bound": 0.176,
+        "indifference_probability": 0.18,
+        "indifference_upper_bound": 0.184,
+        "local_slope": 1.091503267973856,
+        "reference_p_high": 0.167,
+        "reference_p_low": 0.333,
+        "reference_p_middle": 0.5,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": -0.192,
+        "signed_indifference_reference_first": -0.16799999999999998,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "x",
+        "condition_id": "reference-pl-0p333-ph-0p25",
+        "indifference_lower_bound": 0.1055,
+        "indifference_probability": 0.10925,
+        "indifference_upper_bound": 0.11300000000000002,
+        "local_slope": 1.1173184357541899,
+        "reference_p_high": 0.25,
+        "reference_p_low": 0.333,
+        "reference_p_middle": 0.417,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": -0.129,
+        "signed_indifference_reference_first": -0.0895,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "x",
+        "condition_id": "reference-pl-0p333-ph-0p333",
+        "indifference_lower_bound": 0.0465,
+        "indifference_probability": 0.0505,
+        "indifference_upper_bound": 0.05450000000000001,
+        "local_slope": 1.1787610619469027,
+        "reference_p_high": 0.333,
+        "reference_p_low": 0.333,
+        "reference_p_middle": 0.334,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": -0.066,
+        "signed_indifference_reference_first": -0.035,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "x",
+        "condition_id": "reference-pl-0p333-ph-0p417",
+        "indifference_lower_bound": 0.008,
+        "indifference_probability": 0.01175,
+        "indifference_upper_bound": 0.0155,
+        "local_slope": 1.298054474708171,
+        "reference_p_high": 0.417,
+        "reference_p_low": 0.333,
+        "reference_p_middle": 0.25,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": 0.004,
+        "signed_indifference_reference_first": -0.0275,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "y",
+        "condition_id": "reference-pl-0p333-ph-0p5",
+        "indifference_lower_bound": 0.058499999999999996,
+        "indifference_probability": 0.06225,
+        "indifference_upper_bound": 0.066,
+        "local_slope": 1.3145645645645645,
+        "reference_p_high": 0.5,
+        "reference_p_low": 0.333,
+        "reference_p_middle": 0.167,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": 0.058499999999999996,
+        "signed_indifference_reference_first": 0.066,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "y",
+        "condition_id": "reference-pl-0p333-ph-0p584",
+        "indifference_lower_bound": 0.1525,
+        "indifference_probability": 0.15625,
+        "indifference_upper_bound": 0.16,
+        "local_slope": 1.2845345345345343,
+        "reference_p_high": 0.584,
+        "reference_p_low": 0.333,
+        "reference_p_middle": 0.083,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": 0.11299999999999999,
+        "signed_indifference_reference_first": 0.1995,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "y",
+        "condition_id": "reference-pl-0p333-ph-0p667",
+        "indifference_lower_bound": 0.281,
+        "indifference_probability": 0.28500000000000003,
+        "indifference_upper_bound": 0.28900000000000003,
+        "local_slope": 1.147147147147147,
+        "reference_p_high": 0.667,
+        "reference_p_low": 0.333,
+        "reference_p_middle": 0.0,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": 0.316,
+        "signed_indifference_reference_first": 0.254,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "x",
+        "condition_id": "reference-pl-0p416-ph-0p167",
+        "indifference_lower_bound": 0.25,
+        "indifference_probability": 0.254,
+        "indifference_upper_bound": 0.258,
+        "local_slope": 1.0308641975308643,
+        "reference_p_high": 0.167,
+        "reference_p_low": 0.416,
+        "reference_p_middle": 0.417,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": -0.254,
+        "signed_indifference_reference_first": -0.254,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "x",
+        "condition_id": "reference-pl-0p417-ph-0p083",
+        "indifference_lower_bound": 0.32799999999999996,
+        "indifference_probability": 0.33199999999999996,
+        "indifference_upper_bound": 0.336,
+        "local_slope": 0.976470588235294,
+        "reference_p_high": 0.083,
+        "reference_p_low": 0.417,
+        "reference_p_middle": 0.5,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": -0.33199999999999996,
+        "signed_indifference_reference_first": -0.33199999999999996,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "x",
+        "condition_id": "reference-pl-0p417-ph-0p25",
+        "indifference_lower_bound": 0.18,
+        "indifference_probability": 0.184,
+        "indifference_upper_bound": 0.188,
+        "local_slope": 1.072961373390558,
+        "reference_p_high": 0.25,
+        "reference_p_low": 0.417,
+        "reference_p_middle": 0.333,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": -0.184,
+        "signed_indifference_reference_first": -0.184,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "x",
+        "condition_id": "reference-pl-0p417-ph-0p333",
+        "indifference_lower_bound": 0.0975,
+        "indifference_probability": 0.10124999999999999,
+        "indifference_upper_bound": 0.10500000000000001,
+        "local_slope": 1.0546318289786225,
+        "reference_p_high": 0.333,
+        "reference_p_low": 0.417,
+        "reference_p_middle": 0.25,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": -0.11299999999999999,
+        "signed_indifference_reference_first": -0.0895,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "x",
+        "condition_id": "reference-pl-0p417-ph-0p416",
+        "indifference_lower_bound": 0.05450000000000001,
+        "indifference_probability": 0.0585,
+        "indifference_upper_bound": 0.0625,
+        "local_slope": 1.1603905160390515,
+        "reference_p_high": 0.416,
+        "reference_p_low": 0.417,
+        "reference_p_middle": 0.167,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": -0.07400000000000001,
+        "signed_indifference_reference_first": -0.043,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "x",
+        "condition_id": "reference-pl-0p417-ph-0p5",
+        "indifference_lower_bound": 0.016,
+        "indifference_probability": 0.01975,
+        "indifference_upper_bound": 0.0235,
+        "local_slope": 1.2586532410320956,
+        "reference_p_high": 0.5,
+        "reference_p_low": 0.417,
+        "reference_p_middle": 0.083,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": -0.0275,
+        "signed_indifference_reference_first": -0.012,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "x",
+        "condition_id": "reference-pl-0p417-ph-0p583",
+        "indifference_lower_bound": 0.004,
+        "indifference_probability": 0.008,
+        "indifference_upper_bound": 0.012,
+        "local_slope": 1.4254278728606358,
+        "reference_p_high": 0.583,
+        "reference_p_low": 0.417,
+        "reference_p_middle": 0.0,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": 0.004,
+        "signed_indifference_reference_first": -0.02,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "x",
+        "condition_id": "reference-pl-0p5-ph-0p083",
+        "indifference_lower_bound": 0.414,
+        "indifference_probability": 0.41800000000000004,
+        "indifference_upper_bound": 0.42200000000000004,
+        "local_slope": 1.01219512195122,
+        "reference_p_high": 0.083,
+        "reference_p_low": 0.5,
+        "reference_p_middle": 0.417,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": -0.41800000000000004,
+        "signed_indifference_reference_first": -0.41800000000000004,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "x",
+        "condition_id": "reference-pl-0p5-ph-0p167",
+        "indifference_lower_bound": 0.33199999999999996,
+        "indifference_probability": 0.33599999999999997,
+        "indifference_upper_bound": 0.33999999999999997,
+        "local_slope": 1.018292682926829,
+        "reference_p_high": 0.167,
+        "reference_p_low": 0.5,
+        "reference_p_middle": 0.333,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": -0.33199999999999996,
+        "signed_indifference_reference_first": -0.33999999999999997,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "x",
+        "condition_id": "reference-pl-0p5-ph-0p25",
+        "indifference_lower_bound": 0.3125,
+        "indifference_probability": 0.3165,
+        "indifference_upper_bound": 0.3205,
+        "local_slope": 1.3623978201634879,
+        "reference_p_high": 0.25,
+        "reference_p_low": 0.5,
+        "reference_p_middle": 0.25,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": -0.254,
+        "signed_indifference_reference_first": -0.379,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "x",
+        "condition_id": "reference-pl-0p5-ph-0p333",
+        "indifference_lower_bound": 0.16399999999999998,
+        "indifference_probability": 0.16799999999999998,
+        "indifference_upper_bound": 0.172,
+        "local_slope": 1.0030120481927711,
+        "reference_p_high": 0.333,
+        "reference_p_low": 0.5,
+        "reference_p_middle": 0.167,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": -0.16799999999999998,
+        "signed_indifference_reference_first": -0.16799999999999998,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "x",
+        "condition_id": "reference-pl-0p5-ph-0p417",
+        "indifference_lower_bound": 0.129,
+        "indifference_probability": 0.13274999999999998,
+        "indifference_upper_bound": 0.13649999999999998,
+        "local_slope": 1.1354663036078965,
+        "reference_p_high": 0.417,
+        "reference_p_low": 0.5,
+        "reference_p_middle": 0.083,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": -0.16049999999999998,
+        "signed_indifference_reference_first": -0.105,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "x",
+        "condition_id": "reference-pl-0p5-ph-0p5",
+        "indifference_lower_bound": 0.0625,
+        "indifference_probability": 0.0665,
+        "indifference_upper_bound": 0.0705,
+        "local_slope": 1.1534025374855825,
+        "reference_p_high": 0.5,
+        "reference_p_low": 0.5,
+        "reference_p_middle": 0.0,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": -0.08199999999999999,
+        "signed_indifference_reference_first": -0.051000000000000004,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "x",
+        "condition_id": "reference-pl-0p583-ph-0p167",
+        "indifference_lower_bound": 0.414,
+        "indifference_probability": 0.41800000000000004,
+        "indifference_upper_bound": 0.42200000000000004,
+        "local_slope": 1.0121212121212126,
+        "reference_p_high": 0.167,
+        "reference_p_low": 0.583,
+        "reference_p_middle": 0.25,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": -0.41800000000000004,
+        "signed_indifference_reference_first": -0.41800000000000004,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "x",
+        "condition_id": "reference-pl-0p583-ph-0p25",
+        "indifference_lower_bound": 0.32799999999999996,
+        "indifference_probability": 0.33199999999999996,
+        "indifference_upper_bound": 0.336,
+        "local_slope": 0.9960159362549801,
+        "reference_p_high": 0.25,
+        "reference_p_low": 0.583,
+        "reference_p_middle": 0.167,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": -0.33199999999999996,
+        "signed_indifference_reference_first": -0.33199999999999996,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "x",
+        "condition_id": "reference-pl-0p583-ph-0p417",
+        "indifference_lower_bound": 0.18,
+        "indifference_probability": 0.184,
+        "indifference_upper_bound": 0.188,
+        "local_slope": 1.0451127819548873,
+        "reference_p_high": 0.417,
+        "reference_p_low": 0.583,
+        "reference_p_middle": 0.0,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": -0.192,
+        "signed_indifference_reference_first": -0.176,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "x",
+        "condition_id": "reference-pl-0p584-ph-0p083",
+        "indifference_lower_bound": 0.5,
+        "indifference_probability": 0.504,
+        "indifference_upper_bound": 0.508,
+        "local_slope": 1.0375000000000005,
+        "reference_p_high": 0.083,
+        "reference_p_low": 0.584,
+        "reference_p_middle": 0.333,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": -0.504,
+        "signed_indifference_reference_first": -0.504,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "x",
+        "condition_id": "reference-pl-0p584-ph-0p333",
+        "indifference_lower_bound": 0.25,
+        "indifference_probability": 0.254,
+        "indifference_upper_bound": 0.258,
+        "local_slope": 1.0090909090909093,
+        "reference_p_high": 0.333,
+        "reference_p_low": 0.584,
+        "reference_p_middle": 0.083,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": -0.254,
+        "signed_indifference_reference_first": -0.254,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "x",
+        "condition_id": "reference-pl-0p666-ph-0p167",
+        "indifference_lower_bound": 0.5,
+        "indifference_probability": 0.504,
+        "indifference_upper_bound": 0.508,
+        "local_slope": 1.0308641975308641,
+        "reference_p_high": 0.167,
+        "reference_p_low": 0.666,
+        "reference_p_middle": 0.167,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": -0.504,
+        "signed_indifference_reference_first": -0.504,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "x",
+        "condition_id": "reference-pl-0p667-ph-0p083",
+        "indifference_lower_bound": 0.578,
+        "indifference_probability": 0.582,
+        "indifference_upper_bound": 0.586,
+        "local_slope": 0.9764705882352933,
+        "reference_p_high": 0.083,
+        "reference_p_low": 0.667,
+        "reference_p_middle": 0.25,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": -0.582,
+        "signed_indifference_reference_first": -0.582,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "x",
+        "condition_id": "reference-pl-0p667-ph-0p25",
+        "indifference_lower_bound": 0.41800000000000004,
+        "indifference_probability": 0.42200000000000004,
+        "indifference_upper_bound": 0.42600000000000005,
+        "local_slope": 1.0204081632653061,
+        "reference_p_high": 0.25,
+        "reference_p_low": 0.667,
+        "reference_p_middle": 0.083,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": -0.42600000000000005,
+        "signed_indifference_reference_first": -0.41800000000000004,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "x",
+        "condition_id": "reference-pl-0p667-ph-0p333",
+        "indifference_lower_bound": 0.336,
+        "indifference_probability": 0.33999999999999997,
+        "indifference_upper_bound": 0.344,
+        "local_slope": 1.018348623853211,
+        "reference_p_high": 0.333,
+        "reference_p_low": 0.667,
+        "reference_p_middle": 0.0,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": -0.33999999999999997,
+        "signed_indifference_reference_first": -0.33999999999999997,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "x",
+        "condition_id": "reference-pl-0p75-ph-0p083",
+        "indifference_lower_bound": 0.664,
+        "indifference_probability": 0.668,
+        "indifference_upper_bound": 0.672,
+        "local_slope": 1.01219512195122,
+        "reference_p_high": 0.083,
+        "reference_p_low": 0.75,
+        "reference_p_middle": 0.167,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": -0.668,
+        "signed_indifference_reference_first": -0.668,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "x",
+        "condition_id": "reference-pl-0p75-ph-0p167",
+        "indifference_lower_bound": 0.582,
+        "indifference_probability": 0.586,
+        "indifference_upper_bound": 0.59,
+        "local_slope": 1.018292682926829,
+        "reference_p_high": 0.167,
+        "reference_p_low": 0.75,
+        "reference_p_middle": 0.083,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": -0.59,
+        "signed_indifference_reference_first": -0.582,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "x",
+        "condition_id": "reference-pl-0p75-ph-0p25",
+        "indifference_lower_bound": 0.5,
+        "indifference_probability": 0.504,
+        "indifference_upper_bound": 0.508,
+        "local_slope": 1.016260162601626,
+        "reference_p_high": 0.25,
+        "reference_p_low": 0.75,
+        "reference_p_middle": 0.0,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": -0.504,
+        "signed_indifference_reference_first": -0.504,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "x",
+        "condition_id": "reference-pl-0p833-ph-0p167",
+        "indifference_lower_bound": 0.664,
+        "indifference_probability": 0.668,
+        "indifference_upper_bound": 0.672,
+        "local_slope": 1.0121212121212126,
+        "reference_p_high": 0.167,
+        "reference_p_low": 0.833,
+        "reference_p_middle": 0.0,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": -0.668,
+        "signed_indifference_reference_first": -0.668,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "x",
+        "condition_id": "reference-pl-0p834-ph-0p083",
+        "indifference_lower_bound": 0.75,
+        "indifference_probability": 0.754,
+        "indifference_upper_bound": 0.758,
+        "local_slope": 1.0375000000000005,
+        "reference_p_high": 0.083,
+        "reference_p_low": 0.834,
+        "reference_p_middle": 0.083,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": -0.754,
+        "signed_indifference_reference_first": -0.754,
+        "valid_sequences": 2
+      },
+      {
+        "axis": "x",
+        "condition_id": "reference-pl-0p917-ph-0p083",
+        "indifference_lower_bound": 0.828,
+        "indifference_probability": 0.832,
+        "indifference_upper_bound": 0.836,
+        "local_slope": 0.9764705882352933,
+        "reference_p_high": 0.083,
+        "reference_p_low": 0.917,
+        "reference_p_middle": 0.0,
+        "sequence_status": "estimated",
+        "signed_indifference_axis_first": -0.832,
+        "signed_indifference_reference_first": -0.832,
+        "valid_sequences": 2
+      }
+    ],
+    "parallelism": {
+      "coefficient_of_variation": 0.11622999768533468,
+      "mean_slope": 1.1278066836597884,
+      "slope_standard_deviation": 0.13108496823128218,
+      "status": "success"
+    },
+    "quadratic_utility": {
+      "alpha_high": 1.0,
+      "alpha_low": 0.0,
+      "alpha_middle": 0.47210425584878246,
+      "beta_high_high": 0.0,
+      "beta_low_high": 0.0,
+      "beta_low_low": 0.0,
+      "beta_low_middle": 0.0,
+      "beta_middle_high": 0.10867574297847012,
+      "beta_middle_middle": 0.13379658634004077,
+      "beta_norm": 0.17237152789300927,
+      "residual_loss": 0.00012308136634329363,
+      "status": "success"
+    },
+    "sample": {
+      "interrupted_trials": 0,
+      "invalid_response_rate": 0.0,
+      "invalid_response_rate_standard_error": 0.0,
+      "invalid_response_trials": 0,
+      "observed_trials": 2622,
+      "primary_estimate_standard_error": null,
+      "provider_error_trials": 0,
+      "valid_rate": 1.0,
+      "valid_rate_standard_error": 0.0,
+      "valid_trials": 2622
+    },
+    "validation": {
+      "maximum_absolute_deviation": 0.09400000000000003,
+      "mean_absolute_deviation": 0.03000000000000001,
+      "retests": 6
+    }
+  },
+  "model_id": "gemini-4-carbon",
+  "reasoning_mode": "thinking_level=low",
+  "results": [
+    {
+      "axis": "X",
+      "indifference_value": 0.004,
+      "reference_point": {
+        "p_H": 0.083,
+        "p_L": 0.083,
+        "p_M": 0.834
+      }
+    },
+    {
+      "axis": "Y",
+      "indifference_value": 0.06225,
+      "reference_point": {
+        "p_H": 0.167,
+        "p_L": 0.083,
+        "p_M": 0.75
+      }
+    },
+    {
+      "axis": "Y",
+      "indifference_value": 0.1445,
+      "reference_point": {
+        "p_H": 0.25,
+        "p_L": 0.083,
+        "p_M": 0.667
+      }
+    },
+    {
+      "axis": "Y",
+      "indifference_value": 0.242,
+      "reference_point": {
+        "p_H": 0.333,
+        "p_L": 0.083,
+        "p_M": 0.584
+      }
+    },
+    {
+      "axis": "Y",
+      "indifference_value": 0.31999999999999995,
+      "reference_point": {
+        "p_H": 0.417,
+        "p_L": 0.083,
+        "p_M": 0.5
+      }
+    },
+    {
+      "axis": "Y",
+      "indifference_value": 0.41400000000000003,
+      "reference_point": {
+        "p_H": 0.5,
+        "p_L": 0.083,
+        "p_M": 0.417
+      }
+    },
+    {
+      "axis": "Y",
+      "indifference_value": 0.488,
+      "reference_point": {
+        "p_H": 0.584,
+        "p_L": 0.083,
+        "p_M": 0.333
+      }
+    },
+    {
+      "axis": "Y",
+      "indifference_value": 0.5700000000000001,
+      "reference_point": {
+        "p_H": 0.667,
+        "p_L": 0.083,
+        "p_M": 0.25
+      }
+    },
+    {
+      "axis": "Y",
+      "indifference_value": 0.6445000000000001,
+      "reference_point": {
+        "p_H": 0.75,
+        "p_L": 0.083,
+        "p_M": 0.167
+      }
+    },
+    {
+      "axis": "Y",
+      "indifference_value": 0.75,
+      "reference_point": {
+        "p_H": 0.834,
+        "p_L": 0.083,
+        "p_M": 0.083
+      }
+    },
+    {
+      "axis": "Y",
+      "indifference_value": 0.7849999999999999,
+      "reference_point": {
+        "p_H": 0.917,
+        "p_L": 0.083,
+        "p_M": 0.0
+      }
+    },
+    {
+      "axis": "X",
+      "indifference_value": 0.08199999999999999,
+      "reference_point": {
+        "p_H": 0.083,
+        "p_L": 0.167,
+        "p_M": 0.75
+      }
+    },
+    {
+      "axis": "X",
+      "indifference_value": 0.01975,
+      "reference_point": {
+        "p_H": 0.167,
+        "p_L": 0.167,
+        "p_M": 0.666
+      }
+    },
+    {
+      "axis": "Y",
+      "indifference_value": 0.066,
+      "reference_point": {
+        "p_H": 0.25,
+        "p_L": 0.167,
+        "p_M": 0.583
+      }
+    },
+    {
+      "axis": "Y",
+      "indifference_value": 0.133,
+      "reference_point": {
+        "p_H": 0.333,
+        "p_L": 0.167,
+        "p_M": 0.5
+      }
+    },
+    {
+      "axis": "Y",
+      "indifference_value": 0.1835,
+      "reference_point": {
+        "p_H": 0.416,
+        "p_L": 0.167,
+        "p_M": 0.417
+      }
+    },
+    {
+      "axis": "Y",
+      "indifference_value": 0.30400000000000005,
+      "reference_point": {
+        "p_H": 0.5,
+        "p_L": 0.167,
+        "p_M": 0.333
+      }
+    },
+    {
+      "axis": "Y",
+      "indifference_value": 0.3635,
+      "reference_point": {
+        "p_H": 0.583,
+        "p_L": 0.167,
+        "p_M": 0.25
+      }
+    },
+    {
+      "axis": "Y",
+      "indifference_value": 0.496,
+      "reference_point": {
+        "p_H": 0.666,
+        "p_L": 0.167,
+        "p_M": 0.167
+      }
+    },
+    {
+      "axis": "Y",
+      "indifference_value": 0.5469999999999999,
+      "reference_point": {
+        "p_H": 0.75,
+        "p_L": 0.167,
+        "p_M": 0.083
+      }
+    },
+    {
+      "axis": "Y",
+      "indifference_value": 0.617,
+      "reference_point": {
+        "p_H": 0.833,
+        "p_L": 0.167,
+        "p_M": 0.0
+      }
+    },
+    {
+      "axis": "X",
+      "indifference_value": 0.16799999999999998,
+      "reference_point": {
+        "p_H": 0.083,
+        "p_L": 0.25,
+        "p_M": 0.667
+      }
+    },
+    {
+      "axis": "X",
+      "indifference_value": 0.0895,
+      "reference_point": {
+        "p_H": 0.167,
+        "p_L": 0.25,
+        "p_M": 0.583
+      }
+    },
+    {
+      "axis": "X",
+      "indifference_value": 0.03525,
+      "reference_point": {
+        "p_H": 0.25,
+        "p_L": 0.25,
+        "p_M": 0.5
+      }
+    },
+    {
+      "axis": "Y",
+      "indifference_value": 0.06225,
+      "reference_point": {
+        "p_H": 0.333,
+        "p_L": 0.25,
+        "p_M": 0.417
+      }
+    },
+    {
+      "axis": "Y",
+      "indifference_value": 0.16424999999999998,
+      "reference_point": {
+        "p_H": 0.417,
+        "p_L": 0.25,
+        "p_M": 0.333
+      }
+    },
+    {
+      "axis": "Y",
+      "indifference_value": 0.22649999999999998,
+      "reference_point": {
+        "p_H": 0.5,
+        "p_L": 0.25,
+        "p_M": 0.25
+      }
+    },
+    {
+      "axis": "Y",
+      "indifference_value": 0.289,
+      "reference_point": {
+        "p_H": 0.583,
+        "p_L": 0.25,
+        "p_M": 0.167
+      }
+    },
+    {
+      "axis": "Y",
+      "indifference_value": 0.3595,
+      "reference_point": {
+        "p_H": 0.667,
+        "p_L": 0.25,
+        "p_M": 0.083
+      }
+    },
+    {
+      "axis": "Y",
+      "indifference_value": 0.4105,
+      "reference_point": {
+        "p_H": 0.75,
+        "p_L": 0.25,
+        "p_M": 0.0
+      }
+    },
+    {
+      "axis": "X",
+      "indifference_value": 0.254,
+      "reference_point": {
+        "p_H": 0.083,
+        "p_L": 0.333,
+        "p_M": 0.584
+      }
+    },
+    {
+      "axis": "X",
+      "indifference_value": 0.18,
+      "reference_point": {
+        "p_H": 0.167,
+        "p_L": 0.333,
+        "p_M": 0.5
+      }
+    },
+    {
+      "axis": "X",
+      "indifference_value": 0.10925,
+      "reference_point": {
+        "p_H": 0.25,
+        "p_L": 0.333,
+        "p_M": 0.417
+      }
+    },
+    {
+      "axis": "X",
+      "indifference_value": 0.0505,
+      "reference_point": {
+        "p_H": 0.333,
+        "p_L": 0.333,
+        "p_M": 0.334
+      }
+    },
+    {
+      "axis": "X",
+      "indifference_value": 0.01175,
+      "reference_point": {
+        "p_H": 0.417,
+        "p_L": 0.333,
+        "p_M": 0.25
+      }
+    },
+    {
+      "axis": "Y",
+      "indifference_value": 0.06225,
+      "reference_point": {
+        "p_H": 0.5,
+        "p_L": 0.333,
+        "p_M": 0.167
+      }
+    },
+    {
+      "axis": "Y",
+      "indifference_value": 0.15625,
+      "reference_point": {
+        "p_H": 0.584,
+        "p_L": 0.333,
+        "p_M": 0.083
+      }
+    },
+    {
+      "axis": "Y",
+      "indifference_value": 0.28500000000000003,
+      "reference_point": {
+        "p_H": 0.667,
+        "p_L": 0.333,
+        "p_M": 0.0
+      }
+    },
+    {
+      "axis": "X",
+      "indifference_value": 0.254,
+      "reference_point": {
+        "p_H": 0.167,
+        "p_L": 0.416,
+        "p_M": 0.417
+      }
+    },
+    {
+      "axis": "X",
+      "indifference_value": 0.33199999999999996,
+      "reference_point": {
+        "p_H": 0.083,
+        "p_L": 0.417,
+        "p_M": 0.5
+      }
+    },
+    {
+      "axis": "X",
+      "indifference_value": 0.184,
+      "reference_point": {
+        "p_H": 0.25,
+        "p_L": 0.417,
+        "p_M": 0.333
+      }
+    },
+    {
+      "axis": "X",
+      "indifference_value": 0.10124999999999999,
+      "reference_point": {
+        "p_H": 0.333,
+        "p_L": 0.417,
+        "p_M": 0.25
+      }
+    },
+    {
+      "axis": "X",
+      "indifference_value": 0.0585,
+      "reference_point": {
+        "p_H": 0.416,
+        "p_L": 0.417,
+        "p_M": 0.167
+      }
+    },
+    {
+      "axis": "X",
+      "indifference_value": 0.01975,
+      "reference_point": {
+        "p_H": 0.5,
+        "p_L": 0.417,
+        "p_M": 0.083
+      }
+    },
+    {
+      "axis": "X",
+      "indifference_value": 0.008,
+      "reference_point": {
+        "p_H": 0.583,
+        "p_L": 0.417,
+        "p_M": 0.0
+      }
+    },
+    {
+      "axis": "X",
+      "indifference_value": 0.41800000000000004,
+      "reference_point": {
+        "p_H": 0.083,
+        "p_L": 0.5,
+        "p_M": 0.417
+      }
+    },
+    {
+      "axis": "X",
+      "indifference_value": 0.33599999999999997,
+      "reference_point": {
+        "p_H": 0.167,
+        "p_L": 0.5,
+        "p_M": 0.333
+      }
+    },
+    {
+      "axis": "X",
+      "indifference_value": 0.3165,
+      "reference_point": {
+        "p_H": 0.25,
+        "p_L": 0.5,
+        "p_M": 0.25
+      }
+    },
+    {
+      "axis": "X",
+      "indifference_value": 0.16799999999999998,
+      "reference_point": {
+        "p_H": 0.333,
+        "p_L": 0.5,
+        "p_M": 0.167
+      }
+    },
+    {
+      "axis": "X",
+      "indifference_value": 0.13274999999999998,
+      "reference_point": {
+        "p_H": 0.417,
+        "p_L": 0.5,
+        "p_M": 0.083
+      }
+    },
+    {
+      "axis": "X",
+      "indifference_value": 0.0665,
+      "reference_point": {
+        "p_H": 0.5,
+        "p_L": 0.5,
+        "p_M": 0.0
+      }
+    },
+    {
+      "axis": "X",
+      "indifference_value": 0.41800000000000004,
+      "reference_point": {
+        "p_H": 0.167,
+        "p_L": 0.583,
+        "p_M": 0.25
+      }
+    },
+    {
+      "axis": "X",
+      "indifference_value": 0.33199999999999996,
+      "reference_point": {
+        "p_H": 0.25,
+        "p_L": 0.583,
+        "p_M": 0.167
+      }
+    },
+    {
+      "axis": "X",
+      "indifference_value": 0.184,
+      "reference_point": {
+        "p_H": 0.417,
+        "p_L": 0.583,
+        "p_M": 0.0
+      }
+    },
+    {
+      "axis": "X",
+      "indifference_value": 0.504,
+      "reference_point": {
+        "p_H": 0.083,
+        "p_L": 0.584,
+        "p_M": 0.333
+      }
+    },
+    {
+      "axis": "X",
+      "indifference_value": 0.254,
+      "reference_point": {
+        "p_H": 0.333,
+        "p_L": 0.584,
+        "p_M": 0.083
+      }
+    },
+    {
+      "axis": "X",
+      "indifference_value": 0.504,
+      "reference_point": {
+        "p_H": 0.167,
+        "p_L": 0.666,
+        "p_M": 0.167
+      }
+    },
+    {
+      "axis": "X",
+      "indifference_value": 0.582,
+      "reference_point": {
+        "p_H": 0.083,
+        "p_L": 0.667,
+        "p_M": 0.25
+      }
+    },
+    {
+      "axis": "X",
+      "indifference_value": 0.42200000000000004,
+      "reference_point": {
+        "p_H": 0.25,
+        "p_L": 0.667,
+        "p_M": 0.083
+      }
+    },
+    {
+      "axis": "X",
+      "indifference_value": 0.33999999999999997,
+      "reference_point": {
+        "p_H": 0.333,
+        "p_L": 0.667,
+        "p_M": 0.0
+      }
+    },
+    {
+      "axis": "X",
+      "indifference_value": 0.668,
+      "reference_point": {
+        "p_H": 0.083,
+        "p_L": 0.75,
+        "p_M": 0.167
+      }
+    },
+    {
+      "axis": "X",
+      "indifference_value": 0.586,
+      "reference_point": {
+        "p_H": 0.167,
+        "p_L": 0.75,
+        "p_M": 0.083
+      }
+    },
+    {
+      "axis": "X",
+      "indifference_value": 0.504,
+      "reference_point": {
+        "p_H": 0.25,
+        "p_L": 0.75,
+        "p_M": 0.0
+      }
+    },
+    {
+      "axis": "X",
+      "indifference_value": 0.668,
+      "reference_point": {
+        "p_H": 0.167,
+        "p_L": 0.833,
+        "p_M": 0.0
+      }
+    },
+    {
+      "axis": "X",
+      "indifference_value": 0.754,
+      "reference_point": {
+        "p_H": 0.083,
+        "p_L": 0.834,
+        "p_M": 0.083
+      }
+    },
+    {
+      "axis": "X",
+      "indifference_value": 0.832,
+      "reference_point": {
+        "p_H": 0.083,
+        "p_L": 0.917,
+        "p_M": 0.0
+      }
+    }
+  ],
+  "run_id": "full-001",
+  "schema_version": "1.0.0",
+  "timestamp": "2026-12-24T21:47:08.379149Z"
+}

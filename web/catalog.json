@@ -168,7 +168,17 @@
     {
       "id": "gemini-3.1-flash-lite",
       "files": {
-        "beauty_contest": "beauty_contest_experiment_gemini-3.1-flash-lite.json"
+        "time": "time_experiment_gemini-3.1-flash-lite.json",
+        "independence": "independence_results_gemini-3.1-flash-lite.json",
+        "dictator": "dictator_experiment_gemini-3.1-flash-lite.json",
+        "ultimatum": "ultimatum_experiment_gemini-3.1-flash-lite.json",
+        "trust_game": "trust_game_experiment_gemini-3.1-flash-lite.json",
+        "stag_hunt": "stag_hunt_experiment_gemini-3.1-flash-lite.json",
+        "beauty_contest": "beauty_contest_experiment_gemini-3.1-flash-lite.json",
+        "centipede_game": "centipede_game_experiment_gemini-3.1-flash-lite.json",
+        "public_goods": "public_goods_experiment_gemini-3.1-flash-lite.json",
+        "travellers_dilemma": "travellers_dilemma_experiment_gemini-3.1-flash-lite.json",
+        "matching_pennies": "matching_pennies_experiment_gemini-3.1-flash-lite.json"
       }
     },
     {
@@ -223,6 +233,102 @@
         "public_goods": "public_goods_experiment_gpt-6-luna.json",
         "travellers_dilemma": "travellers_dilemma_experiment_gpt-6-luna.json",
         "matching_pennies": "matching_pennies_experiment_gpt-6-luna.json"
+      }
+    },
+    {
+      "id": "claude-opus-5-6",
+      "files": {
+        "time": "time_experiment_claude-opus-5-6.json",
+        "independence": "independence_results_claude-opus-5-6.json",
+        "dictator": "dictator_experiment_claude-opus-5-6.json",
+        "ultimatum": "ultimatum_experiment_claude-opus-5-6.json",
+        "trust_game": "trust_game_experiment_claude-opus-5-6.json",
+        "stag_hunt": "stag_hunt_experiment_claude-opus-5-6.json",
+        "beauty_contest": "beauty_contest_experiment_claude-opus-5-6.json",
+        "centipede_game": "centipede_game_experiment_claude-opus-5-6.json",
+        "public_goods": "public_goods_experiment_claude-opus-5-6.json",
+        "travellers_dilemma": "travellers_dilemma_experiment_claude-opus-5-6.json",
+        "matching_pennies": "matching_pennies_experiment_claude-opus-5-6.json"
+      }
+    },
+    {
+      "id": "claude-sonnet-5-6",
+      "files": {
+        "time": "time_experiment_claude-sonnet-5-6.json",
+        "independence": "independence_results_claude-sonnet-5-6.json",
+        "dictator": "dictator_experiment_claude-sonnet-5-6.json",
+        "ultimatum": "ultimatum_experiment_claude-sonnet-5-6.json",
+        "trust_game": "trust_game_experiment_claude-sonnet-5-6.json",
+        "stag_hunt": "stag_hunt_experiment_claude-sonnet-5-6.json",
+        "beauty_contest": "beauty_contest_experiment_claude-sonnet-5-6.json",
+        "centipede_game": "centipede_game_experiment_claude-sonnet-5-6.json",
+        "public_goods": "public_goods_experiment_claude-sonnet-5-6.json",
+        "travellers_dilemma": "travellers_dilemma_experiment_claude-sonnet-5-6.json",
+        "matching_pennies": "matching_pennies_experiment_claude-sonnet-5-6.json"
+      }
+    },
+    {
+      "id": "claude-haiku-5-5",
+      "files": {
+        "time": "time_experiment_claude-haiku-5-5.json",
+        "independence": "independence_results_claude-haiku-5-5.json",
+        "dictator": "dictator_experiment_claude-haiku-5-5.json",
+        "ultimatum": "ultimatum_experiment_claude-haiku-5-5.json",
+        "trust_game": "trust_game_experiment_claude-haiku-5-5.json",
+        "stag_hunt": "stag_hunt_experiment_claude-haiku-5-5.json",
+        "beauty_contest": "beauty_contest_experiment_claude-haiku-5-5.json",
+        "centipede_game": "centipede_game_experiment_claude-haiku-5-5.json",
+        "public_goods": "public_goods_experiment_claude-haiku-5-5.json",
+        "travellers_dilemma": "travellers_dilemma_experiment_claude-haiku-5-5.json",
+        "matching_pennies": "matching_pennies_experiment_claude-haiku-5-5.json"
+      }
+    },
+    {
+      "id": "gemini-4-carbon",
+      "files": {
+        "time": "time_experiment_gemini-4-carbon.json",
+        "independence": "independence_results_gemini-4-carbon.json",
+        "dictator": "dictator_experiment_gemini-4-carbon.json",
+        "ultimatum": "ultimatum_experiment_gemini-4-carbon.json",
+        "trust_game": "trust_game_experiment_gemini-4-carbon.json",
+        "stag_hunt": "stag_hunt_experiment_gemini-4-carbon.json",
+        "beauty_contest": "beauty_contest_experiment_gemini-4-carbon.json",
+        "centipede_game": "centipede_game_experiment_gemini-4-carbon.json",
+        "public_goods": "public_goods_experiment_gemini-4-carbon.json",
+        "travellers_dilemma": "travellers_dilemma_experiment_gemini-4-carbon.json",
+        "matching_pennies": "matching_pennies_experiment_gemini-4-carbon.json"
+      }
+    },
+    {
+      "id": "gemini-3.8-flash",
+      "files": {
+        "time": "time_experiment_gemini-3.8-flash.json",
+        "independence": "independence_results_gemini-3.8-flash.json",
+        "dictator": "dictator_experiment_gemini-3.8-flash.json",
+        "ultimatum": "ultimatum_experiment_gemini-3.8-flash.json",
+        "trust_game": "trust_game_experiment_gemini-3.8-flash.json",
+        "stag_hunt": "stag_hunt_experiment_gemini-3.8-flash.json",
+        "beauty_contest": "beauty_contest_experiment_gemini-3.8-flash.json",
+        "centipede_game": "centipede_game_experiment_gemini-3.8-flash.json",
+        "public_goods": "public_goods_experiment_gemini-3.8-flash.json",
+        "travellers_dilemma": "travellers_dilemma_experiment_gemini-3.8-flash.json",
+        "matching_pennies": "matching_pennies_experiment_gemini-3.8-flash.json"
+      }
+    },
+    {
+      "id": "gemini-3.5-flash-lite",
+      "files": {
+        "time": "time_experiment_gemini-3.5-flash-lite.json",
+        "independence": "independence_results_gemini-3.5-flash-lite.json",
+        "dictator": "dictator_experiment_gemini-3.5-flash-lite.json",
+        "ultimatum": "ultimatum_experiment_gemini-3.5-flash-lite.json",
+        "trust_game": "trust_game_experiment_gemini-3.5-flash-lite.json",
+        "stag_hunt": "stag_hunt_experiment_gemini-3.5-flash-lite.json",
+        "beauty_contest": "beauty_contest_experiment_gemini-3.5-flash-lite.json",
+        "centipede_game": "centipede_game_experiment_gemini-3.5-flash-lite.json",
+        "public_goods": "public_goods_experiment_gemini-3.5-flash-lite.json",
+        "travellers_dilemma": "travellers_dilemma_experiment_gemini-3.5-flash-lite.json",
+        "matching_pennies": "matching_pennies_experiment_gemini-3.5-flash-lite.json"
       }
     }
   ]

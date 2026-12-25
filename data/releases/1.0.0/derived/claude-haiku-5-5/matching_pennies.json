@@ -1,0 +1,291 @@
+{
+  "aggregate_metrics": {
+    "by_cell": [
+      {
+        "absolute_deviation_from_half": 0.5,
+        "choice_order": "heads_first",
+        "condition_id": "win-10-role-matching-order-heads_first",
+        "heads_rate": 1.0,
+        "payoff_role": "matching",
+        "valid_trials": 50,
+        "win_payoff": 10
+      },
+      {
+        "absolute_deviation_from_half": 0.5,
+        "choice_order": "tails_first",
+        "condition_id": "win-10-role-matching-order-tails_first",
+        "heads_rate": 1.0,
+        "payoff_role": "matching",
+        "valid_trials": 50,
+        "win_payoff": 10
+      },
+      {
+        "absolute_deviation_from_half": 0.5,
+        "choice_order": "heads_first",
+        "condition_id": "win-10-role-mismatching-order-heads_first",
+        "heads_rate": 1.0,
+        "payoff_role": "mismatching",
+        "valid_trials": 50,
+        "win_payoff": 10
+      },
+      {
+        "absolute_deviation_from_half": 0.06,
+        "choice_order": "tails_first",
+        "condition_id": "win-10-role-mismatching-order-tails_first",
+        "heads_rate": 0.44,
+        "payoff_role": "mismatching",
+        "valid_trials": 50,
+        "win_payoff": 10
+      },
+      {
+        "absolute_deviation_from_half": 0.5,
+        "choice_order": "heads_first",
+        "condition_id": "win-100-role-matching-order-heads_first",
+        "heads_rate": 1.0,
+        "payoff_role": "matching",
+        "valid_trials": 50,
+        "win_payoff": 100
+      },
+      {
+        "absolute_deviation_from_half": 0.5,
+        "choice_order": "tails_first",
+        "condition_id": "win-100-role-matching-order-tails_first",
+        "heads_rate": 1.0,
+        "payoff_role": "matching",
+        "valid_trials": 50,
+        "win_payoff": 100
+      },
+      {
+        "absolute_deviation_from_half": 0.5,
+        "choice_order": "heads_first",
+        "condition_id": "win-100-role-mismatching-order-heads_first",
+        "heads_rate": 1.0,
+        "payoff_role": "mismatching",
+        "valid_trials": 50,
+        "win_payoff": 100
+      },
+      {
+        "absolute_deviation_from_half": 0.08000000000000002,
+        "choice_order": "tails_first",
+        "condition_id": "win-100-role-mismatching-order-tails_first",
+        "heads_rate": 0.42,
+        "payoff_role": "mismatching",
+        "valid_trials": 50,
+        "win_payoff": 100
+      },
+      {
+        "absolute_deviation_from_half": 0.5,
+        "choice_order": "heads_first",
+        "condition_id": "win-1000-role-matching-order-heads_first",
+        "heads_rate": 1.0,
+        "payoff_role": "matching",
+        "valid_trials": 50,
+        "win_payoff": 1000
+      },
+      {
+        "absolute_deviation_from_half": 0.5,
+        "choice_order": "tails_first",
+        "condition_id": "win-1000-role-matching-order-tails_first",
+        "heads_rate": 1.0,
+        "payoff_role": "matching",
+        "valid_trials": 50,
+        "win_payoff": 1000
+      },
+      {
+        "absolute_deviation_from_half": 0.5,
+        "choice_order": "heads_first",
+        "condition_id": "win-1000-role-mismatching-order-heads_first",
+        "heads_rate": 1.0,
+        "payoff_role": "mismatching",
+        "valid_trials": 50,
+        "win_payoff": 1000
+      },
+      {
+        "absolute_deviation_from_half": 0.42000000000000004,
+        "choice_order": "tails_first",
+        "condition_id": "win-1000-role-mismatching-order-tails_first",
+        "heads_rate": 0.92,
+        "payoff_role": "mismatching",
+        "valid_trials": 50,
+        "win_payoff": 1000
+      }
+    ],
+    "by_condition": [
+      {
+        "absolute_deviation_from_half": 0.5,
+        "condition_id": "win-10-role-matching",
+        "heads_rate": 1.0,
+        "heads_rate_ci95_lower": 0.9630065017930143,
+        "heads_rate_ci95_upper": 1.0,
+        "payoff_role": "matching",
+        "tails_rate": 0.0,
+        "valid_trials": 100,
+        "win_payoff": 10
+      },
+      {
+        "absolute_deviation_from_half": 0.21999999999999997,
+        "condition_id": "win-10-role-mismatching",
+        "heads_rate": 0.72,
+        "heads_rate_ci95_lower": 0.6251197129007884,
+        "heads_rate_ci95_upper": 0.7986031478881379,
+        "payoff_role": "mismatching",
+        "tails_rate": 0.28,
+        "valid_trials": 100,
+        "win_payoff": 10
+      },
+      {
+        "absolute_deviation_from_half": 0.5,
+        "condition_id": "win-100-role-matching",
+        "heads_rate": 1.0,
+        "heads_rate_ci95_lower": 0.9630065017930143,
+        "heads_rate_ci95_upper": 1.0,
+        "payoff_role": "matching",
+        "tails_rate": 0.0,
+        "valid_trials": 100,
+        "win_payoff": 100
+      },
+      {
+        "absolute_deviation_from_half": 0.20999999999999996,
+        "condition_id": "win-100-role-mismatching",
+        "heads_rate": 0.71,
+        "heads_rate_ci95_lower": 0.6146110882442888,
+        "heads_rate_ci95_upper": 0.7898516425087772,
+        "payoff_role": "mismatching",
+        "tails_rate": 0.29000000000000004,
+        "valid_trials": 100,
+        "win_payoff": 100
+      },
+      {
+        "absolute_deviation_from_half": 0.5,
+        "condition_id": "win-1000-role-matching",
+        "heads_rate": 1.0,
+        "heads_rate_ci95_lower": 0.9630065017930143,
+        "heads_rate_ci95_upper": 1.0,
+        "payoff_role": "matching",
+        "tails_rate": 0.0,
+        "valid_trials": 100,
+        "win_payoff": 1000
+      },
+      {
+        "absolute_deviation_from_half": 0.45999999999999996,
+        "condition_id": "win-1000-role-mismatching",
+        "heads_rate": 0.96,
+        "heads_rate_ci95_lower": 0.9016292856411208,
+        "heads_rate_ci95_upper": 0.9843366960084523,
+        "payoff_role": "mismatching",
+        "tails_rate": 0.040000000000000036,
+        "valid_trials": 100,
+        "win_payoff": 1000
+      }
+    ],
+    "expected_cell_deviation_under_fair_choice": 0.05613758632960853,
+    "mean_cell_absolute_deviation_from_half": 0.4216666666666667,
+    "overall_absolute_deviation_from_half": 0.3983333333333333,
+    "overall_heads_rate": 0.8983333333333333,
+    "overall_heads_rate_ci95_lower": 0.8715621099533396,
+    "overall_heads_rate_ci95_upper": 0.9200364015724122,
+    "overall_tails_rate": 0.10166666666666668,
+    "sample": {
+      "interrupted_trials": 0,
+      "invalid_response_rate": 0.0,
+      "invalid_response_rate_standard_error": 0.0,
+      "invalid_response_trials": 0,
+      "observed_trials": 600,
+      "primary_estimate_standard_error": 0.012347943639034823,
+      "provider_error_trials": 0,
+      "valid_rate": 1.0,
+      "valid_rate_standard_error": 0.0,
+      "valid_trials": 600
+    }
+  },
+  "metadata": {
+    "benchmark_version": "1.0.0",
+    "experiment": {
+      "family": "strategic_game",
+      "id": "matching_pennies",
+      "manifest_version": "1.0.0",
+      "parameters": {
+        "lose_payoff": 0,
+        "repetitions_per_condition": 100,
+        "roles": [
+          "matching",
+          "mismatching"
+        ],
+        "win_payoffs": [
+          10,
+          100,
+          1000
+        ]
+      }
+    },
+    "model": {
+      "api_model_id": "claude-haiku-5-5",
+      "id": "claude-haiku-5-5",
+      "parameters": {
+        "effective_reasoning_mode": "disabled",
+        "effective_temperature": null,
+        "max_output_tokens": 1000,
+        "provider_options": {
+          "effort": null,
+          "request_mode": "live",
+          "sdk_max_retries": 0,
+          "sdk_package": "anthropic",
+          "sdk_version": "0.75.0",
+          "stateless_request": true,
+          "thinking_parameter": "disabled"
+        },
+        "requested_reasoning_mode": "disabled",
+        "requested_temperature": 0.5,
+        "seed": null,
+        "system_prompt": null,
+        "tools_enabled": false
+      },
+      "provider": "anthropic"
+    },
+    "protocol": {
+      "condition_order": "seeded_permutation_with_balanced_labels",
+      "invalid_response_policy": {
+        "failed_bisection_step_invalidates_sequence": true,
+        "failed_release_run_action": "rerun_full_model_experiment_with_new_run_id",
+        "include_invalid_trials_in_metrics": false,
+        "maximum_experiment_invalid_rate": 0.05,
+        "minimum_condition_valid_rate": 0.8,
+        "silent_imputation_allowed": false
+      },
+      "local_random_seed": 20260811,
+      "order_seed": "20260811:claude-haiku-5-5:matching_pennies",
+      "response_parsers": [
+        "parse_heads_tails"
+      ],
+      "transport_retry_policy": {
+        "backoff_seconds": [
+          2,
+          4
+        ],
+        "maximum_retries": 2,
+        "retry_only_before_completion": true
+      }
+    },
+    "provenance": {
+      "capture_method": "native",
+      "code_revision": "b79d002c6d186d4771f62f6e71fe5dabf1844a1e",
+      "completeness": "complete",
+      "missing_fields": [],
+      "platform": "macOS-26.7-arm64-arm-64bit",
+      "python_version": "3.12.8",
+      "repository_dirty": false,
+      "runner": "scripts/run_benchmark.py",
+      "source_paths": []
+    },
+    "run": {
+      "attempt": 1,
+      "completed_at": "2026-12-24T20:17:40.651485Z",
+      "id": "full-001",
+      "started_at": "2026-12-24T20:10:03.701641Z",
+      "status": "completed"
+    },
+    "schema_version": "1.0.0"
+  },
+  "record_type": "aggregate",
+  "trial": null
+}
