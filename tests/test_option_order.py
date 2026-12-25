@@ -4,7 +4,8 @@ import re
 
 import pytest
 
-from src.results.io import read_jsonl
+from src.results.io import read_jsonl, write_jsonl
+from src.results.provenance import text_sha256
 from src.tasks import engine
 from src.tasks.config import experiment_config
 from src.tasks.specs import (
@@ -143,6 +144,34 @@ def test_matching_answers_are_kept_and_only_the_rest_requested(tmp_path, monkeyp
         if trial["trial_id"] in kept:
             assert trial["started_at"] == kept[trial["trial_id"]]["started_at"]
     assert len(read_jsonl(late["paths"].raw)) == full_calls
+
+
+def test_kept_answers_are_read_again_and_rejected_ones_are_not_asked_again(tmp_path):
+    def run(run_id, **options):
+        model = _Counting()
+        result = engine.run_experiment(
+            "gpt-5.2", "stag_hunt", run_id=run_id, interface=model,
+            release_root=tmp_path, sleeper=lambda _seconds: None, **options,
+        )
+        return model.calls, result
+
+    _, early = run("early")
+    records = early["raw"]
+    for record, text in zip(records, ("I cannot decide.", "It is safe, so CHOICE=A.")):
+        trial = record["trial"]
+        trial["response"].update(raw_text=text, sha256=text_sha256(text))
+        trial["validity"]["status"] = "invalid_response"
+        trial["parser"].update(status="rejected", parsed_value=None)
+        trial["trial_metrics"] = {}
+    write_jsonl(early["paths"].raw, records)
+
+    calls, late = run("late", reuse_run_id="early")
+    assert calls == 0
+    first, second = (record["trial"] for record in late["raw"][:2])
+    assert first["validity"]["status"] == "invalid_response"
+    assert second["validity"]["status"] == "valid"
+    assert second["parser"]["parsed_value"] == "A"
+    assert second["trial_metrics"]
 
 
 def test_a_third_answer_is_requested_only_after_a_disagreement():
