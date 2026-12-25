@@ -171,7 +171,7 @@
         const mode = data?.reasoning_mode;
         if (!mode) return 'Not recorded';
         const budget = /^thinking_budget=(\d+)$/.exec(mode);
-        return REASONING_LABELS[mode] || (budget ? `Up to ${budget[1]} tokens` : mode);
+        return REASONING_LABELS[mode.replace(/^thinking_level=/, '')] || (budget ? `Up to ${budget[1]} tokens` : mode);
     }
 
     // Each experiment remains separate. Missing observations never become zero.

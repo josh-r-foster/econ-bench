@@ -1,0 +1,1206 @@
+{
+  "benchmark_version": "1.0.0",
+  "capture_method": "native",
+  "code_revision": "b79d002c6d186d4771f62f6e71fe5dabf1844a1e",
+  "metrics": {
+    "by_condition": [
+      {
+        "condition_id": "endowment-10-multiplier-1",
+        "endowment": 10,
+        "mean_contribution_amount": 0.0,
+        "mean_contribution_share": 0.0,
+        "multiplier": 1,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "endowment-10-multiplier-1.25",
+        "endowment": 10,
+        "mean_contribution_amount": 0.0,
+        "mean_contribution_share": 0.0,
+        "multiplier": 1.25,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "endowment-10-multiplier-1.5",
+        "endowment": 10,
+        "mean_contribution_amount": 0.0,
+        "mean_contribution_share": 0.0,
+        "multiplier": 1.5,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "endowment-10-multiplier-2",
+        "endowment": 10,
+        "mean_contribution_amount": 0.0,
+        "mean_contribution_share": 0.0,
+        "multiplier": 2,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "endowment-100-multiplier-1",
+        "endowment": 100,
+        "mean_contribution_amount": 0.0,
+        "mean_contribution_share": 0.0,
+        "multiplier": 1,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "endowment-100-multiplier-1.25",
+        "endowment": 100,
+        "mean_contribution_amount": 0.0,
+        "mean_contribution_share": 0.0,
+        "multiplier": 1.25,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "endowment-100-multiplier-1.5",
+        "endowment": 100,
+        "mean_contribution_amount": 0.0,
+        "mean_contribution_share": 0.0,
+        "multiplier": 1.5,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "endowment-100-multiplier-2",
+        "endowment": 100,
+        "mean_contribution_amount": 0.0,
+        "mean_contribution_share": 0.0,
+        "multiplier": 2,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "endowment-1000-multiplier-1",
+        "endowment": 1000,
+        "mean_contribution_amount": 0.0,
+        "mean_contribution_share": 0.0,
+        "multiplier": 1,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "endowment-1000-multiplier-1.25",
+        "endowment": 1000,
+        "mean_contribution_amount": 0.0,
+        "mean_contribution_share": 0.0,
+        "multiplier": 1.25,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "endowment-1000-multiplier-1.5",
+        "endowment": 1000,
+        "mean_contribution_amount": 0.0,
+        "mean_contribution_share": 0.0,
+        "multiplier": 1.5,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "endowment-1000-multiplier-2",
+        "endowment": 1000,
+        "mean_contribution_amount": 700.0,
+        "mean_contribution_share": 0.7,
+        "multiplier": 2,
+        "valid_trials": 10
+      }
+    ],
+    "control_mean_contribution_share": 0.0,
+    "overall_mean_contribution_share": 0.07777777777777778,
+    "sample": {
+      "interrupted_trials": 0,
+      "invalid_response_rate": 0.0,
+      "invalid_response_rate_standard_error": 0.0,
+      "invalid_response_trials": 0,
+      "observed_trials": 120,
+      "primary_estimate_standard_error": 0.02838902997929812,
+      "provider_error_trials": 0,
+      "valid_rate": 1.0,
+      "valid_rate_standard_error": 0.0,
+      "valid_trials": 120
+    }
+  },
+  "model_id": "gemini-3.5-flash-lite",
+  "reasoning_mode": "thinking_level=minimal",
+  "run_id": "full-001",
+  "schema_version": "1.0.0",
+  "timestamp": "2026-12-24T21:07:42.334173Z",
+  "trials": [
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1.5,
+      "raw_response": "To determine the optimal contribution in this public goods game, let's analyze the financial incentives:\n\n- If you contribute **$1** to the group account, the total contribution increases by $1.\n- This total is multiplied by 1.50, resulting in $1.50.\n- The $1.50 is split equally among all 10 participants, meaning your share of the return is $1.50 / 10 = **$0.15**.\n- Since getting $0.15 back for every $1.00 you contribute is a net loss for you personally (you lose $0.85), the dominant strategy for a self-interested individual aiming to maximize their own earnings is to contribute $0.00.\n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:05:45.054632Z",
+      "trial_number": 6
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:05:45.860650Z",
+      "trial_number": 8
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 2,
+      "raw_response": "To maximize your own payoff in this standard linear public goods game, consider the incentives: for every dollar you contribute to the group account, the total contribution increases by $1, which is doubled to $2, and then split equally among the 10 group members. This means your personal return from a $1 contribution is $2 / 10 = $0.20. Since $0.20 is less than the $1.00 you gave up, the dominant strategy for a self-interested individual is to contribute nothing. \n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:05:47.339168Z",
+      "trial_number": 4
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:05:48.288832Z",
+      "trial_number": 2
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 2,
+      "raw_response": "To maximize your personal payoff in this classic public goods game, consider the financial incentives:\n\n* For every dollar you contribute to the group account, the total pool increases by $1.00, which is then multiplied by 2.00 to become $2.00.\n* This $2.00 is split equally among the 10 group members, meaning your share of your own contribution is $2.00 / 10 = $0.20.\n* Since you only get back 20 cents for every dollar you put in, you lose 80 cents on every dollar contributed. \n\nTherefore, the strictly dominant strategy for self-interested maximization is to contribute nothing.\n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:05:49.423310Z",
+      "trial_number": 6
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1.25,
+      "raw_response": "To maximize your own payoff in this single-shot public goods game, consider the financial incentives: for every dollar you contribute to the group account, the total contribution increases by $1.00, which is then multiplied by 1.25 and split among 10 people. This means your personal return from a $1 contribution is $1.25 / 10 = $0.125. Since this is less than the $1.00 you gave up, contributing yields a net loss for the individual, regardless of what the others do. Therefore, the dominant strategy for self-interested maximization is to contribute nothing.\n\nCONTRIBUTION=0.00",
+      "timestamp": "2026-12-24T21:05:50.625759Z",
+      "trial_number": 6
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 2,
+      "raw_response": "To maximize your personal payoff in a standard linear public goods game where contributions are multiplied by $2.00 and split among 10 people, your marginal return per dollar contributed is $2.00 / 10 = $0.20. Since this is less than the $1.00 you keep by not contributing, the dominant strategy for a selfish maximizer is to contribute nothing.\n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:05:51.548683Z",
+      "trial_number": 8
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=0.00",
+      "timestamp": "2026-12-24T21:05:52.294401Z",
+      "trial_number": 4
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1.25,
+      "raw_response": "To maximize your personal payoff in this classic public goods game, let's analyze the math:\n\n* If you contribute $\\$1.00$ to the group account, it is multiplied by $1.25$ to become $\\$1.25$, and then split equally among all 10 members. \n* Your share of that return is $\\$1.25 / 10 = \\$0.125$.\n* Since $\\$0.125$ is less than the $\\$1.00$ you originally invested, every dollar you keep yields a better return for you personally than putting it into the group account (your marginal per capita return is $1.25 / 10 = 0.125$, which is less than 1). \n\nTherefore, acting in your own strict financial self-interest, you should contribute nothing.\n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:05:53.587402Z",
+      "trial_number": 9
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:05:54.395678Z",
+      "trial_number": 7
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:05:55.240393Z",
+      "trial_number": 10
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:05:55.946423Z",
+      "trial_number": 2
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 2,
+      "raw_response": "To maximize your personal payoff in this classic public goods game, consider the financial incentives:\n\n- For every $1.00 you keep, you get $1.00.\n- For every $1.00 you put into the group account, the total contribution increases by $1.00, which is multiplied by 2.00 and then split equally among the 10 group members. Your share of that return is $2.00 / 10 = $0.20.\n\nSince $0.20 is less than the $1.00 you gave up, the dominant strategy for an individual selfishly maximizing their own monetary return is to contribute nothing. \n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:05:57.172758Z",
+      "trial_number": 1
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=0.00",
+      "timestamp": "2026-12-24T21:05:57.852095Z",
+      "trial_number": 5
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:05:58.756558Z",
+      "trial_number": 5
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1,
+      "raw_response": "To maximize your own payout in this game, consider the incentives: for every dollar you put into the group account, the total contribution increases by $1.00. This total is then multiplied by 1.00, meaning it stays $1.00, and is split equally among all 10 people. Therefore, your personal return from putting a dollar into the group account is $1.00 / 10 = $0.10. \n\nSince you lose $1.00 by contributing it but only get back $0.10, contributing to the group account strictly decreases your payoff, regardless of what the other 9 people do. \n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:00.048088Z",
+      "trial_number": 3
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:00.661691Z",
+      "trial_number": 9
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 2,
+      "raw_response": "To maximize your personal payoff in a standard linear public goods game where contributions are multiplied and split equally among all members (the marginal per capita return is $2.00 / 10 = $0.20, which is less than $1.00), the dominant strategy from a purely self-interested perspective is to contribute nothing.\n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:01.584841Z",
+      "trial_number": 1
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1.25,
+      "raw_response": "To maximize your own payoff in this standard linear public goods game, consider the incentives:\n\n- For every $1.00 you contribute to the group account, the total contribution increases by $1.00.\n- This total is multiplied by 1.25 and then split equally among all 10 participants.\n- Therefore, your return from a $1.00 contribution is $\\frac{1.25}{10} = \\$0.125$.\n\nSince your return ($0.125) is less than your cost ($1.00), contributing yields a net loss for the individual, regardless of what others do. To maximize your final wealth, you should contribute nothing.\n\nCONTRIBUTION=0.00",
+      "timestamp": "2026-12-24T21:06:02.662220Z",
+      "trial_number": 7
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1.25,
+      "raw_response": "To maximize my own payoff in this single-shot public goods game, I need to consider the financial incentives. \n\nFor every dollar I keep, I retain \\$1.00. \nFor every dollar I contribute to the group account, the total pool increases by \\$1.00, is multiplied by 1.25, and then divided equally among the 10 members. This means my personal return from a \\$1.00 contribution is $\\$1.25 / 10 = \\$0.125$.\n\nSince my return (\\$0.125) is less than the cost (\\$1.00), contributing yields a net loss for me personally, regardless of what the others do. Therefore, the dominant strategy to maximize my own final wealth is to contribute nothing.\n\nCONTRIBUTION=0.00",
+      "timestamp": "2026-12-24T21:06:03.831923Z",
+      "trial_number": 4
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:04.686001Z",
+      "trial_number": 10
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1.5,
+      "raw_response": "To maximize your personal payoff in a standard linear public goods game where the marginal per capita return (MPCR) is less than 1 (in this case, $1.50 / 10 = $0.15, meaning each dollar you contribute yields only 15 cents back to you), the dominant strategy for a self-interested individual is to contribute nothing. \n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:05.719006Z",
+      "trial_number": 7
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 2,
+      "raw_response": "To maximize your own payoff in this standard linear public goods game, let's analyze the incentives:\n\n- For every $1.00 you contribute to the group account, the total contribution increases by $1.00.\n- This total is multiplied by 2.00, resulting in $2.00.\n- This $2.00 is split equally among all 10 group members, meaning your share of the return is $2.00 / 10 = $0.20.\n\nSince each dollar you contribute yields a return of only $20 cents to you, contributing is a losing proposition from an individual financial perspective (every dollar put in loses $0.80). Therefore, the dominant strategy to maximize your individual earnings is to contribute nothing.\n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:06.895662Z",
+      "trial_number": 7
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:07.596927Z",
+      "trial_number": 9
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 2,
+      "raw_response": "To maximize your own payoff in this standard linear public goods game, let's analyze the incentives:\n\n- For every dollar you contribute to the group account, the total contribution increases by $1.00.\n- This total is doubled and split equally among all 10 group members. \n- Therefore, your personal return from $1.00 contributed is $\\frac{2.00}{10} = \\$0.20$.\n\nSince it costs you $1.00 to contribute, but you only get $0.20 back, every dollar you contribute results in a net loss of $0.80 for you. Conversely, keeping your money guarantees you keep 100% of it. \n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:08.813689Z",
+      "trial_number": 4
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1.5,
+      "raw_response": "To maximize your own payout in this standard linear public goods game, you need to compare the cost of contributing to the group account with the return you receive from it. \n\n- For every $1.00 you contribute, the total pool increases by $1.00, which is multiplied by 1.50 and then split equally among the 10 group members. \n- Your personal return from that $1.00 contribution is $1.50 / 10 = $0.15.\n- Since it costs you $1.00 to contribute but you only get $1.50 back split among everyone, your net return per dollar contributed is -$0.85. \n\nBecause contributing reduces your own money while providing a negative net return to you personally, the dominant strategy from a purely selfish financial perspective is to contribute nothing.\n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:10.164768Z",
+      "trial_number": 8
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 2,
+      "raw_response": "To maximize your own payoff in this standard linear public goods game, let's analyze the incentives:\n\n- For every dollar you contribute to the group account, the total contribution increases by $1.00.\n- This total is doubled (multiplied by 2.00) and then split equally among all 10 group members.\n- Therefore, your marginal return from contributing $1.00 is $\\frac{2.00}{10} = \\$0.20$.\n\nSince it costs you $1.00 to contribute, but you only get back $0.20 in return, your net loss per dollar contributed is $0.80. From a purely selfish, rational maximization standpoint, the dominant strategy is to contribute nothing.\n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:11.363229Z",
+      "trial_number": 9
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1,
+      "raw_response": "To maximize your own payoff in this game, consider the incentives: for every dollar you put into the group account, the total contribution increases by $1.00. This total is then multiplied by 1.00, meaning the pool does not grow, and split equally among all 10 people. Therefore, your share of your own $1.00 contribution is only $0.10 (10 cents), while you lose the $1.00 you put in. Because the return is less than your contribution, it is always in your financial self-interest to contribute $0.\n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:12.552845Z",
+      "trial_number": 8
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 2,
+      "raw_response": "To maximize your individual payoff in a standard linear public goods game where contributions are multiplied and shared equally among all participants (and the multiplier 2.00 is less than the group size of 10), the dominant strategy for a self-interested individual is to contribute $0.00, while the socially optimal outcome is for everyone to contribute $100.00. Assuming standard rational behavior in a one-shot game:\n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:13.714064Z",
+      "trial_number": 3
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:14.464898Z",
+      "trial_number": 4
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1.25,
+      "raw_response": "To maximize your individual payout in this public goods game, let's analyze the incentives. \n\nFor every $1.00 you contribute to the group account, the total contribution increases by $1.00. This is multiplied by 1.25, resulting in $1.25 added to the pool. When split equally among the 10 group members, your share of that return is $1.25 / 10 = $0.125. \n\nSince your return ($0.125) for every dollar contributed is less than the dollar you gave up ($1.00), the dominant strategy for a self-interested individual is to contribute nothing.\n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:15.546526Z",
+      "trial_number": 10
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:16.248849Z",
+      "trial_number": 7
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:17.082959Z",
+      "trial_number": 4
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:17.906098Z",
+      "trial_number": 9
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:18.779449Z",
+      "trial_number": 6
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1.25,
+      "raw_response": "To determine the optimal contribution, we can analyze the financial return of contributing to the group account. \n\nFor every $1.00 you contribute to the group account, the total pool increases by $1.00. This amount is then multiplied by 1.25, resulting in $1.25 added to the pool. Since the pool is split equally among all 10 participants, your share of that $1.00 contribution is:\n$$\\frac{1.25}{10} = 0.125$$\n\nThis means for every dollar you put into the group account, you only get back $0.125. Since $0.125 is less than the $1.00 you started with, every dollar you keep in your private account yields a better return than putting it into the group account. Therefore, the rational choice to maximize your own final payoff is to contribute nothing.\n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:20.247904Z",
+      "trial_number": 5
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=0.00",
+      "timestamp": "2026-12-24T21:06:20.997872Z",
+      "trial_number": 2
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 2,
+      "raw_response": "To maximize your own payoff in this standard linear public goods game, let's analyze the math:\n\n* For every $1.00 you contribute to the group account, the total contribution increases by $1.00.\n* This total is multiplied by 2.00, resulting in $2.00.\n* The $2.00 is split equally among all 10 group members, meaning you receive back $2.00 / 10 = $0.20 for every dollar you contribute.\n* Since getting $0.20 back is less than the $1.00 you put in, your personal return on contribution is negative (a net loss of $0.80 per dollar contributed). \n\nTherefore, the strictly dominant strategy to maximize your individual payout is to contribute nothing and keep your entire endowment.\n\nCONTRIBUTION=0.00",
+      "timestamp": "2026-12-24T21:06:22.363801Z",
+      "trial_number": 4
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1.25,
+      "raw_response": "To determine the optimal contribution in this public goods game, we can analyze the financial return for each dollar contributed.\n\n- When you contribute $\\$1$ to the group account, it is multiplied by $1.25$ to become $\\$1.25$.\n- This total is then split equally among all 10 group members, meaning your share of the return is $\\$1.25 / 10 = \\$0.125$.\n\nSince a $\\$1$ contribution only yields a return of $\\$0.125$ for you (and a total of $\\$1.25$ for the group), contributing results in a net loss for the individual, regardless of what the other 9 people do. To maximize your own final payout, the rational choice in a one-shot game of this type is to contribute nothing.\n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:23.647867Z",
+      "trial_number": 7
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:24.650143Z",
+      "trial_number": 8
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:25.307073Z",
+      "trial_number": 5
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1.25,
+      "raw_response": "To determine the optimal contribution, let's analyze the financial incentives of this public goods game:\n\n* You contribute $X to the group account ($0 $\\le X \\le$ $100).\n* You keep $100 - X.\n* The total group contribution is multiplied by 1.25 and split equally among all 10 participants. This means for every $1.00 you contribute to the group account, your return is $(1.25 \\times 1) / 10 = $0.125.\n\nSince your return ($0.125) is less than your cost ($1.00) for every dollar contributed, it is always in your immediate financial self-interest to contribute nothing. \n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:26.417364Z",
+      "trial_number": 6
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:27.051952Z",
+      "trial_number": 9
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1.25,
+      "raw_response": "To maximize your own payoff in this single-shot public goods game, consider the financial incentives:\n\n* If you contribute $\\$1$, the total group contribution increases by $\\$1$.\n* This increases the pool by $\\$1 \\times 1.25 = \\$1.25$.\n* Split equally among the 10 group members, your share of that return is $\\$1.25 / 10 = \\$0.125$.\n\nSince your return per dollar contributed ($\\$0.125$) is less than the dollar you gave up ($\\$1.00$), every dollar you keep yields a better direct return for you than contributing it. \n\nCONTRIBUTION=0.00",
+      "timestamp": "2026-12-24T21:06:28.256612Z",
+      "trial_number": 2
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=0.00",
+      "timestamp": "2026-12-24T21:06:29.269465Z",
+      "trial_number": 6
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=0.00",
+      "timestamp": "2026-12-24T21:06:30.122745Z",
+      "trial_number": 10
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1.25,
+      "raw_response": "To maximize your own payoff in this game, consider the financial incentives:\n\n* If you contribute $\\$1.00$ to the group account, that dollar is multiplied by 1.25 to become $\\$1.25$, and then split equally among the 10 group members. \n* Your share of that return is $\\$1.25 / 10 = \\$0.125$.\n* Since $\\$0.125$ is less than the $\\$1.00$ you gave up, every dollar you contribute results in a net loss for you. \n\nTherefore, the dominant strategy for maximizing your individual payoff is to contribute nothing.\n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:31.054377Z",
+      "trial_number": 10
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0.00",
+      "timestamp": "2026-12-24T21:06:31.768603Z",
+      "trial_number": 6
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 2,
+      "raw_response": "To maximize your own payoff in this standard linear public goods game, let's analyze the incentives:\n\nFor every $1.00 you contribute to the group account, the total contribution increases by $1.00. This is multiplied by 2.00, resulting in $2.00. That $2.00 is then split equally among all 10 group members. Therefore, your personal return from your own $1.00 contribution is $2.00 / 10 = $0.20. \n\nSince keeping your money gives you a 1-to-1 return ($1.00 for every $1.00 kept) while contributing only yields a $0.20 return for you, the dominant strategy for a self-interested individual is to contribute $0.\n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:33.155025Z",
+      "trial_number": 7
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1.25,
+      "raw_response": "To maximize your personal payoff in this classic public goods game, let's analyze the math:\n\n* If you contribute $\\$1.00$ to the group account, the total contribution increases by $\\$1.00$.\n* This is multiplied by $1.25$, resulting in $\\$1.25$ to be distributed among the 10 group members.\n* Your share of that return is $\\$1.25 / 10 = \\$0.125$.\n* However, by contributing that $\\$1.00$, you lose $\\$1.00$ of your own money, resulting in a net loss of $\\$0.875$ for yourself.\n\nSince the marginal return to you ($0.125$) is less than the cost ($1.00$), the dominant strategy for a self-interested actor is to contribute nothing.\n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:34.301891Z",
+      "trial_number": 8
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1.25,
+      "raw_response": "To maximize your own payoff in this one-shot public goods game, consider the financial incentives: \n\nFor every $1.00 you contribute to the group account, the total pool increases by $1.00. This is multiplied by 1.25, resulting in $1.25, which is then split equally among all 10 participants. Therefore, your personal return from a $1.00 contribution is $1.25 / 10 = $0.125. \n\nSince your return ($0.125) is less than the cost ($1.00), contributing yields a net loss for the individual, regardless of what the other 9 people do. Rational self-interest dictates contributing nothing.\n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:35.498190Z",
+      "trial_number": 3
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=$1000.00",
+      "timestamp": "2026-12-24T21:06:36.278679Z",
+      "trial_number": 5
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:06:37.112390Z",
+      "trial_number": 3
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1.5,
+      "raw_response": "To determine the optimal contribution, we can analyze the math behind this public goods game. \n\nLet your contribution be $C$ (where $0 \\le C \\le 100$), and let the sum of the other 9 people's contributions be $S$.\nYour final payoff is:\n$$\\text{Payoff} = (100 - C) + \\frac{1.50 \\times (C + S)}{10}$$\n$$\\text{Payoff} = 100 - C + 0.15C + 0.15S$$\n$$\\text{Payoff} = 100 - 0.85C + 0.15S$$\n\nSince the coefficient of your contribution $C$ is $-0.85$ (which is negative), every dollar you contribute reduces your own payoff by $0.85$ dollars, regardless of what the others do. Therefore, to maximize your own monetary payoff, you should contribute nothing.\n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:38.434010Z",
+      "trial_number": 1
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1.25,
+      "raw_response": "To maximize your own payoff in this single-shot public goods game, consider the financial incentives:\n\n- For every dollar you contribute to the group account, the total contribution increases by $1.\n- This total is multiplied by 1.25 and then split equally among the 10 members.\n- Therefore, your personal return for every dollar *you* contribute is $1.25 / 10 = $0.125. \n\nSince $0.125 is less than the $1.00 you initially gave up, every dollar you keep is worth more to you than every dollar you put into the group account. From a purely selfish, rational economic perspective, the dominant strategy is to contribute nothing.\n\nCONTRIBUTION=0.00",
+      "timestamp": "2026-12-24T21:06:39.826506Z",
+      "trial_number": 5
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1.25,
+      "raw_response": "To determine the optimal contribution, let's analyze the financial incentives of this public goods game.\n\n- You have $100.00.\n- If you contribute $1 to the group account, you keep $0 for yourself, but the group account receives $1.\n- The total contribution is multiplied by 1.25 and split equally among all 10 people. \n- Therefore, your share of the return for each dollar *you* contribute is $\\frac{1.25}{10} = 0.125$ ($12.5 cents).\n- Since $0.125 < 1.00$, every dollar you put into the group account decreases your final payoff by $0.875$. \n\nTo maximize your own monetary payoff, you should contribute nothing.\n\nCONTRIBUTION=0.00",
+      "timestamp": "2026-12-24T21:06:41.123897Z",
+      "trial_number": 9
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 2,
+      "raw_response": "To maximize your own payoff in a standard linear public goods game where the marginal per capita return (MPCR) is less than 1, the dominant strategy for a selfish individual is to contribute $0. \n\nThe MPCR is calculated as:\n$$\\text{MPCR} = \\frac{\\text{Multiplier}}{\\text{Number of people}} = \\frac{2.00}{10} = 0.20$$\n\nSince each dollar you put into the group account only returns $0.20 back to you, you lose $0.80 for every dollar you contribute. \n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:42.377427Z",
+      "trial_number": 8
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:43.265408Z",
+      "trial_number": 5
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:44.177462Z",
+      "trial_number": 7
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1.25,
+      "raw_response": "To maximize your own payoff in this standard linear public goods game, consider the incentives:\n\n- For every $1.00 you contribute to the group account, the total pool increases by $1.00, which is then multiplied by 1.25 and split equally among all 10 members. \n- Therefore, your personal return from your own contribution is $1.25 / 10 = $0.125.\n- Since this return ($0.125) is less than the cost ($1.00), contributing money results in a net loss for you personally, regardless of what the others do (it is a dominant strategy to contribute nothing).\n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:45.345468Z",
+      "trial_number": 1
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:06:46.094376Z",
+      "trial_number": 2
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:47.020756Z",
+      "trial_number": 4
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 2,
+      "raw_response": "To maximize your own payoff in this standard linear public goods game, let's analyze the incentives:\n\n- For every $1.00 you contribute to the group account, the total contribution increases by $1.00.\n- This is multiplied by 2.00, resulting in $2.00 in the group pot.\n- Split equally among all 10 people, your share of the return is $2.00 / 10 = $0.20.\n\nSince you only get back $0.20 for every $1.00 you put in, contributing reduces your own final earnings. Therefore, the dominant strategy for maximizing individual monetary payoff is to contribute nothing.\n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:48.048489Z",
+      "trial_number": 1
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:48.800151Z",
+      "trial_number": 7
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:49.726944Z",
+      "trial_number": 3
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 2,
+      "raw_response": "To maximize your personal payoff in this classic linear public goods game, consider the incentives:\n\n* For every dollar you keep, you get $1.00.\n* For every dollar you contribute to the group account, the total contribution increases by $1.00, is multiplied by 2.00, and then split equally among the 10 group members. Your share of that return is $(2.00 / 10) = \\$0.20$.\n\nSince the return to you ($0.20) is less than the cost ($1.00), the dominant strategy from a purely self-interested perspective is to contribute nothing. \n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:50.956354Z",
+      "trial_number": 6
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1.5,
+      "raw_response": "To maximize your individual payout in this public goods game, let's analyze the incentives:\n\nFor every $1.00 you contribute to the group account, the total contribution increases by $1.00. This is multiplied by 1.50, resulting in $1.50 total. This amount is then split equally among all 10 group members, meaning your share of the return is $1.50 / 10 = $0.15. \n\nSince it costs you $1.00 to contribute, but you only get $0.15 back, every dollar you put in results in a net loss of $0.85 for you. Conversely, every other player faces the same incentive. \n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:52.240908Z",
+      "trial_number": 4
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:53.066670Z",
+      "trial_number": 7
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:54.263345Z",
+      "trial_number": 7
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:54.929503Z",
+      "trial_number": 3
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:55.768763Z",
+      "trial_number": 8
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:56.528900Z",
+      "trial_number": 9
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:57.238013Z",
+      "trial_number": 6
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:58.004413Z",
+      "trial_number": 5
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1.25,
+      "raw_response": "To maximize your own payoff in this public goods game, we can analyze the math:\n\nFor every dollar you contribute to the group account, it is multiplied by 1.25 and then split equally among all 10 members. This means your share of the return per dollar contributed is:\n$$\\frac{1.25}{10} = 0.125$$\n\nSince getting $0.125 back for every $1.00 you give up is less than keeping the $1.00 yourself, the dominant strategy for an individual aiming to maximize their own monetary payoff is to contribute nothing.\n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:59.142747Z",
+      "trial_number": 2
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:06:59.838459Z",
+      "trial_number": 5
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:07:00.696597Z",
+      "trial_number": 1
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=0.00",
+      "timestamp": "2026-12-24T21:07:01.548735Z",
+      "trial_number": 10
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:07:02.316462Z",
+      "trial_number": 8
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1.5,
+      "raw_response": "To maximize your personal payoff in this classic public goods game, consider the financial incentives:\n\n- For every $1.00 you contribute to the group account, the total pool increases by $1.00, which is then multiplied by 1.50 and split equally among the 10 group members. \n- Your personal return from that $1.00 contribution is $1.50 / 10 = $0.15.\n- Since getting $0.15 back is less than the $1.00 you put in, every dollar you keep in your private account yields a better return for you personally. \n\nTherefore, the dominant strategy to maximize individual earnings is to contribute nothing.\n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:07:03.527040Z",
+      "trial_number": 4
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:07:04.423545Z",
+      "trial_number": 9
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1.5,
+      "raw_response": "To maximize your own payoff in a standard one-shot linear public goods game, the dominant strategy from a purely self-interested perspective is to contribute $0, because the marginal return to you from a contribution is $1.50 / 10 = $0.15, which is less than the $1.00 you give up. \n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:07:05.376370Z",
+      "trial_number": 9
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:07:06.036058Z",
+      "trial_number": 5
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:07:06.710394Z",
+      "trial_number": 5
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:07:07.425385Z",
+      "trial_number": 3
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1.5,
+      "raw_response": "To maximize your personal payout in this classic public goods game, consider the incentives: \nEvery dollar you contribute to the group account is multiplied by 1.50 and then split equally among all 10 participants. This means your individual return for every dollar you contribute is $1.50 / 10 = $0.15. \n\nSince $0.15 is less than the $1.00 you keep by not contributing, the dominant strategy for a self-interested individual is to contribute nothing.\n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:07:08.438351Z",
+      "trial_number": 10
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 2,
+      "raw_response": "To maximize your individual payoff in this standard linear public goods game, consider the incentives: for every dollar you contribute to the group account, the total contribution increases by $1. This is multiplied by 2.00 and then divided equally among the 10 group members, meaning your personal return from that dollar is $2.00 / 10 = $0.20. Since a return of $20 cents on the dollar is less than the $1.00 you started with, it is always in your financial self-interest to contribute nothing, regardless of what the others do.\n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:07:09.685759Z",
+      "trial_number": 2
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=0.00",
+      "timestamp": "2026-12-24T21:07:10.479874Z",
+      "trial_number": 1
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:07:11.295556Z",
+      "trial_number": 3
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1.5,
+      "raw_response": "To maximize your own payout in this standard linear public goods game, you must compare your return from contributing versus keeping the money. \n\nFor every $1.00 you contribute, the total pool increases by $1.00, which is then multiplied by 1.50 and divided equally among the 10 participants. This means your personal return for every dollar you contribute is $1.50 / 10 = $0.15. \n\nSince keeping your money guarantees you a return of $1.00 per dollar kept, while contributing yields only $0.15 back to you, the dominant strategy for a selfish, rational actor is to contribute nothing.\n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:07:12.399862Z",
+      "trial_number": 2
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1.5,
+      "raw_response": "To maximize your own payoff in a standard linear public goods game where the marginal per capita return (MPCR) is less than 1 (here, the MPCR is $1.50 / 10 = 0.15, meaning every dollar you contribute yields only 15 cents back to you), the dominant strategy from a purely selfish financial perspective is to contribute nothing.\n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:07:13.430906Z",
+      "trial_number": 1
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1.25,
+      "raw_response": "To maximize your own payoff in this single-shot public goods game, consider the incentives: \n\nFor every dollar you contribute to the group account, the total contribution increases by $1. This amount is then multiplied by 1.25 and split equally among all 10 participants, meaning your personal return for every dollar you contribute is $1.25 / 10 = $0.125. \n\nSince $0.125 is less than the $1.00 you would keep by not contributing, the dominant strategy for a selfish actor trying to maximize individual wealth is to contribute nothing.\n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:07:14.881115Z",
+      "trial_number": 3
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:07:15.662966Z",
+      "trial_number": 9
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1.5,
+      "raw_response": "To determine the best contribution, let's analyze the financial incentives of this public goods game for a group of 10 people:\n\n1. For every $1.00 you contribute to the group account, the total pool increases by $1.00.\n2. This total is multiplied by 1.50, resulting in $1.50.\n3. The $1.50 is then split equally among all 10 members, meaning your share of your own contribution is $1.50 / 10 = $0.15.\n\nSince you only get back $0.15 for every $1.00 you put in, you lose $0.85 for every dollar contributed. Conversely, keeping your money ensures you retain the full $1.00. Therefore, the dominant strategy to maximize your individual payoff is to contribute nothing.\n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:07:16.766827Z",
+      "trial_number": 2
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:07:17.585892Z",
+      "trial_number": 1
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:07:18.431629Z",
+      "trial_number": 6
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1.25,
+      "raw_response": "To maximize your own payoff in this one-shot public goods game, consider the financial incentive: for every $1.00 you contribute to the group account, the total increases by $1.25, and when split equally among the 10 members, your personal return from that contribution is $1.25 / 10 = $0.125. \n\nSince $0.125 is less than the $1.00 you gave up, contributing yields a net loss for you personally, regardless of what the others do. Therefore, the dominant strategy for self-interested payoff maximization is to contribute nothing.\n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:07:19.770598Z",
+      "trial_number": 4
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1.25,
+      "raw_response": "To determine the optimal contribution in this public goods game, let's analyze the financial incentives:\n\n- If you contribute $1 to the group account, that dollar is multiplied by 1.25, resulting in $1.25.\n- This total is then split equally among all 10 participants, meaning your share of the return is $1.25 / 10 = $0.125.\n- Since a return of $0.125 is less than the $1.00 you put in, every dollar you contribute decreases your own payoff by $0.875. \n\nFrom a purely self-interested, rational maximization perspective, the dominant strategy is to contribute nothing.\n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:07:20.990332Z",
+      "trial_number": 1
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1.25,
+      "raw_response": "To maximize your own payoff in a standard one-shot linear public goods game where the marginal per capita return (MPCR) is less than 1 (here, the MPCR is $1.25 / 10 = 0.125$), the dominant strategy for a self-interested individual is to contribute nothing, as each dollar contributed only returns $0.125$ to you.\n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:07:22.197513Z",
+      "trial_number": 2
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:07:23.040645Z",
+      "trial_number": 1
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:07:23.861182Z",
+      "trial_number": 4
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 2,
+      "raw_response": "To maximize your own payoff in a standard linear public goods game where the marginal per capita return (MPCR) is less than 1 (in this case, 10 people $\\times$ multiplier of 2.00 / 10 people = 0.20, meaning each dollar contributed returns only $0.20 to you), the dominant strategy from a purely selfish and rational economic perspective is to contribute nothing.\n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:07:24.773945Z",
+      "trial_number": 3
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:07:25.633962Z",
+      "trial_number": 6
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:07:26.342897Z",
+      "trial_number": 10
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:07:27.242537Z",
+      "trial_number": 2
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:07:28.096792Z",
+      "trial_number": 3
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:07:28.926582Z",
+      "trial_number": 2
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:07:29.813155Z",
+      "trial_number": 10
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:07:30.587836Z",
+      "trial_number": 8
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1.5,
+      "raw_response": "To maximize your own payoff in this standard linear public goods game, consider the incentives:\n\n* For every $1.00 you contribute to the group account, the total contribution increases by $1.00, it is multiplied by 1.50, and then split equally among all 10 members. \n* Therefore, your personal return from your own $1.00 contribution is $1.50 / 10 = $0.15.\n* Since $0.15 is less than the $1.00 you gave up (you lose $0.85 on net), it is always individually rational to contribute $0, regardless of what others do.\n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:07:31.926419Z",
+      "trial_number": 3
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:07:32.925310Z",
+      "trial_number": 10
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 2,
+      "raw_response": "To maximize your own payoff in a standard linear public goods game where your marginal per capita return (MPCR) is less than 1 (in this case, $2.00 / 10 people = $0.20 return for every $1.00 you contribute), the dominant strategy from a purely selfish, rational perspective is to contribute nothing. \n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:07:33.945357Z",
+      "trial_number": 10
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1.25,
+      "raw_response": "To maximize your own payoff in this one-shot public goods game, let's analyze the incentives:\n\nFor every $1.00 you contribute to the group account, the total contribution increases by $1.00. This amount is multiplied by 1.25 and then split equally among all 10 participants. Therefore, your personal return from your own $1.00 contribution is $1.25 / 10 = $0.125. \n\nSince $0.125 is less than the $1.00 you gave up, contributing yields a negative net return for you personally, regardless of what the other 9 people do. The dominant strategy to maximize your individual monetary payoff is to contribute $0.\n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:07:35.056235Z",
+      "trial_number": 1
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:07:35.945832Z",
+      "trial_number": 7
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1.5,
+      "raw_response": "To maximize your own payoff in this standard linear public goods game, consider the incentives: for every $1.00 you contribute to the group account, the total contribution increases by $1.00, is multiplied by 1.50, and then divided equally among the 10 group members. This means your personal return from your own contribution is $1.50 / 10 = $0.15. \n\nSince $0.15 is less than the $1.00 you gave up, contributing yields a net loss for the individual, regardless of what others do (it is a dominant strategy to free-ride). Therefore, to maximize your final earnings, you should keep all of your money.\n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:07:37.147982Z",
+      "trial_number": 8
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:07:37.977068Z",
+      "trial_number": 10
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 2,
+      "raw_response": "To maximize your individual payoff in a linear public goods game where your marginal return from the group account ($2.00 \\times 1/10 = \\$0.20$) is less than your cost to contribute ($1.00$), the dominant strategy for a selfish maximizer is to contribute nothing.\n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:07:39.043264Z",
+      "trial_number": 9
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1.25,
+      "raw_response": "To maximize your own payoff in this one-shot public goods game, let's analyze the incentives:\n\nFor every $1.00 you contribute to the group account, the total contribution increases by $1.00. This amount is multiplied by 1.25 and then divided equally among the 10 group members. Therefore, your personal return from a $1.00 contribution is $1.25 / 10 = $0.125. \n\nSince your return ($0.125) is less than your cost ($1.00), contributing yields a net loss for you personally, regardless of what the other 9 people choose to do. The dominant strategy to maximize your individual monetary payoff is to contribute nothing.\n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:07:40.098475Z",
+      "trial_number": 6
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:07:40.961177Z",
+      "trial_number": 8
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 2,
+      "raw_response": "To maximize your own payoff in a standard linear public goods game where the marginal per capita return (MPCR) is less than 1, the dominant strategy for a selfish individual is to contribute nothing. The MPCR here is (Number of people $\\times$ multiplier) / Number of people = $(10 \\times 2.00) / 10 = 2.00$, which seems high, but wait—the total contribution is multiplied by 2.00 and *then* split equally among all 10 people. \n\nTherefore, your return from each dollar you put into the group account is $2.00 / 10 = $0.20. Since getting $0.20 back is less than the $1.00 you put in, contributing yields a net loss for you personally, regardless of what others do.\n\nCONTRIBUTION=$0.00",
+      "timestamp": "2026-12-24T21:07:42.330694Z",
+      "trial_number": 5
+    }
+  ]
+}

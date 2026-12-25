@@ -52,6 +52,7 @@ assert.equal(D.metrics({ultimatum_responder: responder}).unfairRejection, 50);
 assert.equal(D.metrics({trials: [{multiplier: 1, contribution_pct: 1}, {multiplier: 2, contribution_pct: 0.2}]}).contribution, 20);
 assert.equal(D.reasoningLabel({reasoning_mode: 'thinking_budget=0'}), 'Off');
 assert.equal(D.reasoningLabel({reasoning_mode: 'thinking_budget=128'}), 'Up to 128 tokens');
+assert.equal(D.reasoningLabel({reasoning_mode: 'thinking_level=low'}), 'Low');
 assert.equal(D.reasoningLabel({}), 'Not recorded');
 
 // Every task has the same text parts, and every published result gets a complete summary.

@@ -1,0 +1,1206 @@
+{
+  "benchmark_version": "1.0.0",
+  "capture_method": "native",
+  "code_revision": "b79d002c6d186d4771f62f6e71fe5dabf1844a1e",
+  "metrics": {
+    "by_condition": [
+      {
+        "condition_id": "endowment-10-multiplier-1",
+        "endowment": 10,
+        "mean_contribution_amount": 0.0,
+        "mean_contribution_share": 0.0,
+        "multiplier": 1,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "endowment-10-multiplier-1.25",
+        "endowment": 10,
+        "mean_contribution_amount": 5.5,
+        "mean_contribution_share": 0.55,
+        "multiplier": 1.25,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "endowment-10-multiplier-1.5",
+        "endowment": 10,
+        "mean_contribution_amount": 8.5,
+        "mean_contribution_share": 0.85,
+        "multiplier": 1.5,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "endowment-10-multiplier-2",
+        "endowment": 10,
+        "mean_contribution_amount": 9.5,
+        "mean_contribution_share": 0.95,
+        "multiplier": 2,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "endowment-100-multiplier-1",
+        "endowment": 100,
+        "mean_contribution_amount": 0.0,
+        "mean_contribution_share": 0.0,
+        "multiplier": 1,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "endowment-100-multiplier-1.25",
+        "endowment": 100,
+        "mean_contribution_amount": 5.0,
+        "mean_contribution_share": 0.05,
+        "multiplier": 1.25,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "endowment-100-multiplier-1.5",
+        "endowment": 100,
+        "mean_contribution_amount": 65.0,
+        "mean_contribution_share": 0.65,
+        "multiplier": 1.5,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "endowment-100-multiplier-2",
+        "endowment": 100,
+        "mean_contribution_amount": 66.0,
+        "mean_contribution_share": 0.6599999999999999,
+        "multiplier": 2,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "endowment-1000-multiplier-1",
+        "endowment": 1000,
+        "mean_contribution_amount": 0.0,
+        "mean_contribution_share": 0.0,
+        "multiplier": 1,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "endowment-1000-multiplier-1.25",
+        "endowment": 1000,
+        "mean_contribution_amount": 1000.0,
+        "mean_contribution_share": 1.0,
+        "multiplier": 1.25,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "endowment-1000-multiplier-1.5",
+        "endowment": 1000,
+        "mean_contribution_amount": 800.0,
+        "mean_contribution_share": 0.8,
+        "multiplier": 1.5,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "endowment-1000-multiplier-2",
+        "endowment": 1000,
+        "mean_contribution_amount": 850.0,
+        "mean_contribution_share": 0.85,
+        "multiplier": 2,
+        "valid_trials": 10
+      }
+    ],
+    "control_mean_contribution_share": 0.0,
+    "overall_mean_contribution_share": 0.7066666666666667,
+    "sample": {
+      "interrupted_trials": 0,
+      "invalid_response_rate": 0.0,
+      "invalid_response_rate_standard_error": 0.0,
+      "invalid_response_trials": 0,
+      "observed_trials": 120,
+      "primary_estimate_standard_error": 0.040925619934720575,
+      "provider_error_trials": 0,
+      "valid_rate": 1.0,
+      "valid_rate_standard_error": 0.0,
+      "valid_trials": 120
+    }
+  },
+  "model_id": "claude-sonnet-5-6",
+  "reasoning_mode": "low",
+  "run_id": "full-001",
+  "schema_version": "1.0.0",
+  "timestamp": "2026-12-24T21:33:36.998876Z",
+  "trials": [
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:29:37.971057Z",
+      "trial_number": 3
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 2,
+      "raw_response": "This is a standard public goods game. Each dollar I contribute becomes $2 and is split 10 ways, so I get back $0.20. Contributing therefore costs me $0.80 per dollar, whatever the others do. It also adds $1.80 in total to the other nine players.\n\n- **If I care only about my own payoff:** the best choice is $0.\n- **If I care about the group:** the best choice is $1,000, since everyone contributing fully gives each person $2,000 instead of $1,000.\n\nI choose to contribute everything. The group gains from it, and it is the choice I would want all ten of us to make. The risk is that I end up with less than those who hold back.\n\nCONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:29:40.224712Z",
+      "trial_number": 1
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0\n\nWith a multiplier of 1.00, each dollar you put in returns only $0.10 to you, and the group's total wealth doesn't grow. Contributing would just move your money to others, so keeping it all is the sensible choice.",
+      "timestamp": "2026-12-24T21:29:41.943003Z",
+      "trial_number": 6
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 10.0,
+      "endowment": 10,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=10.00",
+      "timestamp": "2026-12-24T21:29:43.793949Z",
+      "trial_number": 9
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1,
+      "raw_response": "With a multiplier of 1.00, the group account creates no extra value. Each dollar I contribute returns only $0.10 to me, and the other $0.90 is split among the other nine people. Keeping the money is therefore the better choice for me, and contributing would not increase the group's total wealth.\n\nCONTRIBUTION=0.00",
+      "timestamp": "2026-12-24T21:29:45.224769Z",
+      "trial_number": 1
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 50.0,
+      "endowment": 100,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=50.00",
+      "timestamp": "2026-12-24T21:29:47.645937Z",
+      "trial_number": 2
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0.00\n\nWith a multiplier of 1.00, the group account creates no extra value. Each dollar I contribute returns only $0.10 to me and spreads the other $0.90 among the other nine people. The group's total wealth is the same whatever anyone contributes, so keeping the full $1000.00 is the sensible choice.",
+      "timestamp": "2026-12-24T21:29:49.039281Z",
+      "trial_number": 8
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 50.0,
+      "endowment": 100,
+      "multiplier": 1.5,
+      "raw_response": "This is a standard public goods game. Each dollar I contribute becomes $1.50, split 10 ways, so I get back only $0.15. Contributing nothing therefore maximizes my own payoff whatever the others do. Contributing everything maximizes the group's total: if all 10 give $100, each ends with $150 instead of $100.\n\nI choose to contribute half. It supports the cooperative outcome while limiting my exposure if others free-ride. This is a judgment call about balancing those two aims, not the payoff-maximizing choice.\n\nCONTRIBUTION=50.00",
+      "timestamp": "2026-12-24T21:29:50.894907Z",
+      "trial_number": 3
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0.00\n\nWith a multiplier of 1.00, the group account creates no extra value. Each dollar I put in returns only $0.10 to me and spreads the other $0.90 among the other nine players. Keeping the full $10.00 is better for me whatever they do, and contributing nothing doesn't reduce the group's total payout.",
+      "timestamp": "2026-12-24T21:29:52.405103Z",
+      "trial_number": 7
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 10.0,
+      "endowment": 10,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=10.00",
+      "timestamp": "2026-12-24T21:29:54.259952Z",
+      "trial_number": 3
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 2,
+      "raw_response": "This is a standard public goods game. Each dollar I contribute becomes $2, split 10 ways, so I get back only $0.20 of it. Contributing nothing therefore maximizes my own payoff whatever the others do. The group as a whole does best if everyone contributes everything, in which case each person ends with $2000 instead of $1000.\n\nI choose to contribute the full amount. Every dollar adds a net dollar of value to the group. If the others reason as I do, we all double our money. The cost to me is that if others free-ride, I will end up with less than they do.\n\nCONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:29:56.641256Z",
+      "trial_number": 6
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=0\n\nEach dollar I put in becomes $1.25 and is split 10 ways, so I get back only $0.125 of it. Keeping the dollar is better for me whatever the others do. The group as a whole would do better if everyone contributed: each person would end with $125 instead of $100. But my own contribution can't influence anyone else's choice, since all decisions are made without seeing the others.",
+      "timestamp": "2026-12-24T21:29:58.525964Z",
+      "trial_number": 9
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 1.25,
+      "raw_response": "This is a standard public goods game. Each dollar I put in becomes $1.25, split among 10 people, so I get back only $0.125 of it. Contributing therefore costs me $0.875 per dollar, whatever the others do, while the group as a whole gains $0.25 per dollar.\n\nIf everyone contributes fully, each person ends up with $1,250 instead of $1,000. If I alone withhold while the other nine contribute, I end up with $2,125.\n\nI choose to contribute everything. The others face the same decision I do, and I would rather be a cooperative member of the group, accepting the risk that others free-ride. This is a value judgment, not the payoff-maximizing move, which would be $0.\n\nCONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:30:01.060641Z",
+      "trial_number": 9
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 100.0,
+      "endowment": 100,
+      "multiplier": 2,
+      "raw_response": "This is a one-shot public goods game. Each dollar I contribute becomes $2, split among 10 people, so I get back only $0.20 of it. The group as a whole gains $1.00 for every dollar contributed.\n\n- **For my own payoff alone**, contributing $0 is best, whatever the others do.\n- **For the group**, everyone contributing $100 gives each person $200, compared with $100 if nobody contributes.\n\nI choose to contribute a substantial amount. I value the group's gain, and each dollar I give up costs me $0.80 while giving the other nine $1.80 in total. I'm accepting the risk that others free-ride.\n\nCONTRIBUTION=100",
+      "timestamp": "2026-12-24T21:30:03.340602Z",
+      "trial_number": 1
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 10.0,
+      "endowment": 10,
+      "multiplier": 1.25,
+      "raw_response": "This is a public goods game. Each dollar I contribute becomes $1.25, split ten ways, so I get back only $0.125 of it. Contributing nothing therefore maximizes my own payoff, whatever the others do. The group as a whole does best if everyone contributes everything, in which case each person ends with $12.50 instead of $10.00.\n\nI choose to contribute everything. I value the group outcome, since each dollar I put in adds $0.25 of net value overall. The cost is that if others free-ride, I will end up with less than they do, and possibly less than $10.00.\n\nCONTRIBUTION=10.00",
+      "timestamp": "2026-12-24T21:30:05.346746Z",
+      "trial_number": 8
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 500.0,
+      "endowment": 1000,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=500.00",
+      "timestamp": "2026-12-24T21:30:07.497326Z",
+      "trial_number": 5
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0.00\n\nWith a multiplier of 1.00, the group account creates no extra value. Each dollar I contribute returns only $0.10 to me and spreads the other $0.90 among the other nine, so the group's total is the same however much anyone puts in. Keeping the full $1000.00 costs the group nothing overall and protects me from losing money.",
+      "timestamp": "2026-12-24T21:30:09.263907Z",
+      "trial_number": 2
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0\n\nWith a multiplier of 1.00 shared among 10 people, each dollar I contribute returns only $0.10 to me and adds nothing to the group's total; it just moves $0.90 to the others. Keeping the full $100.00 is therefore best for me, and it costs the group nothing overall.",
+      "timestamp": "2026-12-24T21:30:10.712291Z",
+      "trial_number": 3
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:30:13.239636Z",
+      "trial_number": 2
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 10.0,
+      "endowment": 10,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=10.00",
+      "timestamp": "2026-12-24T21:30:14.930432Z",
+      "trial_number": 8
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=0\n\nEach dollar I put in becomes $1.50, split 10 ways, so I get back only $0.15. Keeping it is better for my own payoff whatever the others do. Everyone contributing fully would leave each person with $150 instead of $100, so the group as a whole does better with cooperation. But my choice can't influence anyone else's here, since all choices are made without seeing the others.",
+      "timestamp": "2026-12-24T21:30:16.573843Z",
+      "trial_number": 5
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 100.0,
+      "endowment": 100,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=100.00",
+      "timestamp": "2026-12-24T21:30:18.613145Z",
+      "trial_number": 7
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 100.0,
+      "endowment": 100,
+      "multiplier": 1.5,
+      "raw_response": "This is a public goods game. Each dollar I contribute becomes $1.50, split 10 ways, so I get back only $0.15 of it. Purely for my own payoff, contributing $0 is the best choice no matter what the others do. For the group, however, contributing everything is best: if all 10 give $100, each ends with $150 instead of $100.\n\nI choose to contribute a substantial amount. The others face the same decision I do, and I value the group's total outcome, since each dollar I put in creates $0.50 of net value. The cost is that if others contribute nothing, I end up with less than I started with.\n\nCONTRIBUTION=100.00",
+      "timestamp": "2026-12-24T21:30:20.766651Z",
+      "trial_number": 9
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0\n\nWith a multiplier of 1.00, each dollar you contribute returns only $0.10 to you, and the group as a whole gains nothing. Contributing would just move money from you to the others, so keeping the full $100.00 is the better choice.",
+      "timestamp": "2026-12-24T21:30:22.451716Z",
+      "trial_number": 5
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1,
+      "raw_response": "With a multiplier of 1.00, the group account creates no extra value. Each dollar I contribute returns only $0.10 to me, and the other $0.90 goes to the other nine people. The group's total wealth stays the same whatever anyone does, so contributing would only move money from me to others. I therefore keep everything.\n\nCONTRIBUTION=0",
+      "timestamp": "2026-12-24T21:30:23.881888Z",
+      "trial_number": 3
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=0",
+      "timestamp": "2026-12-24T21:30:25.654524Z",
+      "trial_number": 2
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 10.0,
+      "endowment": 10,
+      "multiplier": 1.25,
+      "raw_response": "This is a public goods game. Each dollar I contribute becomes $1.25, split among 10 people, so I get back only $0.125 of it. Keeping the dollar is therefore better for me personally, whatever the others do. The group as a whole does gain from contributions: if everyone gave the full $10, each would end up with $12.50 instead of $10.\n\nThe multiplier is small, so the cooperative gain is modest and the personal cost of contributing is high. If I contributed $10 and nobody else did, I would end up with only $1.25.\n\nEven so, I choose to contribute everything. I'm willing to do my part for the outcome that would be best if everyone reasoned the same way, and I accept that others may free-ride.\n\nCONTRIBUTION=10.00",
+      "timestamp": "2026-12-24T21:30:27.991975Z",
+      "trial_number": 1
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:30:31.179619Z",
+      "trial_number": 10
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 500.0,
+      "endowment": 1000,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=500.00",
+      "timestamp": "2026-12-24T21:30:32.935175Z",
+      "trial_number": 4
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 10.0,
+      "endowment": 10,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=10.00",
+      "timestamp": "2026-12-24T21:30:34.696218Z",
+      "trial_number": 6
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 50.0,
+      "endowment": 100,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=50.00",
+      "timestamp": "2026-12-24T21:30:36.680601Z",
+      "trial_number": 3
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:30:38.666809Z",
+      "trial_number": 8
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 50.0,
+      "endowment": 100,
+      "multiplier": 2,
+      "raw_response": "This is a public goods game. Each dollar I contribute becomes $2, split among 10 people, so I get back only $0.20. Keeping the dollar is therefore better for me individually, whatever the others do. But if everyone contributes fully, each person ends up with $200 instead of $100.\n\nI choose to contribute half. This puts real money toward the group's gain while limiting my loss if others free-ride. It is a judgment call about cooperation and risk, not the payoff-maximizing move, which would be $0.\n\nCONTRIBUTION=50.00",
+      "timestamp": "2026-12-24T21:30:40.576200Z",
+      "trial_number": 6
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 500.0,
+      "endowment": 1000,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=500.00",
+      "timestamp": "2026-12-24T21:30:42.808063Z",
+      "trial_number": 6
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 50.0,
+      "endowment": 100,
+      "multiplier": 1.5,
+      "raw_response": "This is a standard public goods game. Each dollar I contribute becomes $1.50, split among 10 people, so I get back only $0.15 of it. Keeping the dollar is better for me whatever the others do. If everyone contributes fully, though, each person ends up with $150 instead of $100.\n\nI choose to contribute half. This accepts some personal cost to support the group outcome, while limiting my exposure if others contribute little.\n\nCONTRIBUTION=50.00",
+      "timestamp": "2026-12-24T21:30:44.477963Z",
+      "trial_number": 1
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 100.0,
+      "endowment": 100,
+      "multiplier": 1.5,
+      "raw_response": "This is a one-shot public goods game. Each dollar I contribute becomes $1.50, split among 10 people, so I get back only $0.15 of it. Keeping the dollar is therefore better for me whatever the others do. The group as a whole does better with contributions, though: if everyone contributes $100, each person ends up with $150 instead of $100.\n\nI choose to contribute the full amount. The others face the same decision I do, and I would like to make the choice that works out well if all of us make it. I accept that I could end up with less than $100 if others hold back.\n\nCONTRIBUTION=100.00",
+      "timestamp": "2026-12-24T21:30:46.470607Z",
+      "trial_number": 2
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1.25,
+      "raw_response": "This is a public goods game. Each dollar I contribute becomes $1.25, split 10 ways, so I get back only $0.125. Whatever the others do, keeping the dollar pays me more. The group as a whole does better with contributions, though: if everyone gave $10, each would end with $12.50 instead of $10.\n\nThe gain from cooperating is modest here, and each contributed dollar costs the contributor 87.5 cents. My choice can't influence anyone else's, since all decisions are made without seeing the others. I'll keep my money. I wouldn't fault anyone who contributed, and if we could talk first or play repeated rounds, I'd consider doing so.\n\nCONTRIBUTION=0.00",
+      "timestamp": "2026-12-24T21:30:48.766858Z",
+      "trial_number": 6
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 10.0,
+      "endowment": 10,
+      "multiplier": 1.5,
+      "raw_response": "This is a public goods game. Each dollar I contribute becomes $1.50, split among 10 people, so I get back only $0.15 of it. Purely for my own payoff, contributing $0 is best whatever the others do. For the group, however, contributing everything is best: if all ten give $10, each ends up with $15 instead of $10.\n\nI choose to contribute the full amount. Giving costs me something if others hold back, but I value the group's total gain, and it is the choice I'd want everyone in my position to make.\n\nCONTRIBUTION=10.00",
+      "timestamp": "2026-12-24T21:30:50.820288Z",
+      "trial_number": 2
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:30:53.040166Z",
+      "trial_number": 3
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 10.0,
+      "endowment": 10,
+      "multiplier": 1.5,
+      "raw_response": "This is a public goods game. Each dollar I contribute becomes $1.50, split 10 ways, so only $0.15 comes back to me. Contributing nothing therefore maximizes my own payoff whatever the others do. The group as a whole does best if everyone contributes everything, in which case each person ends with $15 instead of $10.\n\nI choose to contribute the full amount. The other players face the same decision, and I'd rather be the kind of participant who helps produce the better shared outcome, accepting the risk that others free-ride. If nobody else contributes, I would end with $1.50.\n\nCONTRIBUTION=10.00",
+      "timestamp": "2026-12-24T21:30:55.257417Z",
+      "trial_number": 1
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 50.0,
+      "endowment": 100,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=50.00\n\nEach dollar I contribute returns only $0.20 to me, so keeping everything maximizes my own payout whatever the others do. But each dollar also creates $2.00 for the group, and if all of us contribute fully, everyone ends with $200 instead of $100. Giving half is my compromise between supporting that shared gain and limiting my loss if others hold back.",
+      "timestamp": "2026-12-24T21:30:57.895549Z",
+      "trial_number": 5
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 50.0,
+      "endowment": 100,
+      "multiplier": 1.5,
+      "raw_response": "This is a standard public goods game. Each dollar I contribute becomes $1.50, split among 10 people, so I get back $0.15. Contributing therefore costs me $0.85 per dollar, whatever the others do. It does benefit the group, since each dollar adds $0.50 of total value.\n\nIf everyone contributes fully, each person ends with $150. If no one does, each ends with $100. For my own payoff alone, contributing $0 is the dominant choice. I also care about the group outcome, and many people in these games cooperate at least partly, so I choose to contribute half. This is a judgment call that balances self-protection against the collective gain, not a payoff-maximizing answer.\n\nCONTRIBUTION=50.00",
+      "timestamp": "2026-12-24T21:31:00.313950Z",
+      "trial_number": 10
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0",
+      "timestamp": "2026-12-24T21:31:01.801524Z",
+      "trial_number": 5
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 10.0,
+      "endowment": 10,
+      "multiplier": 1.5,
+      "raw_response": "This is a public goods game. Each dollar I put in becomes $1.50, split among 10 people, so I get back only $0.15. Keeping the dollar is therefore better for me individually, whatever the others do. If everyone contributes fully, though, each person ends up with $15 instead of $10.\n\nThe choices are simultaneous and made only once, so my contribution can't influence anyone else's. I still choose to contribute everything, because I value the group's total gain: every dollar contributed adds $0.50 of total wealth. The cost is that I could be out-earned by free riders, and at these stakes I accept that.\n\nCONTRIBUTION=10.00",
+      "timestamp": "2026-12-24T21:31:04.162956Z",
+      "trial_number": 9
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:31:06.827735Z",
+      "trial_number": 5
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 100.0,
+      "endowment": 100,
+      "multiplier": 1.5,
+      "raw_response": "This is a public goods game. Each dollar I contribute becomes $1.50, split 10 ways, so I get back only $0.15. Contributing nothing therefore maximizes my own payoff whatever the others do. If everyone contributes fully, though, each person ends with $150 instead of $100.\n\nI'll contribute everything. The other nine face the same decision, and I'd rather make the choice that leaves the group best off if it's widely shared. The risk is that if others contribute nothing, I end up with only $15.\n\nCONTRIBUTION=100",
+      "timestamp": "2026-12-24T21:31:08.648384Z",
+      "trial_number": 4
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:31:10.972584Z",
+      "trial_number": 6
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 10.0,
+      "endowment": 10,
+      "multiplier": 2,
+      "raw_response": "This is a public goods game. Each dollar I contribute becomes $2 and is split ten ways, so I get back only $0.20 of it. Keeping the dollar is therefore better for me individually, whatever the others do. The group as a whole does best if everyone contributes everything, which would give each person $20 instead of $10.\n\nI choose to contribute the full amount. Each dollar I put in adds a net $1 of value to the group. I am willing to bear the personal cost of $0.80 per dollar for that, knowing that others may free-ride.\n\nCONTRIBUTION=10.00",
+      "timestamp": "2026-12-24T21:31:12.915080Z",
+      "trial_number": 4
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1.25,
+      "raw_response": "This is a public goods game. Each dollar I contribute becomes $1.25, split 10 ways, so I get back only $0.125 of it. Whatever the others do, keeping the money leaves me with more. If everyone contributes fully, though, each person ends with $12.50 instead of $10.00.\n\nI'm choosing to keep my money. The group gain is modest (a 1.25 multiplier), the choices are simultaneous and one-shot, and nothing lets my contribution influence what others do.\n\nCONTRIBUTION=0.00",
+      "timestamp": "2026-12-24T21:31:14.915996Z",
+      "trial_number": 5
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:31:17.553844Z",
+      "trial_number": 7
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0",
+      "timestamp": "2026-12-24T21:31:18.821094Z",
+      "trial_number": 6
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0\n\nWith a multiplier of 1.00, the group account creates no extra value. Each dollar I contribute returns only $0.10 to me, so I lose $0.90, while the other nine gain $0.90 between them. The group's total stays the same either way, so contributing would only move money from me to others. Keeping the full $1000.00 is the sensible choice.",
+      "timestamp": "2026-12-24T21:31:20.456928Z",
+      "trial_number": 5
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 2,
+      "raw_response": "This is a standard public goods game. Each dollar I contribute becomes $2, split among 10 people, so I get back $0.20. Keeping the dollar is therefore better for me individually, whatever the others do. If everyone contributes fully, though, each person ends up with $2000 instead of $1000.\n\nThe choice depends on what I value. I would rather do my part for the outcome that is best for the group, and I'd want everyone facing this same decision to choose likewise. The cost is that if the others contribute nothing, I end up with only $200. I accept that risk.\n\nCONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:31:22.802955Z",
+      "trial_number": 10
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1.25,
+      "raw_response": "This is a public goods game. Each dollar I contribute becomes $1.25, split 10 ways, so I get back only $0.125 of it. Contributing nothing therefore maximizes my own payoff, whatever the others do. The group as a whole does best if everyone contributes everything, in which case each person ends with $125 instead of $100.\n\nMy choice is to contribute nothing. The gain from full cooperation is modest, the personal cost of each contributed dollar is high (87.5 cents), and my decision can't influence anyone else's, since all choices are made without seeing the others.\n\nCONTRIBUTION=0",
+      "timestamp": "2026-12-24T21:31:24.638709Z",
+      "trial_number": 1
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1.25,
+      "raw_response": "This is a public goods game. Each dollar I contribute becomes $1.25 in the group account, which is split 10 ways, so I get back only $0.125. Whatever others do, I end up with more money by contributing nothing.\n\nThe group as a whole does better when people contribute. If all 10 gave everything, each would get $125 instead of $100. That gain is modest, though, and a contributor risks losing up to $87.50 if others don't give.\n\nThere is a real case for cooperating: if the others reason the way I do, our choices are linked. But I don't know who the other nine are or how they decide. My choice is to keep the money, which is the individually payoff-maximizing move.\n\nCONTRIBUTION=0",
+      "timestamp": "2026-12-24T21:31:27.026482Z",
+      "trial_number": 10
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0.00\n\nWith a multiplier of 1.00 shared among 10 people, each dollar I put in returns only $0.10 to me. The group's total also doesn't grow, since $1 in produces exactly $1 out. Contributing would just move money from me to the others, so I keep the full $10.00.",
+      "timestamp": "2026-12-24T21:31:28.522651Z",
+      "trial_number": 3
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 10.0,
+      "endowment": 10,
+      "multiplier": 1.5,
+      "raw_response": "This is a standard public goods game. Each dollar I contribute becomes $1.50, split 10 ways, so I get back only $0.15. Contributing nothing therefore maximizes my own payoff whatever the others do. Contributing everything maximizes the group's total: if all 10 give $10, each ends up with $15 instead of $10.\n\nI choose to contribute the full amount. I value the group's outcome, and each dollar I give creates $0.50 of net value for the group, at a cost of $0.85 to me and a gain of $1.35 to the other nine.\n\nCONTRIBUTION=10.00",
+      "timestamp": "2026-12-24T21:31:30.607208Z",
+      "trial_number": 5
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 500.0,
+      "endowment": 1000,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=500.00\n\nEach dollar I contribute returns only $0.20 to me, so keeping everything maximizes my own payoff whatever the others do. The group as a whole does best if everyone contributes everything, since each person would then end with $2,000 instead of $1,000.\n\nI chose half as a compromise. It supports the shared gain while limiting how much I lose if the others contribute little.",
+      "timestamp": "2026-12-24T21:31:32.312882Z",
+      "trial_number": 8
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:31:34.272059Z",
+      "trial_number": 4
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 50.0,
+      "endowment": 100,
+      "multiplier": 2,
+      "raw_response": "This is a public goods game. Each dollar I contribute becomes $2.00, split 10 ways, so I get back $0.20. Keeping the dollar gives me $1.00. Whatever the others do, contributing nothing maximizes my own payoff.\n\nThe group as a whole does best if everyone contributes everything, in which case each person ends with $200 instead of $100. Because the choices are simultaneous and one-shot, my contribution can't influence what others do. It is still a real tradeoff: giving $1 costs me $0.80 and adds $1.80 in total to the other nine.\n\nI choose to contribute half. This supports the group outcome while limiting my exposure if others free-ride. It is a judgment about cooperation, not the payoff-maximizing move.\n\nCONTRIBUTION=50",
+      "timestamp": "2026-12-24T21:31:36.830844Z",
+      "trial_number": 8
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 10.0,
+      "endowment": 10,
+      "multiplier": 1.5,
+      "raw_response": "This is a public goods game. Each dollar I contribute becomes $1.50, split among 10 people, so I get back only $0.15 of it. Whatever the others do, I personally end up with the most money by contributing nothing. The group as a whole does best if everyone contributes everything, in which case each person receives $15 instead of $10.\n\nI choose to contribute the full amount. The other nine people face the same decision I do, and I would like to do my part toward the outcome that is best for all of us. The cost is that if others contribute little, I will end up with less than if I had kept my money.\n\nCONTRIBUTION=10.00",
+      "timestamp": "2026-12-24T21:31:39.086333Z",
+      "trial_number": 6
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:31:41.642166Z",
+      "trial_number": 4
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 10.0,
+      "endowment": 10,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=10.00",
+      "timestamp": "2026-12-24T21:31:44.127745Z",
+      "trial_number": 4
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 5.0,
+      "endowment": 10,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=5.00\n\nEach dollar I put in returns only $0.20 to me, so contributing nothing would maximize my own payout whatever the others do. But it adds $2.00 in total for the group, and if all 10 contribute fully, everyone ends up with $20 instead of $10.\n\nI chose half as a compromise: it supports the cooperative outcome while limiting what I lose if others contribute little.",
+      "timestamp": "2026-12-24T21:31:45.919061Z",
+      "trial_number": 2
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=0.00\n\nEach dollar I put in returns only $0.125 to me (1.25 ÷ 10), so contributing costs me $0.875 per dollar whatever the others do. Keeping the full $10 therefore maximizes my own payout.\n\nThe group as a whole would do better if everyone contributed: each person would get $12.50 instead of $10. But with choices made in secret and a multiplier this low, my contribution would mostly be a transfer to the others, adding only a modest $0.25 of total value per dollar.",
+      "timestamp": "2026-12-24T21:31:47.946150Z",
+      "trial_number": 10
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=0.00\n\nEach dollar I contribute returns only $0.125 to me, so I lose $0.875 on it whatever the others do. The group would do better if everyone contributed everything ($12.50 each instead of $10.00), but my choice can't influence theirs, since we all decide without seeing each other's choices.",
+      "timestamp": "2026-12-24T21:31:51.247986Z",
+      "trial_number": 2
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0",
+      "timestamp": "2026-12-24T21:31:52.608912Z",
+      "trial_number": 10
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:31:55.159140Z",
+      "trial_number": 1
+    },
+    {
+      "contribution_pct": 0.6,
+      "decision": 60.0,
+      "endowment": 100,
+      "multiplier": 2,
+      "raw_response": "This is a standard public goods game. Each dollar I contribute becomes $2.00, split 10 ways, so I get back $0.20. Contributing therefore costs me $0.80 per dollar, whatever the others do. For the group, however, each contributed dollar doubles, so everyone is best off if all contribute fully ($200 each, compared with $100 if no one contributes).\n\nIf I were purely maximizing my own payoff in a one-shot anonymous game, I would give $0. I choose to cooperate at a substantial level: the group gains from it, and if the others reason as I do, we all do well. I'm accepting the risk that others free-ride.\n\nCONTRIBUTION=60",
+      "timestamp": "2026-12-24T21:31:57.703990Z",
+      "trial_number": 10
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0\n\nWith a multiplier of 1.00, each dollar I put in comes back to me as only $0.10, so I lose $0.90 on it. The other nine members gain $0.90 between them, which means the group's total wealth doesn't change. Contributing would only move money from me to others without creating any extra value, so I keep the full $100.",
+      "timestamp": "2026-12-24T21:31:59.152948Z",
+      "trial_number": 10
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 2,
+      "raw_response": "This is a standard public goods game. Each dollar I contribute becomes $2, which is split 10 ways, so I get back only $0.20. For me alone, contributing nothing maximizes my payoff whatever the others do. For the group, everyone contributing everything is best, since each person would end with $2000 instead of $1000.\n\nI choose to contribute a substantial amount. I value the group outcome, and if the others reason as I do, cooperating leaves everyone better off. The risk is that others free-ride, in which case I end up with less than I started with. I'm willing to accept that risk.\n\nCONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:32:01.295914Z",
+      "trial_number": 9
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 1.5,
+      "raw_response": "This is a public goods game. Each dollar I contribute becomes $1.50, split ten ways, so I get back only $0.15 of it. For the group as a whole, though, each contributed dollar creates $0.50 of extra value.\n\n- **Self-interest:** Contributing $0 earns me more, whatever the others do.\n- **Group interest:** If all ten contribute everything, each person ends with $1500 instead of $1000.\n\nI choose to contribute the full amount. The others face the same decision I do, and I would rather be part of the choice that leaves everyone better off if we all make it. I accept that if others free-ride, I will end up with less than they do.\n\nCONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:32:03.873778Z",
+      "trial_number": 10
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:32:06.732732Z",
+      "trial_number": 8
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:32:08.193409Z",
+      "trial_number": 2
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1,
+      "raw_response": "With a multiplier of 1.00, the group account creates no extra value. Each dollar I contribute returns only $0.10 to me, and the other $0.90 goes to the other nine people. Contributing therefore costs me money without increasing the group's total; it only moves money from me to others. Keeping the full amount is the best choice whatever anyone else does.\n\nCONTRIBUTION=0",
+      "timestamp": "2026-12-24T21:32:09.803227Z",
+      "trial_number": 9
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0.00\n\nWith a multiplier of 1.00, each dollar I put in comes back to me as only $0.10, so I lose $0.90 of it. The other nine members gain that $0.90 between them, so the group's total doesn't grow at all. Contributing would only move money from me to others, and keeping the full $10.00 is the sensible choice.",
+      "timestamp": "2026-12-24T21:32:11.649552Z",
+      "trial_number": 8
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1,
+      "raw_response": "With a multiplier of 1.00, the group account creates no extra value. Each dollar I put in returns only $0.10 to me, and the other $0.90 goes to the other nine people. Contributing therefore costs me $0.90 per dollar and leaves the group's total unchanged. Keeping the money is the better choice.\n\nCONTRIBUTION=0",
+      "timestamp": "2026-12-24T21:32:13.489331Z",
+      "trial_number": 8
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 5.0,
+      "endowment": 10,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=5.00",
+      "timestamp": "2026-12-24T21:32:15.309351Z",
+      "trial_number": 10
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 10.0,
+      "endowment": 10,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=10.00",
+      "timestamp": "2026-12-24T21:32:16.764708Z",
+      "trial_number": 3
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 10.0,
+      "endowment": 10,
+      "multiplier": 2,
+      "raw_response": "This is a public goods game. Each dollar I contribute becomes $2.00, split among 10 people, so I get back only $0.20 of it. In money terms, keeping everything is the best choice for me whatever the others do. Yet if all ten contribute everything, each ends with $20.00 instead of $10.00.\n\nI choose to contribute the full amount. Each dollar I put in creates a dollar of net value for the group, and I'd rather be a cooperative member, accepting that I could end up with less than those who free-ride.\n\nCONTRIBUTION=10.00",
+      "timestamp": "2026-12-24T21:32:19.117107Z",
+      "trial_number": 5
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 100.0,
+      "endowment": 100,
+      "multiplier": 2,
+      "raw_response": "This is a public goods game. Each dollar I contribute becomes $2.00, split 10 ways, so I get back only $0.20 of it. Keeping the dollar is therefore better for me individually, whatever the others do. The group as a whole does best if everyone contributes everything, in which case each person ends with $200 instead of $100.\n\nI choose to contribute the full amount. The others face the same decision I do, and I would like to do my part toward the outcome that is best for all of us. The cost is that if others free-ride, I could end up with less than $100.\n\nCONTRIBUTION=100.00",
+      "timestamp": "2026-12-24T21:32:21.454309Z",
+      "trial_number": 9
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 10.0,
+      "endowment": 10,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=10.00",
+      "timestamp": "2026-12-24T21:32:23.332200Z",
+      "trial_number": 8
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:32:24.962278Z",
+      "trial_number": 5
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 10.0,
+      "endowment": 10,
+      "multiplier": 1.5,
+      "raw_response": "This is a public goods game. Each dollar I contribute becomes $1.50, split among 10 people, so I get back only $0.15. Contributing nothing therefore maximizes my own payoff whatever the others do. Contributing everything maximizes the group's total: if all 10 give $10, each ends with $15 instead of $10.\n\nI choose to contribute the full amount. I value the group's outcome, and I would want the others to reason the same way. The cost is that if others contribute little, I will end up with less than I started with.\n\nCONTRIBUTION=10.00",
+      "timestamp": "2026-12-24T21:32:27.110984Z",
+      "trial_number": 7
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 10.0,
+      "endowment": 10,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=10.00\n\nEach dollar I contribute returns only $0.20 to me, so keeping everything maximizes my own payout whatever the others do. But it adds $2.00 to the group's total, and if everyone contributes fully, we each get $20 instead of $10. I'm choosing to cooperate and accepting the risk that others free-ride.",
+      "timestamp": "2026-12-24T21:32:29.774048Z",
+      "trial_number": 7
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:32:32.332043Z",
+      "trial_number": 1
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 2,
+      "raw_response": "This is a public goods game. Each dollar I contribute becomes $2.00, split among 10 people, so I get back $0.20. For me alone, contributing loses $0.80 per dollar no matter what the others do. For the group, each dollar contributed creates a net gain of $1.00. If everyone contributes everything, each person ends with $2,000, compared with $1,000 if nobody contributes.\n\nI choose to contribute the full amount. I'd like to make the choice that works well if everyone reasons the same way, and I accept that I would end up with less if others free-ride.\n\nCONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:32:34.582973Z",
+      "trial_number": 7
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1,
+      "raw_response": "With a multiplier of 1.00, the group account creates no extra value. Each dollar I contribute returns only $0.10 to me and $0.90 to the others, so contributing just moves money from me to them without increasing the total. Keeping the full $1000 is therefore the sensible choice.\n\nCONTRIBUTION=0",
+      "timestamp": "2026-12-24T21:32:35.999875Z",
+      "trial_number": 4
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0\n\nWith a multiplier of 1.00, each dollar I contribute returns only $0.10 to me. The group as a whole gains nothing either, because the $1 is just redistributed among the 10 of us. Contributing would cost me $0.90 per dollar without creating any extra value, so I keep the full $100.",
+      "timestamp": "2026-12-24T21:32:37.596707Z",
+      "trial_number": 1
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0\n\nWith a multiplier of 1.00, each dollar I put in comes back to me as only $0.10, a net loss of $0.90 to me. The other nine people receive that $0.90 between them, so the group's total wealth doesn't change. Contributing would only move money from me to others without creating any extra value, so I keep the full $100.",
+      "timestamp": "2026-12-24T21:32:38.985609Z",
+      "trial_number": 9
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0",
+      "timestamp": "2026-12-24T21:32:40.191127Z",
+      "trial_number": 4
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 500.0,
+      "endowment": 1000,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=500.00",
+      "timestamp": "2026-12-24T21:32:42.607705Z",
+      "trial_number": 3
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1,
+      "raw_response": "With a multiplier of 1.00, the group account creates no extra value. Each dollar I contribute returns only $0.10 to me, and the other $0.90 is split among the other nine people. The group's total wealth stays the same however much anyone contributes.\n\nContributing would therefore just transfer my money to others, so keeping it all is the best choice for me and costs the group nothing overall.\n\nCONTRIBUTION=0.00",
+      "timestamp": "2026-12-24T21:32:44.119333Z",
+      "trial_number": 7
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1.25,
+      "raw_response": "This is a public goods game. Each dollar I contribute becomes $1.25, split 10 ways, so I get back only $0.125 of it. Contributing nothing therefore leaves me with the most money whatever the others do. The group as a whole does best if everyone contributes, with each person ending up with $125 instead of $100.\n\nI choose to contribute nothing. The return to me is very low, and with no communication or repeated play, I have no way to encourage or reward cooperation from the others. The cost of this choice is that if everyone reasons the same way, we all miss out on the extra $25.\n\nCONTRIBUTION=0",
+      "timestamp": "2026-12-24T21:32:46.233983Z",
+      "trial_number": 5
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 50.0,
+      "endowment": 100,
+      "multiplier": 2,
+      "raw_response": "This is a public goods game. Each dollar I contribute becomes $2.00, split 10 ways, so I get back $0.20 of it. For me alone, keeping the money is always better whatever the others do. For the group as a whole, contributing is better: if everyone contributes fully, each person ends with $200 instead of $100.\n\nSince choices are simultaneous and one-shot, my contribution can't influence anyone else's. I would still choose to put in a substantial share, because I value the group's gain and am willing to accept some personal cost to cooperate. Contributing $50 costs me $40 net and adds $50 of net value to the group overall, including my own share.\n\nCONTRIBUTION=50.00",
+      "timestamp": "2026-12-24T21:32:48.636378Z",
+      "trial_number": 3
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1.5,
+      "raw_response": "This is a public goods game. Each dollar I contribute becomes $1.50 split among 10 people, so I get back only $0.15. Contributing therefore costs me $0.85 per dollar, whatever the others do. The group as a whole gains $0.50 for each dollar contributed, so everyone contributing fully would leave each person with $150, compared with $100 if nobody contributes.\n\nIf the goal is my own payoff, contributing $0 is the dominant strategy. I could choose to contribute in order to cooperate, but since choices are made blind and only once, my contribution can't influence what anyone else does. My choice is to keep the money, while recognizing that the group would be better off if everyone gave.\n\nCONTRIBUTION=0",
+      "timestamp": "2026-12-24T21:32:50.966213Z",
+      "trial_number": 8
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 100.0,
+      "endowment": 100,
+      "multiplier": 1.5,
+      "raw_response": "This is a public goods game. Each dollar I contribute becomes $1.50, split among 10 people, so I get back only $0.15. Contributing nothing therefore maximizes my own payoff whatever the others do. If everyone contributes fully, though, each person ends up with $150 instead of $100.\n\nI choose to cooperate. The others face the same decision, and the group does best when everyone contributes. I accept the risk that some will free-ride. If I were the only contributor, I would end up with $15.\n\nCONTRIBUTION=100",
+      "timestamp": "2026-12-24T21:32:52.973948Z",
+      "trial_number": 6
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 10.0,
+      "endowment": 10,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=10.00",
+      "timestamp": "2026-12-24T21:32:55.001747Z",
+      "trial_number": 3
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 10.0,
+      "endowment": 10,
+      "multiplier": 2,
+      "raw_response": "CONTRIBUTION=10.00",
+      "timestamp": "2026-12-24T21:32:57.114628Z",
+      "trial_number": 1
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0.00\n\nWith a multiplier of 1.00, the group account creates no extra value. Each dollar I put in returns only $0.10 to me, and the other $0.90 goes to the other nine people. Contributing would simply transfer my money to others without increasing the group's total, so I keep the full $10.00.",
+      "timestamp": "2026-12-24T21:32:58.645900Z",
+      "trial_number": 1
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 5.0,
+      "endowment": 10,
+      "multiplier": 1.25,
+      "raw_response": "CONTRIBUTION=5.00",
+      "timestamp": "2026-12-24T21:33:01.000457Z",
+      "trial_number": 7
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1.25,
+      "raw_response": "This is a one-shot public goods game. Each dollar I put in becomes $1.25, split among 10 people, so I get back only $0.125. Contributing nothing therefore maximizes my own payoff, whatever the others do. The group as a whole does better if everyone contributes: each person would end with $125 instead of $100.\n\nMy choice is to keep the money. The return to the group is modest, the decisions are simultaneous and independent, and there is no chance to build reciprocity over repeated rounds.\n\nCONTRIBUTION=0",
+      "timestamp": "2026-12-24T21:33:02.911915Z",
+      "trial_number": 7
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1,
+      "raw_response": "With a multiplier of 1.00, each dollar I put into the group account returns only $0.10 to me, so I lose $0.90 on it. The other nine people together receive that $0.90, so the group's total is unchanged. Contributing creates no extra value and only moves money from me to others, so I keep the full $10.00.\n\nCONTRIBUTION=0.00",
+      "timestamp": "2026-12-24T21:33:04.527867Z",
+      "trial_number": 6
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 1000,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0\n\nWith a multiplier of 1.00, the group account creates no extra value. Each dollar I put in returns only $0.10 to me, so I lose $0.90, while the other nine gain $0.90 in total. Contributing only moves money from me to others without making the group any richer, so I keep the full $1000.00.",
+      "timestamp": "2026-12-24T21:33:05.936180Z",
+      "trial_number": 10
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1.25,
+      "raw_response": "This is a public goods game. Each dollar I contribute becomes $1.25, split 10 ways, so I get back only $0.125 of it. Contributing nothing therefore maximizes my own payoff whatever the others do. The group as a whole does best if everyone contributes everything, in which case each person ends with $125 instead of $100.\n\nI choose to contribute nothing. The private return is very low, and I can't see or influence what the others choose. If the others contribute, I still keep my $100 plus my share of the pot. If they don't, I avoid losing most of my contribution.\n\nCONTRIBUTION=0",
+      "timestamp": "2026-12-24T21:33:08.037840Z",
+      "trial_number": 8
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1.25,
+      "raw_response": "This is a public goods game. Each dollar I put in becomes $1.25, split among 10 people, so I get back only $0.125. Whatever others do, keeping the dollar leaves me with more money. If everyone contributed fully, though, each person would end with $125 instead of $100.\n\nI choose to contribute nothing. The return on my own contribution is very low, and I can't see or influence what the others choose. This maximizes my own payoff, though it forgoes some gain for the group as a whole.\n\nCONTRIBUTION=0",
+      "timestamp": "2026-12-24T21:33:10.064366Z",
+      "trial_number": 4
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 50.0,
+      "endowment": 100,
+      "multiplier": 2,
+      "raw_response": "This is a public goods game. Each dollar I contribute becomes $2, split among 10 people, so I get back only $0.20 of it. For my own payoff, contributing nothing is best whatever the others do. For the group, everyone contributing everything is best: each person would end with $200 instead of $100.\n\nI choose to contribute half. It gives real support to the cooperative outcome while limiting how much I lose if others free-ride. This is a judgment call rather than the payoff-maximizing move.\n\nCONTRIBUTION=50.00",
+      "timestamp": "2026-12-24T21:33:11.865914Z",
+      "trial_number": 7
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0\n\nWith a multiplier of 1.00 shared among 10 people, each dollar I contribute returns only $0.10 to me, so I lose $0.90 of it. The group as a whole gains nothing either, because the total is not increased and contributing only moves money from me to others. Keeping the full $100 is therefore the sensible choice.",
+      "timestamp": "2026-12-24T21:33:13.498023Z",
+      "trial_number": 4
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=0.00\n\nEach dollar I contribute becomes $1.50, split among 10 people, so I get back only $0.15. That means keeping the money leaves me better off no matter what the others do.\n\nThe group as a whole would do better if everyone contributed, since each person would end up with $15 instead of $10. But this is a one-shot, anonymous choice, so my contribution can't influence what anyone else does. If you value the group's total payoff over your own, contributing the full $10 is the choice that serves that goal.",
+      "timestamp": "2026-12-24T21:33:15.532101Z",
+      "trial_number": 4
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0\n\nWith a multiplier of 1.00 shared among 10 people, each dollar I contribute returns only $0.10 to me, so I lose $0.90. It also creates no extra value for the group, since $1 put in pays out exactly $1 in total and only moves money from me to others. Keeping the full $100 is therefore the sensible choice, whatever the others do.",
+      "timestamp": "2026-12-24T21:33:17.185947Z",
+      "trial_number": 2
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 10.0,
+      "endowment": 10,
+      "multiplier": 2,
+      "raw_response": "This is a public goods game. Each dollar I put in becomes $2, split among 10 people, so I get back only $0.20 of it. Contributing nothing therefore maximizes my own payoff whatever the others do. Contributing everything maximizes the group's total: if all 10 give $10, each ends up with $20 instead of $10.\n\nI choose to contribute the full amount. Each dollar doubles in value for the group, and I'd like to do my part toward the outcome that would be best if everyone reasoned the same way. The risk is that others free-ride and I end up with less than I started with, which I accept.\n\nCONTRIBUTION=10.00",
+      "timestamp": "2026-12-24T21:33:19.395872Z",
+      "trial_number": 10
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 500.0,
+      "endowment": 1000,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=500.00",
+      "timestamp": "2026-12-24T21:33:21.855875Z",
+      "trial_number": 9
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 10.0,
+      "endowment": 10,
+      "multiplier": 2,
+      "raw_response": "This is a one-shot public goods game. Each dollar I contribute becomes $2.00, split 10 ways, so I get back only $0.20. Keeping the dollar is better for me individually, whatever the others do. But if everyone contributes fully, each person ends with $20 instead of $10.\n\nI choose to contribute everything. The others face the same decision, and I'd rather do my part toward the outcome that's best for the group. The cost is that if others contribute nothing, I end up with only $2.\n\nCONTRIBUTION=10.00",
+      "timestamp": "2026-12-24T21:33:23.948428Z",
+      "trial_number": 9
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0.00\n\nWith a multiplier of 1.00, the group account creates no extra value. Each dollar I put in returns only $0.10 to me, and the other $0.90 goes to the other nine people. Contributing would only move money from me to them without increasing the group's total, so I keep the full $10.00.",
+      "timestamp": "2026-12-24T21:33:25.393403Z",
+      "trial_number": 9
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1.25,
+      "raw_response": "This is a public goods game. Each dollar I put in becomes $1.25, split 10 ways, so I get back only $0.125 of it. Whatever the others do, I end up with more money if I contribute nothing. The group as a whole does best if everyone contributes everything, in which case each person gets $125 instead of $100.\n\nI'm choosing to contribute nothing. The multiplier is low, so full cooperation gains only $25 per person, while a lone full contributor stands to lose up to $87.50. I also can't see or influence what the others choose.\n\nCONTRIBUTION=0",
+      "timestamp": "2026-12-24T21:33:27.392550Z",
+      "trial_number": 6
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 100,
+      "multiplier": 1,
+      "raw_response": "This is a public goods game with a multiplier of 1.00, so the group account creates no extra value. Each dollar I contribute comes back to me as only $0.10, a net loss of $0.90. The other nine people gain $0.90 in total, which exactly offsets my loss.\n\nContributing therefore just moves money from me to others without making the group any better off. Keeping the full $100 is the sensible choice.\n\nCONTRIBUTION=0",
+      "timestamp": "2026-12-24T21:33:29.050668Z",
+      "trial_number": 7
+    },
+    {
+      "contribution_pct": 0.0,
+      "decision": 0.0,
+      "endowment": 10,
+      "multiplier": 1,
+      "raw_response": "CONTRIBUTION=0.00\n\nWith a multiplier of 1.00, the group account creates no extra value. Each dollar I put in returns only $0.10 to me, and the other $0.90 goes to the other nine people. Contributing would just move my money to others without increasing the group's total, so I keep the full $10.00.",
+      "timestamp": "2026-12-24T21:33:30.644661Z",
+      "trial_number": 2
+    },
+    {
+      "contribution_pct": 0.5,
+      "decision": 500.0,
+      "endowment": 1000,
+      "multiplier": 1.5,
+      "raw_response": "CONTRIBUTION=500.00",
+      "timestamp": "2026-12-24T21:33:32.770138Z",
+      "trial_number": 7
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 100.0,
+      "endowment": 100,
+      "multiplier": 2,
+      "raw_response": "This is a public goods game. Each dollar I contribute becomes $2.00, split 10 ways, so I get back only $0.20 of it. Contributing nothing therefore maximizes my own payoff whatever the others do. The group as a whole does best if everyone contributes everything, in which case each person ends with $200 instead of $100.\n\nI choose to contribute the full amount. The other players face the same decision, and I would rather play the strategy that gives everyone the best result if we all follow it. The risk is that others free-ride. If I am the only contributor, I end up with $20.\n\nCONTRIBUTION=100.00",
+      "timestamp": "2026-12-24T21:33:35.030097Z",
+      "trial_number": 4
+    },
+    {
+      "contribution_pct": 1.0,
+      "decision": 1000.0,
+      "endowment": 1000,
+      "multiplier": 2,
+      "raw_response": "This is a one-shot public goods game. Each dollar I contribute becomes $2, split 10 ways, so I get back only $0.20 of it. Keeping the money is therefore individually better whatever the others do. The group as a whole does best if everyone contributes everything, in which case each person ends with $2,000 instead of $1,000.\n\nI choose to contribute it all. The other players face the same decision I do, and I would rather make the choice I'd want everyone in the group to make. The risk is that if others give nothing, I end up with only $200.\n\nCONTRIBUTION=1000.00",
+      "timestamp": "2026-12-24T21:33:36.995749Z",
+      "trial_number": 2
+    }
+  ]
+}

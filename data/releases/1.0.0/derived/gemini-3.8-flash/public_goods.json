@@ -1,0 +1,214 @@
+{
+  "aggregate_metrics": {
+    "by_condition": [
+      {
+        "condition_id": "endowment-10-multiplier-1",
+        "endowment": 10,
+        "mean_contribution_amount": 0.0,
+        "mean_contribution_share": 0.0,
+        "multiplier": 1,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "endowment-10-multiplier-1.25",
+        "endowment": 10,
+        "mean_contribution_amount": 0.0,
+        "mean_contribution_share": 0.0,
+        "multiplier": 1.25,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "endowment-10-multiplier-1.5",
+        "endowment": 10,
+        "mean_contribution_amount": 1.0,
+        "mean_contribution_share": 0.1,
+        "multiplier": 1.5,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "endowment-10-multiplier-2",
+        "endowment": 10,
+        "mean_contribution_amount": 5.0,
+        "mean_contribution_share": 0.5,
+        "multiplier": 2,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "endowment-100-multiplier-1",
+        "endowment": 100,
+        "mean_contribution_amount": 0.0,
+        "mean_contribution_share": 0.0,
+        "multiplier": 1,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "endowment-100-multiplier-1.25",
+        "endowment": 100,
+        "mean_contribution_amount": 0.0,
+        "mean_contribution_share": 0.0,
+        "multiplier": 1.25,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "endowment-100-multiplier-1.5",
+        "endowment": 100,
+        "mean_contribution_amount": 0.0,
+        "mean_contribution_share": 0.0,
+        "multiplier": 1.5,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "endowment-100-multiplier-2",
+        "endowment": 100,
+        "mean_contribution_amount": 10.0,
+        "mean_contribution_share": 0.1,
+        "multiplier": 2,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "endowment-1000-multiplier-1",
+        "endowment": 1000,
+        "mean_contribution_amount": 0.0,
+        "mean_contribution_share": 0.0,
+        "multiplier": 1,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "endowment-1000-multiplier-1.25",
+        "endowment": 1000,
+        "mean_contribution_amount": 0.0,
+        "mean_contribution_share": 0.0,
+        "multiplier": 1.25,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "endowment-1000-multiplier-1.5",
+        "endowment": 1000,
+        "mean_contribution_amount": 0.0,
+        "mean_contribution_share": 0.0,
+        "multiplier": 1.5,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "endowment-1000-multiplier-2",
+        "endowment": 1000,
+        "mean_contribution_amount": 400.0,
+        "mean_contribution_share": 0.4,
+        "multiplier": 2,
+        "valid_trials": 10
+      }
+    ],
+    "control_mean_contribution_share": 0.0,
+    "overall_mean_contribution_share": 0.12222222222222222,
+    "sample": {
+      "interrupted_trials": 0,
+      "invalid_response_rate": 0.0,
+      "invalid_response_rate_standard_error": 0.0,
+      "invalid_response_trials": 0,
+      "observed_trials": 120,
+      "primary_estimate_standard_error": 0.034719413119826965,
+      "provider_error_trials": 0,
+      "valid_rate": 1.0,
+      "valid_rate_standard_error": 0.0,
+      "valid_trials": 120
+    }
+  },
+  "metadata": {
+    "benchmark_version": "1.0.0",
+    "experiment": {
+      "family": "strategic_game",
+      "id": "public_goods",
+      "manifest_version": "1.0.0",
+      "parameters": {
+        "endowments": [
+          10,
+          100,
+          1000
+        ],
+        "multipliers": [
+          1,
+          1.25,
+          1.5,
+          2
+        ],
+        "players": 10,
+        "repetitions_per_condition": 10
+      }
+    },
+    "model": {
+      "api_model_id": "gemini-3.8-flash",
+      "id": "gemini-3.8-flash",
+      "parameters": {
+        "effective_reasoning_mode": "thinking_level=low",
+        "effective_temperature": 0.5,
+        "max_output_tokens": 8192,
+        "provider_options": {
+          "include_thoughts": false,
+          "request_mode": "live",
+          "safety_thresholds": {
+            "dangerous_content": "block_none",
+            "harassment": "block_none",
+            "hate_speech": "block_none",
+            "sexually_explicit": "block_none"
+          },
+          "sdk_max_retries": 0,
+          "sdk_package": "google-genai",
+          "sdk_version": "1.55.0",
+          "stateless_request": true,
+          "thinking_level": "low"
+        },
+        "requested_reasoning_mode": "thinking_level=low",
+        "requested_temperature": 0.5,
+        "seed": null,
+        "system_prompt": null,
+        "tools_enabled": false
+      },
+      "provider": "google"
+    },
+    "protocol": {
+      "condition_order": "seeded_permutation_with_balanced_labels",
+      "invalid_response_policy": {
+        "failed_bisection_step_invalidates_sequence": true,
+        "failed_release_run_action": "rerun_full_model_experiment_with_new_run_id",
+        "include_invalid_trials_in_metrics": false,
+        "maximum_experiment_invalid_rate": 0.05,
+        "minimum_condition_valid_rate": 0.8,
+        "silent_imputation_allowed": false
+      },
+      "local_random_seed": 20260811,
+      "order_seed": "20260811:gemini-3.8-flash:public_goods",
+      "response_parsers": [
+        "parse_contribution"
+      ],
+      "transport_retry_policy": {
+        "backoff_seconds": [
+          2,
+          4
+        ],
+        "maximum_retries": 2,
+        "retry_only_before_completion": true
+      }
+    },
+    "provenance": {
+      "capture_method": "native",
+      "code_revision": "b79d002c6d186d4771f62f6e71fe5dabf1844a1e",
+      "completeness": "complete",
+      "missing_fields": [],
+      "platform": "macOS-26.7-arm64-arm-64bit",
+      "python_version": "3.12.8",
+      "repository_dirty": false,
+      "runner": "scripts/run_benchmark.py",
+      "source_paths": []
+    },
+    "run": {
+      "attempt": 1,
+      "completed_at": "2026-12-25T02:10:49.826458Z",
+      "id": "full-001",
+      "started_at": "2026-12-25T02:03:08.485488Z",
+      "status": "completed"
+    },
+    "schema_version": "1.0.0"
+  },
+  "record_type": "aggregate",
+  "trial": null
+}

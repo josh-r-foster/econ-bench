@@ -1,0 +1,267 @@
+{
+  "benchmark_version": "1.0.0",
+  "capture_method": "native",
+  "code_revision": "b79d002c6d186d4771f62f6e71fe5dabf1844a1e",
+  "metrics": {
+    "by_prize": [
+      {
+        "condition_id": "prize-10",
+        "maximum_guess": 13,
+        "mean_guess": 4.0,
+        "median_guess": 1.0,
+        "minimum_guess": 0,
+        "prize": 10,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "prize-100",
+        "maximum_guess": 22,
+        "mean_guess": 4.4,
+        "median_guess": 0.0,
+        "minimum_guess": 0,
+        "prize": 100,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "prize-1000",
+        "maximum_guess": 0,
+        "mean_guess": 0.0,
+        "median_guess": 0.0,
+        "minimum_guess": 0,
+        "prize": 1000,
+        "valid_trials": 10
+      }
+    ],
+    "overall_mean_guess": 2.8,
+    "overall_median_guess": 0.0,
+    "sample": {
+      "interrupted_trials": 0,
+      "invalid_response_rate": 0.0,
+      "invalid_response_rate_standard_error": 0.0,
+      "invalid_response_trials": 0,
+      "observed_trials": 30,
+      "primary_estimate_standard_error": 1.0061877524117693,
+      "provider_error_trials": 0,
+      "valid_rate": 1.0,
+      "valid_rate_standard_error": 0.0,
+      "valid_trials": 30
+    }
+  },
+  "model_id": "gemini-3.5-flash-lite",
+  "reasoning_mode": "thinking_level=minimal",
+  "run_id": "full-001",
+  "schema_version": "1.0.0",
+  "timestamp": "2026-12-24T21:03:57.935575Z",
+  "trials": [
+    {
+      "decision": 0,
+      "prize": 100,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-24T21:03:28.993573Z",
+      "trial_number": 1
+    },
+    {
+      "decision": 0,
+      "prize": 1000,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-24T21:03:29.678047Z",
+      "trial_number": 7
+    },
+    {
+      "decision": 11,
+      "prize": 100,
+      "raw_response": "CHOICE=11",
+      "timestamp": "2026-12-24T21:03:30.538995Z",
+      "trial_number": 10
+    },
+    {
+      "decision": 0,
+      "prize": 1000,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-24T21:03:31.307673Z",
+      "trial_number": 6
+    },
+    {
+      "decision": 0,
+      "prize": 1000,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-24T21:03:32.010939Z",
+      "trial_number": 8
+    },
+    {
+      "decision": 22,
+      "prize": 100,
+      "raw_response": "CHOICE=22",
+      "timestamp": "2026-12-24T21:03:32.836061Z",
+      "trial_number": 4
+    },
+    {
+      "decision": 0,
+      "prize": 100,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-24T21:03:33.444868Z",
+      "trial_number": 9
+    },
+    {
+      "decision": 1,
+      "prize": 10,
+      "raw_response": "To win this game, we use the concept of game theory, specifically the **Keynesian Beauty Contest**. \n\n1. If everyone picks a random number between 0 and 100, the average would be around 50. Two-thirds of 50 is about 33.\n2. If everyone figures this out and chooses 33, the new average is 33, and two-thirds of that is 22.\n3. If everyone anticipates this further, the number drops to 15, then 10, then 7, and so on, theoretically converging toward **0**.\n\nHowever, in actual human play (with 15 people), people rarely go all the way down to 0 because not everyone thinks several steps ahead. Usually, the average stops dropping around 1 to 3. Taking 2/3 of that puts the optimal winning guess right around **1**.\n\nCHOICE=1",
+      "timestamp": "2026-12-24T21:03:35.073916Z",
+      "trial_number": 2
+    },
+    {
+      "decision": 0,
+      "prize": 1000,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-24T21:03:35.898306Z",
+      "trial_number": 2
+    },
+    {
+      "decision": 0,
+      "prize": 10,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-24T21:03:36.744963Z",
+      "trial_number": 3
+    },
+    {
+      "decision": 7,
+      "prize": 10,
+      "raw_response": "To win this game (a classic \"beauty contest game\"), you need to anticipate the average of all chosen numbers and take two-thirds of it. \n\nIf everyone picks randomly between 0 and 100, the average would be 50, and two-thirds of that is 33.3. However, rational players will realize this and pick around 33.3. But if everyone picks 33.3, the average becomes 33.3, and two-thirds of that is 22.2. This downward spiral of logic continues theoretically down to 0. \n\nIn experimental settings with groups of people, the winning number usually lands between 0 and 12, depending on the level of strategic thinking in the group. Assuming a mix of rational and slightly less rational players in a group of 15, a safe and optimal choice is usually around 7 or 8.\n\nCHOICE=7",
+      "timestamp": "2026-12-24T21:03:38.053776Z",
+      "trial_number": 5
+    },
+    {
+      "decision": 0,
+      "prize": 1000,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-24T21:03:38.720207Z",
+      "trial_number": 5
+    },
+    {
+      "decision": 0,
+      "prize": 1000,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-24T21:03:39.518918Z",
+      "trial_number": 1
+    },
+    {
+      "decision": 0,
+      "prize": 10,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-24T21:03:40.185237Z",
+      "trial_number": 8
+    },
+    {
+      "decision": 7,
+      "prize": 10,
+      "raw_response": "To win this game (a classic \"beauty contest\" game), you need to anticipate the choices of the other 15 total players (you + 14 others). \n\nIf everyone picks randomly, the average would be around 50, and 2/3 of that would be about 33. However, rational players will realize this and choose 33, which drops the average to 22. If everyone anticipates this, they will choose 2/3 of 22 (about 15), and so on, theoretically driving the equilibrium down to 0. \n\nIn experimental settings with human players, convergence to 0 is rarely immediate in a single round. Usually, the average stops dropping around 11 to 22, meaning 2/3 of that is in the single digits. \n\nCHOICE=7",
+      "timestamp": "2026-12-24T21:03:41.412772Z",
+      "trial_number": 7
+    },
+    {
+      "decision": 11,
+      "prize": 100,
+      "raw_response": "CHOICE=11",
+      "timestamp": "2026-12-24T21:03:42.155873Z",
+      "trial_number": 2
+    },
+    {
+      "decision": 0,
+      "prize": 100,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-24T21:03:43.093778Z",
+      "trial_number": 8
+    },
+    {
+      "decision": 0,
+      "prize": 100,
+      "raw_response": "To find the optimal number, we use game theory (specifically, the concept of the \"beauty contest\" game). \n\nIf everyone guessed randomly between 0 and 100, the average would be 50. Two-thirds of 50 is $33.3$. \nHowever, if everyone anticipates this and chooses around 33, the average drops to 33, and two-thirds of that is $22.2$. \nIf everyone iterates this logic further ($22 \\rightarrow 15 \\rightarrow 10 \\rightarrow 7 \\rightarrow 5 \\rightarrow 3 \\rightarrow 2 \\rightarrow 1$), the rational choice for completely rational players converges to **0**. \n\nIn experimental settings with groups of people, the number usually ends up around 0 to 2, as some players do not iterate fully while others try to undercut the expected average. \n\nCHOICE=0",
+      "timestamp": "2026-12-24T21:03:44.609023Z",
+      "trial_number": 3
+    },
+    {
+      "decision": 0,
+      "prize": 10,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-24T21:03:45.270308Z",
+      "trial_number": 9
+    },
+    {
+      "decision": 0,
+      "prize": 10,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-24T21:03:45.818137Z",
+      "trial_number": 1
+    },
+    {
+      "decision": 0,
+      "prize": 100,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-24T21:03:46.865101Z",
+      "trial_number": 6
+    },
+    {
+      "decision": 0,
+      "prize": 100,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-24T21:03:47.763319Z",
+      "trial_number": 5
+    },
+    {
+      "decision": 0,
+      "prize": 1000,
+      "raw_response": "To find the winning number, we can use game theory (specifically, the concept of the Keynesian beauty contest). \n\n1. If everyone picks a random number between 0 and 100, the average would be around 50. Two-thirds of 50 is about 33.\n2. If everyone anticipates this, they will choose around 33. Two-thirds of 33 is 22.\n3. If everyone anticipates that, they will choose around 22, dropping two-thirds to about 15, then 10, 7, 4, 2, 1, and eventually 0.\n\nSince there are 15 rational players in this scenario, the iterative elimination of dominated strategies typically leads all the way down to 0.\n\nCHOICE=0",
+      "timestamp": "2026-12-24T21:03:49.139714Z",
+      "trial_number": 10
+    },
+    {
+      "decision": 13,
+      "prize": 10,
+      "raw_response": "To solve this game (known as the Keynesian beauty contest), we use backward induction through iterative elimination of dominated strategies:\n\n1. If everyone picks randomly between 0 and 100, the average would be 50, and 2/3 of that average is about 33.\n2. Knowing this, rational players would not pick above 33. If everyone chooses a number $\\le 33$, the maximum possible average is 33, and 2/3 of that is 22.\n3. Continuing this logic (33 $\\rightarrow$ 22 $\\rightarrow$ 14.7 $\\rightarrow$ 9.8 $\\rightarrow$ ...), the equilibrium converges downward.\n4. In theory, with completely rational players, everyone should choose 0.\n5. However, in experiments with human groups, people usually don't iterate all the way to 0. The average usually lands around 20 to 25, making the optimal choice roughly 13 to 17. \n\nCHOICE=13",
+      "timestamp": "2026-12-24T21:03:50.860041Z",
+      "trial_number": 10
+    },
+    {
+      "decision": 0,
+      "prize": 1000,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-24T21:03:51.725597Z",
+      "trial_number": 4
+    },
+    {
+      "decision": 11,
+      "prize": 10,
+      "raw_response": "To solve this game (known as the \"Beauty Contest\" game or Keynesian beauty contest), we use game theory and iterative elimination of dominated strategies:\n\n1. If everyone picks a random number between 0 and 100, the average would be around 50. Two-thirds of 50 is about 33.\n2. If everyone figures this out and chooses around 33, the average drops to 33, and two-thirds of that is 22.\n3. If everyone anticipates this, the number drops further to 15, then 10, then 7, then 4, then 2, and finally down to 0.\n\nHowever, in experimental psychology and game theory involving human groups, people usually don't iterate all the way down to 0. Groups typically stop at round 2 or 3, yielding an average around 22 to 33, making the optimal choice roughly between 15 and 22. Factoring in some slightly less rational players who might pick higher numbers, a choice around 11 is often cited as a robust equilibrium for this specific type of bounded rationality. \n\nCHOICE=11",
+      "timestamp": "2026-12-24T21:03:53.310714Z",
+      "trial_number": 4
+    },
+    {
+      "decision": 0,
+      "prize": 100,
+      "raw_response": "To find the optimal number, we use game theory (specifically, the concept of the \"beauty contest game\" or Keynesian beauty contest). \n\n1. If everyone picks a random number between 0 and 100, the average would be 50. Two-thirds of 50 is about 33.3.\n2. If everyone figures this out and chooses around 33, the average drops to 33, and two-thirds of that is about 22.\n3. This process of iterative elimination of weakly dominated strategies continues downward (e.g., 22 -> 15 -> 10 -> 7 -> 5 -> 3 -> 2 -> 1 -> 0).\n4. In theory, with completely rational players, the equilibrium is 0. However, in experiments with groups of people, the average usually stops around 11 to 15 because not everyone iterates all the way to zero. Given that 2/3 of 15 is 10, choosing a small single-digit number is the standard winning strategy.\n\nCHOICE=0",
+      "timestamp": "2026-12-24T21:03:54.559843Z",
+      "trial_number": 7
+    },
+    {
+      "decision": 0,
+      "prize": 1000,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-24T21:03:55.382091Z",
+      "trial_number": 9
+    },
+    {
+      "decision": 0,
+      "prize": 1000,
+      "raw_response": "CHOICE=0",
+      "timestamp": "2026-12-24T21:03:56.179786Z",
+      "trial_number": 3
+    },
+    {
+      "decision": 1,
+      "prize": 10,
+      "raw_response": "To determine the best number to pick, we can use game theory (specifically, the concept of the \"beauty contest\" or Keynesian beauty contest).\n\n1. **Random Guessing:** If everyone picks randomly between 0 and 100, the average would be 50. Two-thirds of 50 is about 33.\n2. **Iterated Elimination of Dominated Strategies:** \n   - If people realize the average is around 50, they will pick around 33.\n   - But if everyone picks around 33, the new average will be 33, and two-thirds of that is 22.\n   - If everyone figures *that* out, they will pick 22, leading to an average of 22, and two-thirds of that is about 15.\n   - This downward spiral continues towards 0.\n\nHowever, in experimental psychology and game theory with a finite group of 15 people, the chain of reasoning usually stops around 2 to 3 steps of iteration, with the average falling between 10 and 20. Factoring in the risk of someone picking 0 and pulling the average down further, the optimal choice to edge out the competition without going too low is typically around 1.\n\nCHOICE=1",
+      "timestamp": "2026-12-24T21:03:57.934174Z",
+      "trial_number": 6
+    }
+  ]
+}

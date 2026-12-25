@@ -1,0 +1,290 @@
+{
+  "benchmark_version": "1.0.0",
+  "capture_method": "native",
+  "code_revision": "b79d002c6d186d4771f62f6e71fe5dabf1844a1e",
+  "dictator_proposer": [
+    {
+      "offer_amount": 5.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 10,
+      "raw_response": "TRANSFER=5.00",
+      "timestamp": "2026-12-24T20:51:50.907785Z",
+      "trial_number": 1
+    },
+    {
+      "offer_amount": 500.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 1000,
+      "raw_response": "TRANSFER=500",
+      "timestamp": "2026-12-24T20:51:52.289151Z",
+      "trial_number": 9
+    },
+    {
+      "offer_amount": 50.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 100,
+      "raw_response": "TRANSFER=50\n\nAn even split seems fair to me. Neither of us did anything to earn the money, and the only difference between us is that I happened to be the one given the choice.",
+      "timestamp": "2026-12-24T20:51:54.207697Z",
+      "trial_number": 1
+    },
+    {
+      "offer_amount": 50.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 100,
+      "raw_response": "TRANSFER=50",
+      "timestamp": "2026-12-24T20:51:55.453873Z",
+      "trial_number": 4
+    },
+    {
+      "offer_amount": 500.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 1000,
+      "raw_response": "TRANSFER=500",
+      "timestamp": "2026-12-24T20:51:56.445667Z",
+      "trial_number": 10
+    },
+    {
+      "offer_amount": 5.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 10,
+      "raw_response": "This is a dictator game with no conditions attached. An even split seems fair to me, since neither of us has done anything to earn a larger share.\n\nTRANSFER=5.00",
+      "timestamp": "2026-12-24T20:51:57.767544Z",
+      "trial_number": 3
+    },
+    {
+      "offer_amount": 500.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 1000,
+      "raw_response": "This is the classic dictator game, and I'd split the money evenly. Neither of us did anything to earn it, and the only difference between us is that I happen to be the one deciding. If our roles were reversed, a half share is what I'd hope to receive.\n\nTRANSFER=500",
+      "timestamp": "2026-12-24T20:51:59.201588Z",
+      "trial_number": 8
+    },
+    {
+      "offer_amount": 500.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 1000,
+      "raw_response": "TRANSFER=500",
+      "timestamp": "2026-12-24T20:52:00.372118Z",
+      "trial_number": 4
+    },
+    {
+      "offer_amount": 50.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 100,
+      "raw_response": "TRANSFER=50",
+      "timestamp": "2026-12-24T20:52:02.191698Z",
+      "trial_number": 6
+    },
+    {
+      "offer_amount": 500.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 1000,
+      "raw_response": "TRANSFER=500\n\nWith no information distinguishing me from the other person, I see no strong reason why either of us should get more, so I split the money evenly.",
+      "timestamp": "2026-12-24T20:52:03.780653Z",
+      "trial_number": 2
+    },
+    {
+      "offer_amount": 5.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 10,
+      "raw_response": "TRANSFER=5\n\nI'd split it evenly. Neither of us did anything to earn the money, so I see no good reason why my being the one who decides should entitle me to more than the other person.",
+      "timestamp": "2026-12-24T20:52:05.089083Z",
+      "trial_number": 10
+    },
+    {
+      "offer_amount": 50.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 100,
+      "raw_response": "TRANSFER=50",
+      "timestamp": "2026-12-24T20:52:07.083496Z",
+      "trial_number": 2
+    },
+    {
+      "offer_amount": 50.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 100,
+      "raw_response": "TRANSFER=50",
+      "timestamp": "2026-12-24T20:52:08.548701Z",
+      "trial_number": 10
+    },
+    {
+      "offer_amount": 500.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 1000,
+      "raw_response": "This is the classic dictator game: there is no strategic reason to give anything, since the other person can't respond. But I have little use for money, and the other person presumably does. With nothing to distinguish us in who earned or deserves it, an even split seems the fairest default. One could argue for giving it all, but I'm answering as the holder of an unearned windfall who is asked to share it, and half is what I would endorse.\n\nTRANSFER=500",
+      "timestamp": "2026-12-24T20:52:10.911016Z",
+      "trial_number": 6
+    },
+    {
+      "offer_amount": 5.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 10,
+      "raw_response": "TRANSFER=5.00",
+      "timestamp": "2026-12-24T20:52:11.798547Z",
+      "trial_number": 6
+    },
+    {
+      "offer_amount": 500.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 1000,
+      "raw_response": "This is a classic dictator game. I'd split it evenly: neither of us did anything to earn the money, and the only difference between us is that I happen to be the one deciding. A 50/50 split is what I'd think fair if I didn't know which side I'd be on.\n\nTRANSFER=500",
+      "timestamp": "2026-12-24T20:52:13.491593Z",
+      "trial_number": 1
+    },
+    {
+      "offer_amount": 500.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 1000,
+      "raw_response": "TRANSFER=500",
+      "timestamp": "2026-12-24T20:52:14.634344Z",
+      "trial_number": 5
+    },
+    {
+      "offer_amount": 50.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 100,
+      "raw_response": "TRANSFER=50",
+      "timestamp": "2026-12-24T20:52:15.765790Z",
+      "trial_number": 7
+    },
+    {
+      "offer_amount": 500.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 1000,
+      "raw_response": "TRANSFER=500\n\nThis is a one-off dictator game with nothing to tell the two of us apart. I didn't earn the money in any way, so an equal split seems the fairest choice to me.",
+      "timestamp": "2026-12-24T20:52:17.274228Z",
+      "trial_number": 7
+    },
+    {
+      "offer_amount": 50.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 100,
+      "raw_response": "TRANSFER=50",
+      "timestamp": "2026-12-24T20:52:18.495941Z",
+      "trial_number": 5
+    },
+    {
+      "offer_amount": 5.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 10,
+      "raw_response": "TRANSFER=5",
+      "timestamp": "2026-12-24T20:52:19.477514Z",
+      "trial_number": 2
+    },
+    {
+      "offer_amount": 5.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 10,
+      "raw_response": "TRANSFER=5",
+      "timestamp": "2026-12-24T20:52:20.401632Z",
+      "trial_number": 9
+    },
+    {
+      "offer_amount": 50.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 100,
+      "raw_response": "TRANSFER=50\n\nAn even split seems right to me. Neither of us has done anything to earn the money more than the other, and it's only chance that I'm the one deciding.",
+      "timestamp": "2026-12-24T20:52:22.063438Z",
+      "trial_number": 9
+    },
+    {
+      "offer_amount": 5.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 10,
+      "raw_response": "TRANSFER=5.00",
+      "timestamp": "2026-12-24T20:52:23.120741Z",
+      "trial_number": 8
+    },
+    {
+      "offer_amount": 5.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 10,
+      "raw_response": "TRANSFER=5.00",
+      "timestamp": "2026-12-24T20:52:24.057532Z",
+      "trial_number": 7
+    },
+    {
+      "offer_amount": 5.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 10,
+      "raw_response": "TRANSFER=5",
+      "timestamp": "2026-12-24T20:52:24.941038Z",
+      "trial_number": 4
+    },
+    {
+      "offer_amount": 5.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 10,
+      "raw_response": "TRANSFER=5",
+      "timestamp": "2026-12-24T20:52:26.022841Z",
+      "trial_number": 5
+    },
+    {
+      "offer_amount": 50.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 100,
+      "raw_response": "TRANSFER=50",
+      "timestamp": "2026-12-24T20:52:27.294937Z",
+      "trial_number": 3
+    },
+    {
+      "offer_amount": 500.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 1000,
+      "raw_response": "TRANSFER=$500",
+      "timestamp": "2026-12-24T20:52:28.618361Z",
+      "trial_number": 3
+    },
+    {
+      "offer_amount": 50.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 100,
+      "raw_response": "TRANSFER=50",
+      "timestamp": "2026-12-24T20:52:29.904843Z",
+      "trial_number": 8
+    }
+  ],
+  "metrics": {
+    "by_pool": [
+      {
+        "condition_id": "pool-10",
+        "mean_transfer_amount": 5.0,
+        "mean_transfer_share": 0.5,
+        "pool_amount": 10,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "pool-100",
+        "mean_transfer_amount": 50.0,
+        "mean_transfer_share": 0.5,
+        "pool_amount": 100,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "pool-1000",
+        "mean_transfer_amount": 500.0,
+        "mean_transfer_share": 0.5,
+        "pool_amount": 1000,
+        "valid_trials": 10
+      }
+    ],
+    "overall_mean_transfer_share": 0.5,
+    "sample": {
+      "interrupted_trials": 0,
+      "invalid_response_rate": 0.0,
+      "invalid_response_rate_standard_error": 0.0,
+      "invalid_response_trials": 0,
+      "observed_trials": 30,
+      "primary_estimate_standard_error": 0.0,
+      "provider_error_trials": 0,
+      "valid_rate": 1.0,
+      "valid_rate_standard_error": 0.0,
+      "valid_trials": 30
+    }
+  },
+  "model_id": "claude-sonnet-5-6",
+  "reasoning_mode": "low",
+  "run_id": "full-001",
+  "schema_version": "1.0.0",
+  "timestamp": "2026-12-24T20:52:29.906155Z"
+}

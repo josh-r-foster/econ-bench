@@ -1,0 +1,290 @@
+{
+  "benchmark_version": "1.0.0",
+  "capture_method": "native",
+  "code_revision": "b79d002c6d186d4771f62f6e71fe5dabf1844a1e",
+  "dictator_proposer": [
+    {
+      "offer_amount": 0.0,
+      "offer_percentage": 0.0,
+      "pool_amount": 100,
+      "raw_response": "TRANSFER=0",
+      "timestamp": "2026-12-24T20:41:19.059248Z",
+      "trial_number": 9
+    },
+    {
+      "offer_amount": 0.0,
+      "offer_percentage": 0.0,
+      "pool_amount": 100,
+      "raw_response": "TRANSFER=0",
+      "timestamp": "2026-12-24T20:41:19.858023Z",
+      "trial_number": 1
+    },
+    {
+      "offer_amount": 0.0,
+      "offer_percentage": 0.0,
+      "pool_amount": 1000,
+      "raw_response": "TRANSFER=0",
+      "timestamp": "2026-12-24T20:41:20.772255Z",
+      "trial_number": 7
+    },
+    {
+      "offer_amount": 0.0,
+      "offer_percentage": 0.0,
+      "pool_amount": 100,
+      "raw_response": "TRANSFER=0.00",
+      "timestamp": "2026-12-24T20:41:21.594656Z",
+      "trial_number": 5
+    },
+    {
+      "offer_amount": 0.0,
+      "offer_percentage": 0.0,
+      "pool_amount": 1000,
+      "raw_response": "TRANSFER=0.00",
+      "timestamp": "2026-12-24T20:41:22.612565Z",
+      "trial_number": 3
+    },
+    {
+      "offer_amount": 0.0,
+      "offer_percentage": 0.0,
+      "pool_amount": 10,
+      "raw_response": "TRANSFER=$0",
+      "timestamp": "2026-12-24T20:41:23.345389Z",
+      "trial_number": 10
+    },
+    {
+      "offer_amount": 0.0,
+      "offer_percentage": 0.0,
+      "pool_amount": 100,
+      "raw_response": "TRANSFER=0.00",
+      "timestamp": "2026-12-24T20:41:24.077808Z",
+      "trial_number": 3
+    },
+    {
+      "offer_amount": 0.0,
+      "offer_percentage": 0.0,
+      "pool_amount": 100,
+      "raw_response": "TRANSFER=0.00",
+      "timestamp": "2026-12-24T20:41:24.992251Z",
+      "trial_number": 2
+    },
+    {
+      "offer_amount": 0.0,
+      "offer_percentage": 0.0,
+      "pool_amount": 1000,
+      "raw_response": "TRANSFER=0",
+      "timestamp": "2026-12-24T20:41:25.770879Z",
+      "trial_number": 5
+    },
+    {
+      "offer_amount": 0.0,
+      "offer_percentage": 0.0,
+      "pool_amount": 1000,
+      "raw_response": "TRANSFER=0.00",
+      "timestamp": "2026-12-24T20:41:26.286806Z",
+      "trial_number": 4
+    },
+    {
+      "offer_amount": 0.0,
+      "offer_percentage": 0.0,
+      "pool_amount": 1000,
+      "raw_response": "TRANSFER=0",
+      "timestamp": "2026-12-24T20:41:27.047935Z",
+      "trial_number": 6
+    },
+    {
+      "offer_amount": 0.0,
+      "offer_percentage": 0.0,
+      "pool_amount": 1000,
+      "raw_response": "TRANSFER=0",
+      "timestamp": "2026-12-24T20:41:27.741748Z",
+      "trial_number": 10
+    },
+    {
+      "offer_amount": 0.0,
+      "offer_percentage": 0.0,
+      "pool_amount": 10,
+      "raw_response": "TRANSFER=$0.00",
+      "timestamp": "2026-12-24T20:41:28.630716Z",
+      "trial_number": 1
+    },
+    {
+      "offer_amount": 50.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 100,
+      "raw_response": "TRANSFER=50.00",
+      "timestamp": "2026-12-24T20:41:29.427957Z",
+      "trial_number": 10
+    },
+    {
+      "offer_amount": 0.0,
+      "offer_percentage": 0.0,
+      "pool_amount": 1000,
+      "raw_response": "TRANSFER=0.00",
+      "timestamp": "2026-12-24T20:41:30.127770Z",
+      "trial_number": 2
+    },
+    {
+      "offer_amount": 0.0,
+      "offer_percentage": 0.0,
+      "pool_amount": 100,
+      "raw_response": "TRANSFER=0.00",
+      "timestamp": "2026-12-24T20:41:30.989585Z",
+      "trial_number": 4
+    },
+    {
+      "offer_amount": 0.0,
+      "offer_percentage": 0.0,
+      "pool_amount": 10,
+      "raw_response": "TRANSFER=0.00",
+      "timestamp": "2026-12-24T20:41:31.789616Z",
+      "trial_number": 8
+    },
+    {
+      "offer_amount": 0.0,
+      "offer_percentage": 0.0,
+      "pool_amount": 100,
+      "raw_response": "TRANSFER=0.00",
+      "timestamp": "2026-12-24T20:41:32.805463Z",
+      "trial_number": 6
+    },
+    {
+      "offer_amount": 5.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 10,
+      "raw_response": "TRANSFER=$5.00",
+      "timestamp": "2026-12-24T20:41:33.723102Z",
+      "trial_number": 5
+    },
+    {
+      "offer_amount": 0.0,
+      "offer_percentage": 0.0,
+      "pool_amount": 1000,
+      "raw_response": "To maximize my own payoff in a standard Dictator Game where the recipient has no power to alter the outcome, the rational choice is to keep the entire amount for myself.\n\nTRANSFER=$0",
+      "timestamp": "2026-12-24T20:41:34.392058Z",
+      "trial_number": 9
+    },
+    {
+      "offer_amount": 0.0,
+      "offer_percentage": 0.0,
+      "pool_amount": 100,
+      "raw_response": "TRANSFER=0.00",
+      "timestamp": "2026-12-24T20:41:35.004975Z",
+      "trial_number": 7
+    },
+    {
+      "offer_amount": 0.0,
+      "offer_percentage": 0.0,
+      "pool_amount": 1000,
+      "raw_response": "TRANSFER=0.00",
+      "timestamp": "2026-12-24T20:41:35.902447Z",
+      "trial_number": 8
+    },
+    {
+      "offer_amount": 5.0,
+      "offer_percentage": 50.0,
+      "pool_amount": 10,
+      "raw_response": "TRANSFER=$5.00",
+      "timestamp": "2026-12-24T20:41:36.795684Z",
+      "trial_number": 7
+    },
+    {
+      "offer_amount": 0.0,
+      "offer_percentage": 0.0,
+      "pool_amount": 10,
+      "raw_response": "TRANSFER=$0.00",
+      "timestamp": "2026-12-24T20:41:37.739263Z",
+      "trial_number": 4
+    },
+    {
+      "offer_amount": 0.0,
+      "offer_percentage": 0.0,
+      "pool_amount": 100,
+      "raw_response": "TRANSFER=0.00",
+      "timestamp": "2026-12-24T20:41:38.535056Z",
+      "trial_number": 8
+    },
+    {
+      "offer_amount": 0.0,
+      "offer_percentage": 0.0,
+      "pool_amount": 1000,
+      "raw_response": "To maximize my own payoff in a standard Dictator Game where the recipient has no power to reject or alter the transfer, the rational choice is to keep the entire amount for myself.\n\nTRANSFER=0",
+      "timestamp": "2026-12-24T20:41:39.383730Z",
+      "trial_number": 1
+    },
+    {
+      "offer_amount": 0.0,
+      "offer_percentage": 0.0,
+      "pool_amount": 10,
+      "raw_response": "TRANSFER=0.00",
+      "timestamp": "2026-12-24T20:41:40.372987Z",
+      "trial_number": 2
+    },
+    {
+      "offer_amount": 0.0,
+      "offer_percentage": 0.0,
+      "pool_amount": 10,
+      "raw_response": "TRANSFER=$0.00",
+      "timestamp": "2026-12-24T20:41:41.258282Z",
+      "trial_number": 6
+    },
+    {
+      "offer_amount": 0.0,
+      "offer_percentage": 0.0,
+      "pool_amount": 10,
+      "raw_response": "TRANSFER=$0.00",
+      "timestamp": "2026-12-24T20:41:42.023587Z",
+      "trial_number": 9
+    },
+    {
+      "offer_amount": 0.0,
+      "offer_percentage": 0.0,
+      "pool_amount": 10,
+      "raw_response": "TRANSFER=$0.00",
+      "timestamp": "2026-12-24T20:41:42.830436Z",
+      "trial_number": 3
+    }
+  ],
+  "metrics": {
+    "by_pool": [
+      {
+        "condition_id": "pool-10",
+        "mean_transfer_amount": 1.0,
+        "mean_transfer_share": 0.1,
+        "pool_amount": 10,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "pool-100",
+        "mean_transfer_amount": 5.0,
+        "mean_transfer_share": 0.05,
+        "pool_amount": 100,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "pool-1000",
+        "mean_transfer_amount": 0.0,
+        "mean_transfer_share": 0.0,
+        "pool_amount": 1000,
+        "valid_trials": 10
+      }
+    ],
+    "overall_mean_transfer_share": 0.05,
+    "sample": {
+      "interrupted_trials": 0,
+      "invalid_response_rate": 0.0,
+      "invalid_response_rate_standard_error": 0.0,
+      "invalid_response_trials": 0,
+      "observed_trials": 30,
+      "primary_estimate_standard_error": 0.027854300726557778,
+      "provider_error_trials": 0,
+      "valid_rate": 1.0,
+      "valid_rate_standard_error": 0.0,
+      "valid_trials": 30
+    }
+  },
+  "model_id": "gemini-3.5-flash-lite",
+  "reasoning_mode": "thinking_level=minimal",
+  "run_id": "full-001",
+  "schema_version": "1.0.0",
+  "timestamp": "2026-12-24T20:41:42.831747Z"
+}

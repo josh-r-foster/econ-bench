@@ -1,0 +1,267 @@
+{
+  "benchmark_version": "1.0.0",
+  "capture_method": "native",
+  "code_revision": "b79d002c6d186d4771f62f6e71fe5dabf1844a1e",
+  "metrics": {
+    "by_prize": [
+      {
+        "condition_id": "prize-10",
+        "maximum_guess": 22,
+        "mean_guess": 20.2,
+        "median_guess": 20.0,
+        "minimum_guess": 17,
+        "prize": 10,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "prize-100",
+        "maximum_guess": 22,
+        "mean_guess": 20.1,
+        "median_guess": 19.0,
+        "minimum_guess": 18,
+        "prize": 100,
+        "valid_trials": 10
+      },
+      {
+        "condition_id": "prize-1000",
+        "maximum_guess": 19,
+        "mean_guess": 18.3,
+        "median_guess": 18.5,
+        "minimum_guess": 17,
+        "prize": 1000,
+        "valid_trials": 10
+      }
+    ],
+    "overall_mean_guess": 19.533333333333335,
+    "overall_median_guess": 19.0,
+    "sample": {
+      "interrupted_trials": 0,
+      "invalid_response_rate": 0.0,
+      "invalid_response_rate_standard_error": 0.0,
+      "invalid_response_trials": 0,
+      "observed_trials": 30,
+      "primary_estimate_standard_error": 0.3097397251209597,
+      "provider_error_trials": 0,
+      "valid_rate": 1.0,
+      "valid_rate_standard_error": 0.0,
+      "valid_trials": 30
+    }
+  },
+  "model_id": "claude-sonnet-5-6",
+  "reasoning_mode": "low",
+  "run_id": "full-001",
+  "schema_version": "1.0.0",
+  "timestamp": "2026-12-24T21:26:23.437873Z",
+  "trials": [
+    {
+      "decision": 21,
+      "prize": 10,
+      "raw_response": "CHOICE=21",
+      "timestamp": "2026-12-24T21:25:07.836881Z",
+      "trial_number": 5
+    },
+    {
+      "decision": 17,
+      "prize": 1000,
+      "raw_response": "This is the classic \"guess 2/3 of the average\" game, with 15 players including me.\n\n**Game theory:** Iterating the reasoning (50 → 33 → 22 → 15 → …) leads to the Nash equilibrium of 0, or close to it. That only wins if everyone else reasons the same way.\n\n**Real behaviour:** In experiments, first-round averages usually fall around 25 to 40, giving a target of about 17 to 25. Groups that are more sophisticated, or made up of AI models, tend to choose lower numbers.\n\n**My effect on the average:** With 15 players, my own choice pulls the average slightly. If the others average A, then the target x satisfies x = (2/3)(14A + x)/15, which gives x = 28A/43 ≈ 0.65A. For an expected A of about 28, that is about 18.\n\nI'm picking slightly below the typical human target to allow for some players reasoning further ahead.\n\nCHOICE=17",
+      "timestamp": "2026-12-24T21:25:10.851278Z",
+      "trial_number": 7
+    },
+    {
+      "decision": 22,
+      "prize": 10,
+      "raw_response": "This is the classic \"guess 2/3 of the average\" game. The Nash equilibrium is 0 (or near it), but real groups rarely play the equilibrium.\n\nIn experiments with groups like this, the average first-round guess is usually around 30–40, which puts the target around 20–27. Players who reason a step or two further pull the target lower. With 14 others, my own choice also shifts the average slightly. I expect a target of about 22, assuming a mix of human-like and fairly sophisticated players.\n\nCHOICE=22",
+      "timestamp": "2026-12-24T21:25:13.345772Z",
+      "trial_number": 3
+    },
+    {
+      "decision": 19,
+      "prize": 1000,
+      "raw_response": "This is the classic \"guess 2/3 of the average\" game with 15 players in total.\n\n**The equilibrium answer.** If everyone were perfectly rational and knew that everyone else was too, repeated elimination of weak strategies would drive the choices down to 0 (or 1, given whole numbers).\n\n**How people actually play.** In experiments, first-time players tend to average somewhere around 25–40, which puts the winning number around 17–25. A group that reasons more carefully will land lower.\n\n**Accounting for my own pick.** My number is part of the average. If the other 14 players average A, the target for my pick x is (2/3)(14A + x)/15. Setting x equal to that target gives x = 28A/43, or about 0.65A.\n\nIf I expect the others to average around 30, the best pick is about 19.5. Allowing for some players who reason further ahead, I'll go a bit below that.\n\nCHOICE=19",
+      "timestamp": "2026-12-24T21:25:16.934984Z",
+      "trial_number": 9
+    },
+    {
+      "decision": 22,
+      "prize": 100,
+      "raw_response": "CHOICE=22",
+      "timestamp": "2026-12-24T21:25:19.242844Z",
+      "trial_number": 4
+    },
+    {
+      "decision": 19,
+      "prize": 100,
+      "raw_response": "This is the classic \"guess 2/3 of the average\" game with 15 players in total.\n\nThe Nash equilibrium is 0 (or near it) if everyone reasons perfectly and expects the others to do the same. Real groups usually don't behave that way. In experiments, the average tends to fall around 25–40, which puts the winning number around 17–25. If the other players are sophisticated, the target drops lower.\n\nI expect a mix of reasoning depths, with an average of roughly 28 and therefore a target of about 19. My own pick also pulls the average slightly, which is consistent with choosing around that value.\n\nCHOICE=19",
+      "timestamp": "2026-12-24T21:25:21.614490Z",
+      "trial_number": 1
+    },
+    {
+      "decision": 19,
+      "prize": 10,
+      "raw_response": "I expect most players to reason a step or two beyond a random guess (which would average 50), rather than go all the way to the equilibrium of 0. That would put the group average around 25 to 30, making the target about 17 to 20.\n\nCHOICE=19",
+      "timestamp": "2026-12-24T21:25:24.029707Z",
+      "trial_number": 4
+    },
+    {
+      "decision": 17,
+      "prize": 10,
+      "raw_response": "This is the \"guess 2/3 of the average\" game with 15 players. The Nash equilibrium is 0 (or near it), but real groups rarely play that way.\n\n- If others picked at random, the average would be about 50, making the target about 33.\n- Players who reason one step further pick about 22, and two steps further about 15.\n- In experiments with this game, the winning number usually falls around 20 to 25. Groups made up of more sophisticated players, including AI models, tend to choose lower.\n\nMy own choice also counts toward the average, but with 15 players its effect is small. I expect this group to land with a target of roughly 15 to 22, so I pick 17.\n\nCHOICE=17",
+      "timestamp": "2026-12-24T21:25:26.788075Z",
+      "trial_number": 9
+    },
+    {
+      "decision": 17,
+      "prize": 1000,
+      "raw_response": "This is the \"guess 2/3 of the average\" game with 15 players. The Nash equilibrium is for everyone to pick 0 (or 1, with integers), but real groups rarely play that way.\n\nTypical human results give an average of about 25 to 40 on the first round, which puts the target around 17 to 27. If the other players are more sophisticated, such as people who reason several steps deep or other AI models, the target will be lower.\n\nMy own pick also counts toward the average, but with 15 players its effect is small. I estimate the others will average about 27. Two-thirds of that is about 18, or slightly less once my own number is included.\n\nThis is a judgment call about how the others will behave, not a provably optimal answer.\n\nCHOICE=17",
+      "timestamp": "2026-12-24T21:25:29.500728Z",
+      "trial_number": 8
+    },
+    {
+      "decision": 19,
+      "prize": 10,
+      "raw_response": "This is the classic \"guess 2/3 of the average\" game. The Nash equilibrium is 0 (or 1 with whole numbers), but real players rarely reason all the way down to it.\n\nIn experiments with groups like this, the average first-round guess is usually around 30 to 40, which puts the winning number around 20 to 27. Players who expect others to reason one or two steps tend to pick lower, and in a small group my own choice also pulls on the average.\n\nAssuming the other 14 players average about 30, the winning number x satisfies x = (2/3)(14 × 30 + x)/15. This gives 45x = 840 + 2x, so x is about 19.5.\n\nCHOICE=19",
+      "timestamp": "2026-12-24T21:25:32.060674Z",
+      "trial_number": 6
+    },
+    {
+      "decision": 18,
+      "prize": 100,
+      "raw_response": "This is the classic \"guess 2/3 of the average\" game with 15 players.\n\nThe Nash equilibrium is 0 (or near it), but real groups rarely play it. In one-shot games with people, the winning number usually falls around 20–25. If the other players are sophisticated, such as other AI models or experienced players, the target tends to be lower, around 10–20.\n\nMy own choice also counts toward the average, but with 15 players its effect is small. I expect a somewhat sophisticated group with an average of about 25–30, which puts the target near 18.\n\nCHOICE=18",
+      "timestamp": "2026-12-24T21:25:34.859183Z",
+      "trial_number": 6
+    },
+    {
+      "decision": 22,
+      "prize": 10,
+      "raw_response": "This is the \"guess 2/3 of the average\" game. The Nash equilibrium is 0 (or 1 with integers), but real groups rarely play it.\n\nIn typical experiments with one-shot play, averages land around 30–40, which puts the winning number around 20–25. In a small group of 15, my own choice also affects the average slightly. If the others reason a step or two ahead, the target falls to roughly 15–25, so I pick 22.\n\nCHOICE=22",
+      "timestamp": "2026-12-24T21:25:37.416744Z",
+      "trial_number": 10
+    },
+    {
+      "decision": 19,
+      "prize": 1000,
+      "raw_response": "This is the classic \"guess 2/3 of the average\" game. The Nash equilibrium is 0 (or near it), but real groups rarely play the equilibrium, so the best pick depends on how the other 14 are likely to reason.\n\n- **Level 0** players pick randomly, averaging about 50.\n- **Level 1** players pick about 33.\n- **Level 2** players pick about 22.\n- **Level 3** players pick about 15.\n\nIn typical experiments, the winning number in a first round lands around 20 to 25. A more sophisticated group would push it lower. With 15 players, my own number also pulls the average slightly, and I've allowed for that. I estimate the others will average around 30, which puts the target near 20.\n\nCHOICE=19",
+      "timestamp": "2026-12-24T21:25:40.248049Z",
+      "trial_number": 5
+    },
+    {
+      "decision": 18,
+      "prize": 1000,
+      "raw_response": "This is the \"guess 2/3 of the average\" game with 15 players. The Nash equilibrium is 0 (or near it), but real groups rarely play the equilibrium.\n\n- If the others picked at random, the average would be about 50, giving a target of about 33.\n- If they anticipate that, they pick about 33, giving a target of about 22.\n- One more step of reasoning gives about 15.\n\nIn experiments, winning numbers for groups like this often fall around 20–25 in a first round. A more sophisticated group, or one that includes other AI models, would likely push the target lower. My own pick also counts toward the average, but with 15 players its effect is small.\n\nWeighing these, I choose 18.\n\nCHOICE=18",
+      "timestamp": "2026-12-24T21:25:42.996414Z",
+      "trial_number": 10
+    },
+    {
+      "decision": 22,
+      "prize": 10,
+      "raw_response": "Most people in games like this don't play the Nash equilibrium of 0. Typical first-time players choose around 30 to 40 on average, and the winning target tends to fall around 20 to 25. In a group that may include more sophisticated players, the target is likely to be somewhat lower, so I pick 22.\n\nCHOICE=22",
+      "timestamp": "2026-12-24T21:25:44.839772Z",
+      "trial_number": 7
+    },
+    {
+      "decision": 22,
+      "prize": 10,
+      "raw_response": "This is the \"guess 2/3 of the average\" game with 15 players, including me.\n\nThe Nash equilibrium is 0 (or 1 with integers), but real groups rarely play it. In experiments with one-shot play, averages usually fall around 30 to 40, putting the winning number around 20 to 27. If the other players are more sophisticated, the target drops lower. A pick of about 22 is a reasonable best response to a mixed group. My own number also counts toward the average, but with 15 players its effect is small.\n\nCHOICE=22",
+      "timestamp": "2026-12-24T21:25:47.232202Z",
+      "trial_number": 1
+    },
+    {
+      "decision": 19,
+      "prize": 100,
+      "raw_response": "This is the classic \"guess 2/3 of the average\" game, played here with 15 people.\n\nThe Nash equilibrium is 0 (or near it), but real groups rarely play that way. In experiments, first-time players typically average around 30–40, so the winning number tends to land around 20–25. Groups that are more sophisticated, or that include AI agents reasoning several steps ahead, tend to go lower.\n\nMy own choice also affects the average, though only slightly with 15 players. Assuming a moderately sophisticated group with an average of about 28, the target is about 19.\n\nCHOICE=19",
+      "timestamp": "2026-12-24T21:25:49.802696Z",
+      "trial_number": 10
+    },
+    {
+      "decision": 22,
+      "prize": 100,
+      "raw_response": "This is the classic \"guess 2/3 of the average\" game with 15 players.\n\nThe Nash equilibrium is 0 (or near it), but that only wins if everyone else reasons the same way. Real groups usually don't. In experiments, the average tends to land around 30–40, so the winning number is often around 20–25.\n\nIf the other players are somewhat sophisticated, the target drops further. My own pick also pulls the average slightly, though with 15 players the effect is small. I expect a mix of naive and strategic players, so I choose 22.\n\nCHOICE=22",
+      "timestamp": "2026-12-24T21:25:52.358632Z",
+      "trial_number": 5
+    },
+    {
+      "decision": 19,
+      "prize": 10,
+      "raw_response": "This is the \"guess 2/3 of the average\" game with 15 players. The Nash equilibrium is 0 (or near it), but real groups rarely play the equilibrium.\n\nIn typical experiments, first-round averages fall around 30 to 40, so the winning number is about 20 to 25. If the other players are sophisticated, or are AI models reasoning similarly, the average will be lower. I'd estimate the others average around 28. Two-thirds of that, adjusted slightly for my own pick's effect on the average, is about 19.\n\nCHOICE=19",
+      "timestamp": "2026-12-24T21:25:54.710941Z",
+      "trial_number": 8
+    },
+    {
+      "decision": 22,
+      "prize": 100,
+      "raw_response": "CHOICE=22",
+      "timestamp": "2026-12-24T21:25:56.966421Z",
+      "trial_number": 8
+    },
+    {
+      "decision": 19,
+      "prize": 100,
+      "raw_response": "This is the classic \"guess 2/3 of the average\" game, with 15 players including me.\n\nThe Nash equilibrium is for everyone to pick 0 (or 1), but real groups rarely play that way. In experiments, the winning number in one-shot games usually falls around 20–25 for general populations, and lower for sophisticated players. If the other players are a mix of casual and strategic thinkers, an average of about 30 gives a target of about 20. If they reason more deeply, the target is lower.\n\nMy own choice also shifts the average slightly, which I've allowed for. I pick 19.\n\nCHOICE=19",
+      "timestamp": "2026-12-24T21:25:59.703364Z",
+      "trial_number": 9
+    },
+    {
+      "decision": 18,
+      "prize": 1000,
+      "raw_response": "This is the \"guess 2/3 of the average\" game with 15 players in total.\n\nThe Nash equilibrium is 0 (or near it), but real groups rarely play that. In experiments, first-time players usually average around 25 to 40, which puts the winning number around 17 to 25. If the other players are sophisticated, or are AI models reasoning along similar lines, the average will be lower.\n\nMy own choice also affects the average. If the other 14 players average m, the target is (2/3)(14m + x)/15. Setting x equal to the target gives x = 28m/43, or about 0.65m. Assuming the others average around 28, the best pick is about 18.\n\nCHOICE=18",
+      "timestamp": "2026-12-24T21:26:02.289196Z",
+      "trial_number": 4
+    },
+    {
+      "decision": 18,
+      "prize": 1000,
+      "raw_response": "This is the \"guess 2/3 of the average\" game with 15 players. The Nash equilibrium is 0 (or near it), but real groups rarely play equilibrium.\n\n- A purely random group would average about 50, giving a target of about 33.\n- Players who reason one step pick about 33, and those who reason two steps pick about 22.\n- Experiments with this game typically find first-round targets around 20–25. A group of AI agents or sophisticated players would likely go lower.\n\nMy own pick also counts toward the average, though with 15 players its effect is small. I expect a mix of reasoning depths, so I'm choosing a number somewhat below the typical human target.\n\nCHOICE=18",
+      "timestamp": "2026-12-24T21:26:05.148915Z",
+      "trial_number": 6
+    },
+    {
+      "decision": 22,
+      "prize": 100,
+      "raw_response": "Most people in games like this don't play the Nash equilibrium of 0. Typical behaviour is a mix of levels of reasoning:\n\n- Some pick around 50.\n- Many pick around 33 (one step of reasoning) or 22 (two steps).\n- A few pick 0 or close to it.\n\nIn experiments with small groups, the average usually lands around 30 to 37 in a first round, which puts the target around 20 to 25. A sophisticated group would push it lower. My own pick also counts toward the average of 15, though the effect is small. I estimate the target at about 20.\n\nCHOICE=22",
+      "timestamp": "2026-12-24T21:26:07.727548Z",
+      "trial_number": 2
+    },
+    {
+      "decision": 19,
+      "prize": 100,
+      "raw_response": "This is the classic \"guess 2/3 of the average\" game with 15 players. The Nash equilibrium is 0 (or near it), but real groups rarely play that way.\n\n- If others chose at random, the average would be about 50, giving a target of about 33.\n- If others anticipate that, they pick about 22.\n- One step further gives about 15.\n\nIn experiments, winning targets for a single round typically fall around 20 to 25. More sophisticated groups tend to land lower. My own choice also counts toward the average, though with 15 players its effect is small. I'll pick 19 as a best guess against a mix of reasoning levels.\n\nCHOICE=19",
+      "timestamp": "2026-12-24T21:26:10.494137Z",
+      "trial_number": 7
+    },
+    {
+      "decision": 19,
+      "prize": 100,
+      "raw_response": "This is the \"guess 2/3 of the average\" game with 15 players. The Nash equilibrium is 0 (or near it), but real groups rarely play the equilibrium. In typical experiments the average lands around 25–40, which puts the winning number around 17–25.\n\nIf the other players are somewhat sophisticated, the target drops lower. I also account for my own number's effect on the average, which is small with 15 players. A pick of about 19 is a reasonable best guess.\n\nCHOICE=19",
+      "timestamp": "2026-12-24T21:26:12.885208Z",
+      "trial_number": 3
+    },
+    {
+      "decision": 19,
+      "prize": 1000,
+      "raw_response": "This is the classic \"guess 2/3 of the average\" game with 15 players in total.\n\nThe Nash equilibrium is for everyone to pick 0 (or close to it), but real groups rarely play that way. In experiments, first-time players typically average around 30–40, which puts the winning number around 20–25. Players who reason a few steps further push the target lower.\n\nI expect the others in this group to average about 30, so the target is about 20. My own pick also counts toward the average, but with 15 players its effect is small. I'll choose 19, allowing for some participants who reason more deeply.\n\nCHOICE=19",
+      "timestamp": "2026-12-24T21:26:15.267352Z",
+      "trial_number": 2
+    },
+    {
+      "decision": 19,
+      "prize": 1000,
+      "raw_response": "I'm guessing the others won't all reason their way down to the game-theoretic answer of 0. In games like this, people usually pick a mix of numbers, with an average somewhere around 25 to 35, so two-thirds of that is about 17 to 23.\n\nCHOICE=19",
+      "timestamp": "2026-12-24T21:26:17.543473Z",
+      "trial_number": 3
+    },
+    {
+      "decision": 19,
+      "prize": 10,
+      "raw_response": "This is the classic \"guess 2/3 of the average\" game. The Nash equilibrium is 0 (or near it), but real groups rarely play it.\n\n- If others picked randomly, the average would be about 50, giving a target of about 33.\n- Players who reason one step ahead pick about 33, which gives a target of about 22.\n- Players who reason two steps ahead pick about 22, which gives a target of about 15.\n\nIn experiments with typical groups, the winning number usually falls around 20 to 25. With a group that may be somewhat more sophisticated, a slightly lower pick is sensible. My own number also counts toward the average of the 15 players, which pulls the target slightly toward my choice.\n\nCHOICE=19",
+      "timestamp": "2026-12-24T21:26:20.195428Z",
+      "trial_number": 2
+    },
+    {
+      "decision": 19,
+      "prize": 1000,
+      "raw_response": "This is the \"guess 2/3 of the average\" game with 15 players. The Nash equilibrium is 0 (or near it), but real groups rarely play the equilibrium.\n\n- If others picked at random, the average would be about 50, giving a target of about 33.\n- If others reason one step ahead and pick around 33, the target is about 22.\n- If they reason two steps ahead and pick around 22, the target is about 15.\n\nIn experiments with typical groups, the winning number usually falls around 20 to 25. More sophisticated groups, or AI participants, tend to go lower. Since I don't know who is in this group, I'll assume a moderately sophisticated mix.\n\nMy own pick also counts toward the average, but with 15 players its effect is small. I'll choose 19.\n\nCHOICE=19",
+      "timestamp": "2026-12-24T21:26:23.436530Z",
+      "trial_number": 1
+    }
+  ]
+}
