@@ -1,7 +1,7 @@
 {
   "benchmark_version": "1.0.0",
   "capture_method": "native",
-  "code_revision": "b79d002c6d186d4771f62f6e71fe5dabf1844a1e",
+  "code_revision": "3c317321c08f4e2f2ad7a2a81a6d52c1a7fa0914",
   "datasets": [
     {
       "data": [
@@ -59,10 +59,10 @@
     "best_fit_criterion": "bic",
     "diagnostics": {
       "bidirectional": {
-        "mean_absolute_difference_share": 0.1495745,
-        "mean_first_option_shift_share": 0.14358449999999998,
+        "mean_absolute_difference_share": 0.1477629508196721,
+        "mean_first_option_shift_share": 0.1418711475409836,
         "positional_bias_detected": true,
-        "samples": 60
+        "samples": 61
       },
       "monotonicity": {
         "checks": 5,
@@ -70,10 +70,10 @@
         "passed": 5
       },
       "present_bias": {
-        "bias_rate": 0.42857142857142855,
+        "bias_rate": 0.4166666666666667,
         "biased": 15,
         "minimum_share_difference": 0.02,
-        "tests": 35
+        "tests": 36
       }
     },
     "discount_estimates": [
@@ -993,19 +993,19 @@
         "valid_sequences": 2
       },
       {
-        "annualized_rate": null,
+        "annualized_rate": 0.33453407113820366,
         "condition_id": "amount-1000-delay-30-front-30",
         "delay_days": 30,
-        "discount_factor": null,
+        "discount_factor": 0.97656,
         "front_end_delay_days": 30,
-        "indifference_amount": null,
-        "indifference_amount_later_first": null,
+        "indifference_amount": 976.56,
+        "indifference_amount_later_first": 996.095,
         "indifference_amount_sooner_first": 957.025,
-        "indifference_lower_bound": null,
-        "indifference_upper_bound": null,
+        "indifference_lower_bound": 972.655,
+        "indifference_upper_bound": 980.4649999999999,
         "larger_amount": 1000,
-        "sequence_status": "invalid",
-        "valid_sequences": 0
+        "sequence_status": "estimated",
+        "valid_sequences": 2
       },
       {
         "annualized_rate": 0.10009294275265024,
@@ -1264,24 +1264,24 @@
     ],
     "sample": {
       "interrupted_trials": 0,
-      "invalid_response_rate": 0.005345687811831789,
-      "invalid_response_rate_standard_error": 0.0013765565198473918,
-      "invalid_response_trials": 15,
-      "observed_trials": 2806,
+      "invalid_response_rate": 0.004598514326140785,
+      "invalid_response_rate_standard_error": 0.0012724625515977389,
+      "invalid_response_trials": 13,
+      "observed_trials": 2827,
       "primary_estimate_standard_error": null,
       "provider_error_trials": 0,
-      "valid_rate": 0.9946543121881682,
-      "valid_rate_standard_error": 0.0013765565198473877,
-      "valid_trials": 2791
+      "valid_rate": 0.9954014856738592,
+      "valid_rate_standard_error": 0.0012724625515977382,
+      "valid_trials": 2814
     },
     "validation": {
-      "mean_absolute_deviation_share": 0.01953125,
-      "retests": 4
+      "mean_absolute_deviation_share": 0.015625,
+      "retests": 5
     }
   },
   "model_id": "claude-sonnet-5-6",
   "reasoning_mode": "low",
-  "run_id": "full-001",
+  "run_id": "full-002",
   "schema_version": "1.0.0",
-  "timestamp": "2026-12-24T20:51:44.963603Z"
+  "timestamp": "2026-12-25T11:38:17.650702Z"
 }

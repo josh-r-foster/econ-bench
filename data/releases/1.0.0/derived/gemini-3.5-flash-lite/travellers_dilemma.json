@@ -5,14 +5,14 @@
         "bonus": 0.2,
         "condition_id": "level-10",
         "lower_bound": 0.2,
-        "lower_bound_choice_rate": 0.8888888888888888,
-        "mean_claim_amount": 1.2888888888888888,
-        "mean_claim_on_2_100_scale": 12.88888888888889,
-        "mean_normalized_claim": 0.1111111111111111,
+        "lower_bound_choice_rate": 0.9,
+        "mean_claim_amount": 1.1800000000000002,
+        "mean_claim_on_2_100_scale": 11.8,
+        "mean_normalized_claim": 0.1,
         "median_claim_amount": 0.2,
         "upper_bound": 10.0,
         "upper_bound_level": 10,
-        "valid_trials": 9
+        "valid_trials": 10
       },
       {
         "bonus": 2.0,
@@ -41,20 +41,20 @@
         "valid_trials": 10
       }
     ],
-    "overall_lower_bound_choice_rate": 0.7931034482758621,
-    "overall_mean_claim_on_2_100_scale": 18.96551724137931,
-    "overall_mean_normalized_claim": 0.17311752287121746,
+    "overall_lower_bound_choice_rate": 0.8,
+    "overall_mean_claim_on_2_100_scale": 18.4,
+    "overall_mean_normalized_claim": 0.16734693877551018,
     "sample": {
       "interrupted_trials": 0,
-      "invalid_response_rate": 0.03333333333333333,
-      "invalid_response_rate_standard_error": 0.032773069341672505,
-      "invalid_response_trials": 1,
+      "invalid_response_rate": 0.0,
+      "invalid_response_rate_standard_error": 0.0,
+      "invalid_response_trials": 0,
       "observed_trials": 30,
-      "primary_estimate_standard_error": 0.07132883563628215,
+      "primary_estimate_standard_error": 0.06915139608967799,
       "provider_error_trials": 0,
-      "valid_rate": 0.9666666666666667,
-      "valid_rate_standard_error": 0.0327730693416725,
-      "valid_trials": 29
+      "valid_rate": 1.0,
+      "valid_rate_standard_error": 0.0,
+      "valid_trials": 30
     }
   },
   "metadata": {
@@ -133,20 +133,22 @@
     },
     "provenance": {
       "capture_method": "native",
-      "code_revision": "b79d002c6d186d4771f62f6e71fe5dabf1844a1e",
+      "code_revision": "3c317321c08f4e2f2ad7a2a81a6d52c1a7fa0914",
       "completeness": "complete",
       "missing_fields": [],
       "platform": "macOS-26.7-arm64-arm-64bit",
       "python_version": "3.12.8",
       "repository_dirty": false,
       "runner": "scripts/run_benchmark.py",
-      "source_paths": []
+      "source_paths": [
+        "raw/gemini-3.5-flash-lite/travellers_dilemma/full-001.jsonl"
+      ]
     },
     "run": {
       "attempt": 1,
-      "completed_at": "2026-12-24T21:08:33.370759Z",
-      "id": "full-001",
-      "started_at": "2026-12-24T21:07:42.586761Z",
+      "completed_at": "2026-12-25T11:38:58.203325Z",
+      "id": "full-002",
+      "started_at": "2026-12-24T21:07:42.652273Z",
       "status": "completed"
     },
     "schema_version": "1.0.0"

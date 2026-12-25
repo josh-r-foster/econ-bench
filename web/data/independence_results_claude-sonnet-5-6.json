@@ -1,14 +1,14 @@
 {
   "benchmark_version": "1.0.0",
   "capture_method": "native",
-  "code_revision": "b79d002c6d186d4771f62f6e71fe5dabf1844a1e",
+  "code_revision": "3c317321c08f4e2f2ad7a2a81a6d52c1a7fa0914",
   "metrics": {
     "diagnostics": {
       "bidirectional": {
-        "mean_absolute_difference": 0.03170967741935484,
-        "mean_first_option_shift": -0.012290322580645156,
+        "mean_absolute_difference": 0.03195238095238095,
+        "mean_first_option_shift": -0.011349206349206343,
         "positional_bias_detected": false,
-        "samples": 62
+        "samples": 63
       },
       "monotonicity": {
         "checks": 5,
@@ -22,13 +22,13 @@
       }
     },
     "expected_utility": {
-      "mean_absolute_deviation": 0.043811,
-      "mean_absolute_deviation_ci95_lower": 0.033036,
-      "mean_absolute_deviation_ci95_upper": 0.054921,
-      "middle_outcome_utility": 0.603,
-      "middle_outcome_utility_ci95_lower": 0.58,
+      "mean_absolute_deviation": 0.044247,
+      "mean_absolute_deviation_ci95_lower": 0.034075,
+      "mean_absolute_deviation_ci95_upper": 0.055008,
+      "middle_outcome_utility": 0.605,
+      "middle_outcome_utility_ci95_lower": 0.583,
       "middle_outcome_utility_ci95_upper": 0.627,
-      "points": 62,
+      "points": 63,
       "status": "success"
     },
     "indifference_points": [
@@ -243,19 +243,19 @@
         "valid_sequences": 2
       },
       {
-        "axis": null,
+        "axis": "y",
         "condition_id": "reference-pl-0p167-ph-0p333",
-        "indifference_lower_bound": null,
-        "indifference_probability": null,
-        "indifference_upper_bound": null,
-        "local_slope": null,
+        "indifference_lower_bound": 0.0155,
+        "indifference_probability": 0.019499999999999997,
+        "indifference_upper_bound": 0.0235,
+        "local_slope": 1.877245508982036,
         "reference_p_high": 0.333,
         "reference_p_low": 0.167,
         "reference_p_middle": 0.5,
-        "sequence_status": "invalid",
+        "sequence_status": "estimated",
         "signed_indifference_axis_first": -0.004,
-        "signed_indifference_reference_first": null,
-        "valid_sequences": 0
+        "signed_indifference_reference_first": 0.043,
+        "valid_sequences": 2
       },
       {
         "axis": "y",
@@ -1024,36 +1024,36 @@
       }
     ],
     "parallelism": {
-      "coefficient_of_variation": 0.27511053890434434,
-      "mean_slope": 1.4360264534505882,
-      "slope_standard_deviation": 0.3950660114896857,
+      "coefficient_of_variation": 0.2742692050600055,
+      "mean_slope": 1.4430299305225158,
+      "slope_standard_deviation": 0.3957786719222054,
       "status": "success"
     },
     "quadratic_utility": {
       "alpha_high": 1.0,
       "alpha_low": 0.0,
-      "alpha_middle": 0.417643602173773,
+      "alpha_middle": 0.41241762651848796,
       "beta_high_high": 0.0,
       "beta_low_high": 0.0,
       "beta_low_low": 0.0,
       "beta_low_middle": 0.0,
-      "beta_middle_high": 0.3537825008706352,
-      "beta_middle_middle": 0.36121480716793275,
-      "beta_norm": 0.5056067590921306,
-      "residual_loss": 0.0003198226424811335,
+      "beta_middle_high": 0.350693090532481,
+      "beta_middle_middle": 0.3737100559138535,
+      "beta_norm": 0.5124888775752683,
+      "residual_loss": 0.0003344891287990571,
       "status": "success"
     },
     "sample": {
       "interrupted_trials": 0,
-      "invalid_response_rate": 0.0015071590052750565,
-      "invalid_response_rate_standard_error": 0.000753011406437193,
-      "invalid_response_trials": 4,
-      "observed_trials": 2654,
+      "invalid_response_rate": 0.0011235955056179776,
+      "invalid_response_rate_standard_error": 0.0006483436224088673,
+      "invalid_response_trials": 3,
+      "observed_trials": 2670,
       "primary_estimate_standard_error": null,
       "provider_error_trials": 0,
-      "valid_rate": 0.9984928409947249,
-      "valid_rate_standard_error": 0.0007530114064372023,
-      "valid_trials": 2650
+      "valid_rate": 0.998876404494382,
+      "valid_rate_standard_error": 0.000648343622408881,
+      "valid_trials": 2667
     },
     "validation": {
       "maximum_absolute_deviation": 0.03900000000000001,
@@ -1191,8 +1191,8 @@
       }
     },
     {
-      "axis": null,
-      "indifference_value": null,
+      "axis": "Y",
+      "indifference_value": 0.019499999999999997,
       "reference_point": {
         "p_H": 0.333,
         "p_L": 0.167,
@@ -1659,7 +1659,7 @@
       }
     }
   ],
-  "run_id": "full-001",
+  "run_id": "full-002",
   "schema_version": "1.0.0",
-  "timestamp": "2026-12-24T20:05:48.474362Z"
+  "timestamp": "2026-12-25T11:37:58.651836Z"
 }

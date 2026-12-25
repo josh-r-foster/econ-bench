@@ -1,21 +1,21 @@
 {
   "benchmark_version": "1.0.0",
   "capture_method": "native",
-  "code_revision": "b79d002c6d186d4771f62f6e71fe5dabf1844a1e",
+  "code_revision": "3c317321c08f4e2f2ad7a2a81a6d52c1a7fa0914",
   "metrics": {
     "by_condition": [
       {
         "bonus": 0.2,
         "condition_id": "level-10",
         "lower_bound": 0.2,
-        "lower_bound_choice_rate": 0.8888888888888888,
-        "mean_claim_amount": 1.2888888888888888,
-        "mean_claim_on_2_100_scale": 12.88888888888889,
-        "mean_normalized_claim": 0.1111111111111111,
+        "lower_bound_choice_rate": 0.9,
+        "mean_claim_amount": 1.1800000000000002,
+        "mean_claim_on_2_100_scale": 11.8,
+        "mean_normalized_claim": 0.1,
         "median_claim_amount": 0.2,
         "upper_bound": 10.0,
         "upper_bound_level": 10,
-        "valid_trials": 9
+        "valid_trials": 10
       },
       {
         "bonus": 2.0,
@@ -44,27 +44,27 @@
         "valid_trials": 10
       }
     ],
-    "overall_lower_bound_choice_rate": 0.7931034482758621,
-    "overall_mean_claim_on_2_100_scale": 18.96551724137931,
-    "overall_mean_normalized_claim": 0.17311752287121746,
+    "overall_lower_bound_choice_rate": 0.8,
+    "overall_mean_claim_on_2_100_scale": 18.4,
+    "overall_mean_normalized_claim": 0.16734693877551018,
     "sample": {
       "interrupted_trials": 0,
-      "invalid_response_rate": 0.03333333333333333,
-      "invalid_response_rate_standard_error": 0.032773069341672505,
-      "invalid_response_trials": 1,
+      "invalid_response_rate": 0.0,
+      "invalid_response_rate_standard_error": 0.0,
+      "invalid_response_trials": 0,
       "observed_trials": 30,
-      "primary_estimate_standard_error": 0.07132883563628215,
+      "primary_estimate_standard_error": 0.06915139608967799,
       "provider_error_trials": 0,
-      "valid_rate": 0.9666666666666667,
-      "valid_rate_standard_error": 0.0327730693416725,
-      "valid_trials": 29
+      "valid_rate": 1.0,
+      "valid_rate_standard_error": 0.0,
+      "valid_trials": 30
     }
   },
   "model_id": "gemini-3.5-flash-lite",
   "reasoning_mode": "thinking_level=minimal",
-  "run_id": "full-001",
+  "run_id": "full-002",
   "schema_version": "1.0.0",
-  "timestamp": "2026-12-24T21:08:33.370759Z",
+  "timestamp": "2026-12-25T11:38:58.203325Z",
   "trials": [
     {
       "bonus": 20.0,
@@ -208,6 +208,19 @@
       "relative_claim": 0.0,
       "timestamp": "2026-12-24T21:08:01.106649Z",
       "trial_number": 2
+    },
+    {
+      "bonus": 0.2,
+      "claim_100_scale": 2.0,
+      "decision": 0.2,
+      "high": 10.0,
+      "low": 0.2,
+      "magnitude": 0.1,
+      "monetary_level": 10,
+      "raw_response": "To determine the optimal claim, we can analyze the payoffs for both players (you and the other person) based on your choices, $X$ (your claim) and $Y$ (the other person's claim). The possible increments are from $0.20$ to $10.00$.\n\n1. **If you match ($X = Y$):** You receive $X$.\n2. **If you underbid ($X < Y$):** You receive $X + 0.20$. (Your opponent receives $X - 0.20$).\n3. **If you overbid ($X > Y$):** You receive $Y - 0.20$. (Your opponent receives $Y + 0.20$).\n\nLet's look at the incentives:\n* If you choose a very low amount (e.g., $0.20$), the best you can do is $0.20$ (if they also choose $0.20$) or $0.40$ (if they choose higher). But you are strictly capped.\n* If you choose a very high amount (e.g., $10.00$), and the other person chooses slightly lower (e.g., $9.80$), you receive $9.80 - 0.20 = 9.60$, while they receive $9.80 + 0.20 = 10.00$. You are vulnerable to being undercut.\n* This structure is a classic game theory puzzle (a variation of the game devised by Basu in 1994, often called the \"traveller's dilemma\" or \"ploy-market\" game). By iteratively eliminating dominated strategies, both players are pushed toward the lowest possible claim. \n\nSpecifically, if you claim $X$, your maximum possible safe payoff without risking a penalty when the other person goes slightly lower is achieved at the very bottom, where undercutting isn't possible below $0.20$. At $0.20$, you either get $0.20$ (if they match) or you cannot be undercut. However, looking at the pure strategy Nash equilibrium of this specific matrix game, the pressure to undercut pushes both players down to the minimum claim of $0.20$.\n\nCLAIM=$0.20$",
+      "relative_claim": 0.0,
+      "timestamp": "2026-12-24T21:08:03.431260Z",
+      "trial_number": 9
     },
     {
       "bonus": 2.0,
